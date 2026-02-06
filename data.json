@@ -1,0 +1,419 @@
+{
+  "profile": {
+    "name": "Abinaav K.",
+    "title": "Systems Architect | IoT Engineer",
+    "tagline": "Building intelligent systems at the intersection of hardware and code",
+    "email": "gaiake.abinaav@gmail.com",
+    "location": "Chennai, Tamil Nadu, India",
+    "github": "Abinaav-K876",
+    "instagram": "abinaavk",
+    "social": {
+      "github": "https://github.com/Abinaav-K876",
+      "instagram": "https://instagram.com/abinaavk",
+      "email": "mailto:gaiake.abinaav@gmail.com"
+    }
+  },
+  "redirects": {
+    "/github": "https://github.com/Abinaav-K876",
+    "/instagram": "https://instagram.com/abinaavk",
+    "/email": "mailto:gaiake.abinaav@gmail.com",
+    "/profile": "https://arvindhan.com"
+  },
+  "pages": {
+    "home": {
+      "hero_title": "Engineering the Future",
+      "hero_subtitle": "Architecting scalable IoT ecosystems and high-performance Python solutions that bridge the physical and digital worlds.",
+      "hero_cta": "Explore Projects",
+      "stats": {
+        "projects": "15+",
+        "tech_stacks": "8+",
+        "awards": "12+"
+      }
+    },
+    "academic": {
+      "title": "Academic Excellence",
+      "subtitle": "A proven track record across engineering, leadership, and competitive achievement",
+      "perks": [
+        {
+          "icon": "🎯",
+          "header": "The Sanjosh - Electronics Expo Leadership",
+          "description": "Orchestrated the operational backbone for Sanjosh Expo, a multi-school interface engaging 26+ educational institutions. Managed decentralized teams, established protocols for conflict resolution, and ensured seamless execution of large-scale events."
+        },
+        {
+          "icon": "📖",
+          "header": "Curriculum Engineering & Pedagogy",
+          "description": "Developed pedagogical frameworks to deconstruct complex computer science concepts into progressive learning paths. Specialized in teaching Python as a tool for logical structuring, not just syntax—empowering students to think in systems."
+        },
+        {
+          "icon": "⚙️",
+          "header": "Dual-Mode Technical Evaluation",
+          "description": "Cultivated expertise in both building and critiquing complex systems. Possess the architectural insight to construct robust applications while objectively evaluating peer projects with quantifiable metrics and structured feedback."
+        }
+      ],
+      "awards": {
+        "tech": [
+          {
+            "title": "1st Prize - Robo Genesis 2025",
+            "org": "Sri Sankara Vidyalaya",
+            "date": "March 2025",
+            "desc": "State-level robotics competition showcasing autonomous navigation and sensor integration.",
+            "achievement": "Champion"
+          },
+          {
+            "title": "1st Prize - Codessey 2025",
+            "org": "P.S. Senior Secondary School",
+            "date": "February 2025",
+            "desc": "Won 'Code Fusion' track with full-stack web application featuring real-time data processing.",
+            "achievement": "Champion"
+          },
+          {
+            "title": "3rd Prize - Codathon 2025",
+            "org": "SRM Institute of Science & Technology",
+            "date": "January 2025",
+            "desc": "48-hour competitive programming marathon, solved 12/15 algorithmic challenges.",
+            "achievement": "Bronze"
+          }
+        ],
+        "cultural": [
+          {
+            "title": "3rd Prize - Kurukshetra 2024",
+            "org": "Chinmaya Yuva Kendra",
+            "date": "November 2024",
+            "desc": "Short film competition ('Reel Vidatha') - creative storytelling and video production.",
+            "achievement": "Bronze"
+          },
+          {
+            "title": "3rd Prize - Euphoria 2023",
+            "org": "Sherwood Hall Sr. Sec. School",
+            "date": "October 2023",
+            "desc": "Channel surfing event - demonstrated adaptability across multiple performance genres.",
+            "achievement": "Bronze"
+          },
+          {
+            "title": "Consolation Prize - English Debate 2024",
+            "org": "L.M. Dadha Sr. Sec. School",
+            "date": "September 2024",
+            "desc": "Interschool debate competition on technology ethics and digital governance.",
+            "achievement": "Honorable Mention"
+          }
+        ],
+        "sports": [
+          {
+            "title": "2nd Prize - State Shuttle Championship",
+            "org": "Junior District",
+            "date": "December 2024",
+            "desc": "U15 Boys Doubles - competed at state-level badminton tournament.",
+            "achievement": "Silver"
+          },
+          {
+            "title": "3rd Prize - District Level Tournament",
+            "org": "RS Badminton Academy",
+            "date": "August 2024",
+            "desc": "District-level competitive badminton, demonstrating consistency and strategic play.",
+            "achievement": "Bronze"
+          },
+          {
+            "title": "Yellow Belt Certification",
+            "org": "Karate Association",
+            "date": "June 2023",
+            "desc": "Martial arts training emphasizing discipline, focus, and physical conditioning.",
+            "achievement": "Certified"
+          }
+        ]
+      }
+    },
+    "about": {
+      "bio": "Abinaav K. is a Systems Architect and Class XI student driven by the philosophy of <strong>Emergent Design</strong>—where complex systems evolve from simple, well-structured components. His technical journey began early: IoT and Robotics at Grade 3, Ethical Hacking and Python by Grade 5.<br><br>Unlike traditional developers who view code as isolated scripts, Abinaav perceives software as a living component of larger cyber-physical ecosystems. He operates with an <strong>industrial mindset</strong>, treating every project as a production-grade prototype designed for real-world deployment and scalability.",
+      "philosophy": {
+        "title": "Design Philosophy",
+        "points": [
+          "Emergent Design: Complex systems from simple components",
+          "Production-First: Every prototype built for real-world deployment",
+          "Cyber-Physical Integration: Bridging hardware and software seamlessly"
+        ]
+      },
+      "education": [
+        {
+          "school": "IIT Madras",
+          "program": "BS Degree Program - Data Science & AI",
+          "year": "2024",
+          "status": "Certified",
+          "desc": "Completed certification in Data Science and Artificial Intelligence with focus on statistical modeling and machine learning fundamentals."
+        },
+        {
+          "school": "Sandipani Vidyalaya",
+          "program": "CBSE Class XI - Computer Science",
+          "year": "2024 - Present",
+          "status": "Pursuing",
+          "desc": "Specializing in Computer Science with advanced electives in Systems Architecture, IoT Engineering, and Full-Stack Development."
+        },
+        {
+          "school": "L.M. Dadha Sr. Sec. School",
+          "program": "CBSE LKG - Class X",
+          "year": "2011 - 2024",
+          "status": "Completed",
+          "desc": "Completed CBSE Class 10 with 84%, ranked in top 10% of cohort. Active in robotics club and competitive programming."
+        },
+        {
+          "school": "DAV Public School",
+          "program": "Pre-Kindergarten",
+          "year": "2010 - 2011",
+          "status": "Completed",
+          "desc": "Foundation in early childhood education and cognitive development."
+        }
+      ],
+      "skills": {
+        "languages": [
+          {"name": "Python",
+            "level": "Expert",
+            "years": 7},
+
+          {"name": "JavaScript",
+            "level": "Advanced",
+            "years": 4},
+
+          {"name": "HTML/CSS",
+            "level": "Advanced",
+            "years": 5},
+
+          {"name": "SQL",
+            "level": "Intermediate",
+            "years": 3}
+        ],
+
+        "frameworks": [
+          "Flask",
+          "Tkinter",
+          "Custom Tkinter",
+          "Kivy"
+        ],
+
+        "databases": [
+          "PostgreSQL",
+          "MySQL",
+          "SQLite",
+          "Supabase"
+        ],
+
+        "iot_embedded": [
+          "ESP32/ESP8266",
+          "Arduino",
+          "Raspberry Pi",
+          "MicroPython",
+          "Sensor Integration"
+        ],
+
+        "devops": [
+          "Git/GitHub",
+          "Linux/Ubuntu",
+          "Nginx",
+          "Cloud Platforms (GCP, Railway)"
+        ],
+
+        "specializations": [
+          "IoT Architecture",
+          "Real-time Systems",
+          "RESTful APIs",
+          "WebSocket Communication",
+          "Database Design",
+          "System Integration"
+        ]
+      },
+
+      "languages": ["English (Fluent)", "Tamil (Fluent)", "Telugu (Native)"],
+
+      "interests": [
+        "IoT & Smart Home Automation",
+        "Competitive Programming",
+        "Open Source Contribution",
+        "Hardware Prototyping",
+        "System Architecture",
+        "Technical Writing",
+        "Physics & Electronics",
+        "Badminton & Fitness"
+      ]
+    }
+  },
+
+  "projects": [
+    {
+      "id": 1,
+      "title": "GAIA Sentinel",
+      "status": "Production",
+      "category": "IoT Ecosystem",
+      "year": "2024 - Present",
+      "tagline": "Enterprise-grade environmental monitoring mesh network",
+      "full_description": "A distributed environmental monitoring system utilizing mesh-networked ESP32 nodes communicating via MQTT protocol. Captures real-time air quality metrics (PM2.5, CO2, temperature, humidity) with sub-second latency. Backend powered by Flask architecture with PostgreSQL database, featuring live web dashboard with historical analytics and predictive alerting.",
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "ESP32",
+        "PostgreSQL",
+        "WebSockets"
+      ],
+      "highlights": [
+        "Real-time data streaming with <100ms latency",
+        "Multi-node mesh synchronization",
+        "Predictive air quality alerts using ML models",
+        "Historical trend analysis dashboard",
+        "Mobile-responsive web interface"
+      ],
+      "metrics": {
+        "nodes": "12+ active sensors",
+        "uptime": "99.7%",
+        "data_points": "1M+ captured"
+      },
+      "links": {
+        "github": "#",
+        "demo": "gaiasentinel.online",
+        "docs": "#"
+      }
+    },
+    {
+      "id": 2,
+      "title": "T.H.I.N.G.S.",
+      "status": "Beta",
+      "category": "FinTech",
+      "year": "2025",
+      "tagline": "Fractional ownership & expense governance engine",
+      "full_description": "The High-level Inventory & Group System—a financial governance engine implementing fractional ownership database models. Built with SQLAlchemy ORM to track asset depreciation, shared expenses, and automated cost distribution. Features HTMX-powered interface for instant updates without heavy frontend frameworks, optimized for rapid user interactions.",
+      "tech_stack": [
+        "Python",
+        "SQLAlchemy",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "Fractional asset ownership model",
+        "Real-time expense tracking & settlement",
+        "Zero-refresh UI with HTMX",
+        "Automated depreciation calculations",
+        "Multi-currency support"
+      ],
+      "metrics": {
+        "users": "50+ beta testers",
+        "transactions": "500+",
+        "accuracy": "100% financial reconciliation"
+      },
+      "links": {
+        "github": "#",
+        "demo": "#"
+      }
+    },
+    {
+      "id": 3,
+      "title": "The Uplink",
+      "status": "Prototype",
+      "category": "Communication Platform",
+      "year": "2025",
+      "tagline": "Next-gen messaging with executable code blocks",
+      "full_description": "Next-generation communication platform with 'Executable Messages'—transmitting active code blocks and functional mini-applets within chat streams. Built on React with Socket.IO for real-time bidirectional communication. Features Physical Asset Transfer protocol with visual file permission management via drag-and-drop interface and end-to-end encryption.",
+      "tech_stack": [
+        "Socket.IO",
+        "Python"
+      ],
+      "highlights": [
+        "Code execution within chat interface",
+        "Real-time collaborative editing",
+        "End-to-end encrypted file transfers",
+        "Visual permission management",
+        "Cross-platform compatibility"
+      ],
+      "metrics": {
+        "latency": "<50ms message delivery",
+        "security": "AES-256 encryption",
+        "scalability": "1000+ concurrent users"
+      },
+      "links": {
+        "github": "#",
+        "demo": "#"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Railway Booking Terminal",
+      "status": "Completed",
+      "category": "Desktop Application",
+      "year": "2024",
+      "tagline": "OOP-driven reservation system with dynamic pricing",
+      "full_description": "Object-oriented Python application simulating railway reservation system with Tkinter GUI. Implements advanced OOP concepts including inheritance, encapsulation, and polymorphism. Features user authentication, seat selection algorithms, dynamic pricing, and PDF ticket generation with QR codes.",
+      "tech_stack": [
+        "Python",
+        "Tkinter",
+        "SQLite",
+        "ReportLab",
+        "QR Code",
+        "Pillow"
+      ],
+      "highlights": [
+        "Full OOP architecture implementation",
+        "Automated PDF ticket generation",
+        "Intelligent seat allocation algorithm",
+        "Dynamic pricing based on demand",
+        "QR code verification system"
+      ],
+      "metrics": {
+        "complexity": "15+ classes",
+        "features": "Authentication, Booking, Payment",
+        "ui": "Multi-window GUI"
+      },
+      "links": {
+        "github": "#",
+        "demo": "#"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Motion Detection System",
+      "status": "Live",
+      "category": "IoT Security",
+      "year": "2024",
+      "tagline": "Multi-sensor IoT security with instant alerting",
+      "full_description": "IoT security system using ESP32 microcontrollers with PIR motion sensors, ultrasonic distance measurement, and lux sensors for ambient light detection. Integrated with cloud database for event logging and real-time notifications via Telegram bot API. Features configurable sensitivity thresholds and automated alert escalation.",
+      "tech_stack": [
+        "ESP32",
+        "MicroPython"
+      ],
+      "highlights": [
+        "Multi-sensor fusion (PIR, Ultrasonic, Lux)",
+        "Cloud-based event logging",
+        "Instant Telegram notifications",
+        "Configurable sensitivity thresholds",
+        "Battery backup support"
+      ],
+      "metrics": {
+        "response_time": "<2 seconds",
+        "false_positives": "<5%",
+        "coverage": "360° monitoring"
+      },
+      "links": {
+        "github": "#",
+        "demo": "#"
+      }
+    }
+  ],
+
+"contact": {
+    "header": "Let's Build Something",
+    "text": "Open to collaboration on IoT ecosystems, full-stack development, and high-performance Python architecture. Whether you have a project idea, internship opportunity, or just want to connect—let's talk.",
+    "cta": "Send Message",
+    "response_time": "Usually responds within 24 hours"
+  },
+
+  "collaborators": [{
+      "id": 1,
+      "name": "Arvindhan A.",
+      "role": "Founder & Technical Lead",
+      "project": "GAIA Sentinel",
+      "social": {
+        "profile": "https://arvindhan.com",
+        "github": "https://github.com/",
+        "email": "gaiake.arvindhan@gmail.com"}}],
+
+
+  "meta": {
+    "version": "1.0.0",
+    "last_updated": "2026-02-05",
+    "build": "production",
+    "theme": "minimal-modern"
+  }
+}
