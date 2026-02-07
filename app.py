@@ -96,6 +96,7 @@ def inject_global_data():
     return dict(
         profile=data.get('profile', {}),
         redirects=data.get('redirects', {}),
+        meta=data.get('meta', {}),
         current_year=datetime.now().year
     )
 
@@ -189,7 +190,13 @@ def home():
 
 
 def send_contact_email(name, visitor_email, message_body, subject='other'):
-    if not SENDER_EMAIL or not SENDER_PASSWORD:
+    # Default configuration to user-specified values if env vars are missing
+    sender_email = os.environ.get("MY_EMAIL", "gaiasentinel@gmail.com")
+    sender_password = os.environ.get("MY_PASSWORD")
+    receiver_email = os.environ.get("RECEIVER_EMAIL", "gaiake.abinaav@gmail.com")
+
+    if not sender_email or not sender_password:
+        print("Error: Email credentials missing.")
         return False
 
     subject_map = {
@@ -199,70 +206,152 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
         'consultation': 'Technical Consultation',
         'other': 'General Inquiry'
     }
-    email_subject = subject_map.get(subject, 'General Inquiry')
+    topic_display = subject_map.get(subject, 'General Inquiry')
+    
+    # Common CSS for consistent modern styling
+    email_style = """
+    <style>
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; margin: 0; padding: 0; background-color: #f4f4f5; color: #18181b; }
+        .container { max-width: 600px; margin: 20px auto; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); border: 1px solid #e4e4e7; }
+        .header { background-color: #0a0a0a; color: #ffffff; padding: 30px; text-align: center; }
+        .header h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+        .header p { margin: 8px 0 0; color: #a1a1aa; font-size: 14px; }
+        .content { padding: 40px 30px; }
+        .greeting { font-size: 18px; font-weight: 600; margin-bottom: 20px; color: #0a0a0a; }
+        .message-card { background-color: #fafafa; padding: 20px; border-left: 4px solid #0a0a0a; border-radius: 4px; margin: 25px 0; font-style: italic; color: #3f3f46; line-height: 1.6; }
+        .details-grid { display: grid; grid-template-columns: auto 1fr; gap: 12px 24px; margin-bottom: 30px; font-size: 14px; }
+        .label { font-weight: 600; color: #71717a; }
+        .value { color: #18181b; }
+        .btn { display: inline-block; background-color: #0a0a0a; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: 500; margin-top: 10px; font-size: 14px; transition: opacity 0.2s; }
+        .btn:hover { opacity: 0.9; }
+        .footer { background-color: #f4f4f5; padding: 24px; text-align: center; font-size: 12px; color: #71717a; border-top: 1px solid #e4e4e7; }
+        .footer a { color: #0a0a0a; text-decoration: none; font-weight: 500; }
+        @media only screen and (max-width: 600px) {
+            .container { margin: 0; border-radius: 0; width: 100%; border: none; }
+            .content { padding: 24px 20px; }
+        }
+    </style>
+    """
 
-    try:
-        msg = MIMEMultipart('alternative')
-        msg['From'] = f"Portfolio <{SENDER_EMAIL}>"
-        msg['To'] = RECEIVER_EMAIL
-        msg['Subject'] = f"{email_subject} - {name}"
-        msg['Reply-To'] = visitor_email
+    # --- 1. Prepare Admin Notification Email ---
+    admin_msg = MIMEMultipart('alternative')
+    admin_msg['From'] = f"Portfolio Bot <{sender_email}>"
+    admin_msg['To'] = receiver_email
+    admin_msg['Subject'] = f"🚀 New Contact: {topic_display} from {name}"
+    admin_msg['Reply-To'] = visitor_email
 
-        text_body = f"""
-New Contact: {email_subject}
+    admin_html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {email_style}
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>New Inquiry</h1>
+                <p>Received via Abinaav K. Portfolio</p>
+            </div>
+            <div class="content">
+                <div class="greeting">Hello Abinaav,</div>
+                <p>You have received a new message via your portfolio contact form.</p>
+                
+                <div class="details-grid">
+                    <div class="label">Name:</div><div class="value">{name}</div>
+                    <div class="label">Email:</div><div class="value"><a href="mailto:{visitor_email}" style="color: #0a0a0a;">{visitor_email}</a></div>
+                    <div class="label">Topic:</div><div class="value">{topic_display}</div>
+                    <div class="label">Time:</div><div class="value">{datetime.now().strftime('%B %d, %Y at %I:%M %p')}</div>
+                </div>
 
-From: {name}
-Email: {visitor_email}
-Time: {datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')}
-
-Message:
-{message_body}
-
----
-Reply directly to this email to respond to {name}
-"""
-
-        html_body = f"""
-<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"></head>
-<body style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-    <div style="background: #0a0a0a; color: #fff; padding: 20px; border-radius: 8px 8px 0 0;">
-        <h2 style="margin: 0;">New Portfolio Contact</h2>
-    </div>
-    <div style="background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px;">
-        <p><strong>Type:</strong> {email_subject}</p>
-        <p><strong>From:</strong> {name}</p>
-        <p><strong>Email:</strong> <a href="mailto:{visitor_email}">{visitor_email}</a></p>
-        <p><strong>Time:</strong> {datetime.now().strftime('%B %d, %Y at %I:%M %p IST')}</p>
-        <div style="background: #fff; padding: 20px; border-left: 4px solid #0a0a0a; margin-top: 20px;">
-            <p><strong>Message:</strong></p>
-            <p style="white-space: pre-wrap;">{message_body}</p>
+                <div class="label">Message:</div>
+                <div class="message-card">
+                    "{message_body}"
+                </div>
+                
+                <div style="text-align: center;">
+                    <a href="mailto:{visitor_email}?subject=Re: {topic_display} - Abinaav K." class="btn">Reply to {name.split()[0]}</a>
+                </div>
+            </div>
+            <div class="footer">
+                &copy; {datetime.now().year} Abinaav K. Portfolio System
+            </div>
         </div>
-        <p style="text-align: center; margin-top: 20px;">
-            <a href="mailto:{visitor_email}?subject=Re: {email_subject}" 
-               style="background: #0a0a0a; color: #fff; padding: 12px 24px; border-radius: 25px; text-decoration: none; display: inline-block;">
-               Reply to {name.split()[0]}
-            </a>
-        </p>
-    </div>
-</body>
-</html>
-"""
+    </body>
+    </html>
+    """
+    admin_msg.attach(MIMEText(admin_html, 'html'))
 
-        msg.attach(MIMEText(text_body, 'plain'))
-        msg.attach(MIMEText(html_body, 'html'))
+    # --- 2. Prepare User Confirmation Email ---
+    user_msg = MIMEMultipart('alternative')
+    user_msg['From'] = f"Abinaav K. <{sender_email}>"
+    user_msg['To'] = visitor_email
+    user_msg['Subject'] = f"Thanks for connecting! (Re: {topic_display})"
+    
+    user_html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        {email_style}
+    </head>
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>Abinaav K.</h1>
+                <p>Systems Architect | IoT Engineer</p>
+            </div>
+            <div class="content">
+                <div class="greeting">Hi {name.split()[0]},</div>
+                <p>Thank you for reaching out! I have successfully received your message regarding <strong>{topic_display}</strong>.</p>
+                <p>I appreciate your interest in my work. I review all inquiries personally and will get back to you as soon as possible, usually within 24 hours.</p>
+                
+                <div class="label" style="margin-top: 24px;">Your Message:</div>
+                <div class="message-card">
+                    "{message_body}"
+                </div>
 
-        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=10) as server:
+                <p style="margin-top: 30px;">In the meantime, feel free to explore my latest projects or connect with me on social media.</p>
+                
+                <div style="text-align: center; margin-top: 24px;">
+                    <a href="https://abinaavk.com" class="btn">Return to Portfolio</a>
+                </div>
+            </div>
+            <div class="footer">
+                <p>Connect with me:</p>
+                <p>
+                    <a href="https://github.com/Abinaav-K876" style="margin: 0 10px;">GitHub</a> | 
+                    <a href="https://instagram.com/abinaavk" style="margin: 0 10px;">Instagram</a>
+                </p>
+                <p style="margin-top: 20px; opacity: 0.6;">&copy; {datetime.now().year} Abinaav K. All rights reserved.</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    """
+    user_msg.attach(MIMEText(user_html, 'html'))
+
+    # --- 3. Send Emails ---
+    try:
+        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
             server.starttls()
-            server.login(SENDER_EMAIL, SENDER_PASSWORD)
-            server.send_message(msg)
-
+            server.login(sender_email, sender_password)
+            
+            # Send to Admin
+            server.send_message(admin_msg)
+            
+            # Send to User (Confirmation)
+            server.send_message(user_msg)
+            
         return True
 
     except smtplib.SMTPAuthenticationError:
+        print("SMTP Authentication Error: Check your email and password.")
         return False
     except Exception as e:
+        print(f"Email Error: {str(e)}")
         return False
 
 

@@ -5,7 +5,10 @@ const CONFIG = {
     SCROLL_THRESHOLD: 200,
     COUNTER_DURATION: 2000,
     ALERT_DURATION: 5000,
-    DEBOUNCE_DELAY: 10
+    DEBOUNCE_DELAY: 10,
+    MAX_PARTICLES: 5000,
+    RAIN_SPEED_MULTIPLIER: 0.7, // Balanced speed
+    ANIMATION_SMOOTHNESS: 0.1 // Smooth interpolation
 };
 
 // ==================== UTILITY FUNCTIONS ====================
@@ -32,17 +35,16 @@ const isTouchDevice = () => {
     return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 };
 
+// Smooth easing function
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+
 // ==================== CUSTOM CURSOR ====================
 class CustomCursor {
     constructor() {
-        // Don't initialize on touch-only devices
-        if (isTouchDevice() && !window.matchMedia('(pointer: fine)').matches) {
-            return;
-        }
+        if (isTouchDevice() && !window.matchMedia('(pointer: fine)').matches) return;
 
         this.dot = document.querySelector('.cursor-dot');
         this.outline = document.querySelector('.cursor-outline');
-
         if (!this.dot || !this.outline) return;
 
         this.mouseX = 0;
@@ -57,30 +59,27 @@ class CustomCursor {
     }
 
     init() {
-        // Activate on first mouse movement (handles hybrid devices)
-        const onFirstMove = () => {
-            this.isActive = true;
-            this.dot.style.display = 'block';
-            this.outline.style.display = 'block';
-            this.animate();
-            window.removeEventListener('mousemove', onFirstMove);
+        const showCursor = () => {
+            if (!this.isActive) {
+                this.isActive = true;
+                this.dot.style.display = 'block';
+                this.outline.style.display = 'block';
+                this.animate();
+            }
         };
-        window.addEventListener('mousemove', onFirstMove);
 
-        // Mouse movement
-        document.addEventListener('mousemove', (e) => {
+        window.addEventListener('mousemove', (e) => {
+            showCursor();
             this.mouseX = e.clientX;
             this.mouseY = e.clientY;
-        });
+        }, { passive: true });
 
-        // Hide on touch (switch back to touch mode)
         document.addEventListener('touchstart', () => {
             this.isActive = false;
             this.dot.style.display = 'none';
             this.outline.style.display = 'none';
         }, { passive: true });
 
-        // Hide on mouse leave
         document.addEventListener('mouseleave', () => {
             this.dot.style.opacity = '0';
             this.outline.style.opacity = '0';
@@ -93,7 +92,6 @@ class CustomCursor {
             }
         });
 
-        // Click animation
         document.addEventListener('mousedown', () => {
             this.dot.classList.add('click');
             this.outline.classList.add('click');
@@ -105,56 +103,31 @@ class CustomCursor {
         });
 
         this.addHoverEffects();
-        this.updateCursorTheme();
     }
 
     animate() {
         if (!this.isActive) return;
-
-        // Smooth following with different speeds
-        this.dotX += (this.mouseX - this.dotX) * 1;
-        this.dotY += (this.mouseY - this.dotY) * 1;
+        // Buttery smooth cursor
+        this.dotX += (this.mouseX - this.dotX) * 0.85;
+        this.dotY += (this.mouseY - this.dotY) * 0.85;
         this.outlineX += (this.mouseX - this.outlineX) * 0.15;
         this.outlineY += (this.mouseY - this.outlineY) * 0.15;
-
-        this.dot.style.left = `${this.dotX}px`;
-        this.dot.style.top = `${this.dotY}px`;
-        this.outline.style.left = `${this.outlineX}px`;
-        this.outline.style.top = `${this.outlineY}px`;
-
+        this.dot.style.transform = `translate3d(${this.dotX}px, ${this.dotY}px, 0)`;
+        this.outline.style.transform = `translate3d(${this.outlineX}px, ${this.outlineY}px, 0)`;
         requestAnimationFrame(() => this.animate());
     }
 
     addHoverEffects() {
-        const interactive = 'a, button, .card, .project-card, .award-item, .tag, .contact-method, input, textarea, select, .btn, .nav-link, .collaborator-item, .theme-toggle';
-
+        const interactive = 'a, button, .card, .project-card, .award-item, .tag, .contact-method, input, textarea, select, .btn, .nav-link, .collaborator-item, .theme-toggle, .accordion-trigger';
         document.querySelectorAll(interactive).forEach(el => {
             el.addEventListener('mouseenter', () => {
                 this.dot.classList.add('hover');
                 this.outline.classList.add('hover');
             });
-
             el.addEventListener('mouseleave', () => {
                 this.dot.classList.remove('hover');
                 this.outline.classList.remove('hover');
             });
-        });
-    }
-
-    updateCursorTheme() {
-        // Update cursor when theme changes
-        const observer = new MutationObserver((mutations) => {
-            mutations.forEach((mutation) => {
-                if (mutation.attributeName === 'data-theme') {
-                    const theme = document.documentElement.getAttribute('data-theme');
-                    // Cursor automatically updates via CSS variables
-                }
-            });
-        });
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ['data-theme']
         });
     }
 }
@@ -164,17 +137,22 @@ class ScrollProgress {
     constructor() {
         this.bar = document.querySelector('.scroll-progress');
         if (!this.bar) return;
-
+        this.currentProgress = 0;
+        this.targetProgress = 0;
         this.update = throttle(() => {
             const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            this.bar.style.transform = `scaleX(${progress / 100})`;
-            this.bar.setAttribute('aria-valuenow', Math.round(progress));
-        }, 16); // ~60fps
-
+            this.targetProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        }, 16);
         window.addEventListener('scroll', this.update, { passive: true });
-        this.update(); // Initial call
+        this.animate();
+    }
+    animate() {
+        // Smooth progress animation
+        this.currentProgress += (this.targetProgress - this.currentProgress) * CONFIG.ANIMATION_SMOOTHNESS;
+        this.bar.style.transform = `scaleX(${this.currentProgress / 100})`;
+        this.bar.setAttribute('aria-valuenow', Math.round(this.currentProgress));
+        requestAnimationFrame(() => this.animate());
     }
 }
 
@@ -183,140 +161,95 @@ class ThemeToggle {
     constructor() {
         this.toggle = document.querySelector('.theme-toggle');
         if (!this.toggle) return;
-
         this.html = document.documentElement;
-        this.currentTheme = localStorage.getItem('theme') || 'light';
-
         this.init();
     }
-
     init() {
-        // Theme is already set in head script to prevent flash
-        this.toggle.addEventListener('click', () => this.switchTheme());
-
-        // Update aria-pressed attribute
+        this.toggle.addEventListener('click', () => {
+            const newTheme = this.html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            this.html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            this.updateAriaPressed();
+        });
         this.updateAriaPressed();
     }
-
-    switchTheme() {
-        const newTheme = this.html.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        this.html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        this.currentTheme = newTheme;
-        this.updateAriaPressed();
-    }
-
     updateAriaPressed() {
-        const isDark = this.html.getAttribute('data-theme') === 'dark';
-        this.toggle.setAttribute('aria-pressed', isDark);
+        this.toggle.setAttribute('aria-pressed', this.html.getAttribute('data-theme') === 'dark');
+    }
+}
+
+// ==================== SCROLL TO TOP ====================
+class ScrollToTop {
+    constructor() {
+        this.button = document.getElementById('scroll-to-top');
+        if (!this.button) return;
+        this.init();
+    }
+    init() {
+        this.button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const toggleVisibility = throttle(() => {
+            if (window.scrollY > 300) this.button.classList.add('visible');
+            else this.button.classList.remove('visible');
+        }, 100);
+        window.addEventListener('scroll', toggleVisibility, { passive: true });
     }
 }
 
 // ==================== NAVIGATION ====================
-// ==================== NAVIGATION - ENHANCED ====================
 class Navigation {
     constructor() {
         this.nav = document.querySelector('.nav');
         if (!this.nav) return;
-
         this.links = this.nav.querySelectorAll('.nav-link, .nav-link-btn');
         this.sections = document.querySelectorAll('section[id]');
-
+        if (this.sections.length === 0) return;
         this.init();
     }
-
     init() {
-        // Smooth scroll on click
         this.links.forEach(link => {
             link.addEventListener('click', (e) => {
                 const href = link.getAttribute('href');
-
-                // Only handle anchor links (starting with #)
                 if (href && href.startsWith('#')) {
                     e.preventDefault();
-
-                    const targetId = href.substring(1);
-                    const target = document.getElementById(targetId);
-
+                    const target = document.getElementById(href.substring(1));
                     if (target) {
-                        // Get header height for offset
-                        const header = document.querySelector('.header');
-                        const headerHeight = header ? header.offsetHeight : 0;
-                        const offset = 20; // Additional spacing
-
-                        const targetPosition = target.offsetTop - headerHeight - offset;
-
-                        window.scrollTo({
-                            top: targetPosition,
-                            behavior: 'smooth'
-                        });
-
-                        // Update URL without triggering scroll
+                        const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
+                        window.scrollTo({ top: target.offsetTop - headerHeight - 20, behavior: 'smooth' });
                         history.pushState(null, null, href);
-
-                        // Update active state immediately
-                        this.setActiveLink(targetId);
+                        this.setActiveLink(href.substring(1));
                     }
                 }
             });
         });
-
-        // Active state on scroll with debounce
-        let scrollTimeout;
-        window.addEventListener('scroll', () => {
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                this.updateActiveOnScroll();
-            }, 50);
-        }, { passive: true });
-
-        // Set initial active state
+        window.addEventListener('scroll', throttle(() => this.updateActiveOnScroll(), 100), { passive: true });
         this.updateActiveOnScroll();
     }
-
     updateActiveOnScroll() {
+        if (this.sections.length === 0) return;
         const scrollPosition = window.scrollY + window.innerHeight / 3;
-
         let currentSection = 'home';
-
         this.sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.offsetHeight;
-            const sectionId = section.getAttribute('id');
-
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                currentSection = sectionId;
+            if (scrollPosition >= section.offsetTop && scrollPosition < section.offsetTop + section.offsetHeight) {
+                currentSection = section.getAttribute('id');
             }
         });
-
         this.setActiveLink(currentSection);
     }
-
     setActiveLink(sectionId) {
         this.links.forEach(link => {
-            const href = link.getAttribute('href');
-
-            if (href === `#${sectionId}`) {
-                link.classList.add('active');
-                link.setAttribute('aria-current', 'page');
-            } else {
-                link.classList.remove('active');
-                link.removeAttribute('aria-current');
-            }
+            if (link.getAttribute('href') === `#${sectionId}`) link.classList.add('active');
+            else link.classList.remove('active');
         });
     }
 }
-
 
 // ==================== COUNTER ANIMATION ====================
 class CounterAnimation {
     constructor() {
         this.counters = document.querySelectorAll('.stat-number');
         if (!this.counters.length) return;
-
         this.init();
     }
-
     init() {
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
@@ -326,240 +259,501 @@ class CounterAnimation {
                 }
             });
         }, { threshold: 0.5 });
-
         this.counters.forEach(counter => observer.observe(counter));
     }
-
-    animateCounter(element) {
-        const target = parseInt(element.getAttribute('data-target')) || 0;
+    animateCounter(el) {
+        const target = parseInt(el.getAttribute('data-target')) || 0;
         const duration = CONFIG.COUNTER_DURATION;
-        const startTime = performance.now();
-
-        const update = (currentTime) => {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const easeOut = 1 - Math.pow(1 - progress, 4);
-            const current = Math.floor(target * easeOut);
-
-            element.textContent = current + '+';
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            } else {
-                element.textContent = target + '+';
-            }
+        const start = performance.now();
+        const update = (now) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = easeOutCubic(progress);
+            const value = Math.floor(target * eased);
+            el.textContent = value + '+';
+            if (progress < 1) requestAnimationFrame(update);
+            else el.textContent = target + '+';
         };
-
         requestAnimationFrame(update);
     }
 }
 
-// ==================== FORM VALIDATION & SUBMISSION ====================
+// ==================== FORM VALIDATION ====================
 class FormValidation {
     constructor() {
         this.form = document.querySelector('.contact-form');
         if (!this.form) return;
-
         this.init();
     }
-
     init() {
         this.form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (this.validate()) {
-                await this.submitForm();
-            }
-        });
-
-        const inputs = this.form.querySelectorAll('input, textarea, select');
-        inputs.forEach(input => {
-            input.addEventListener('blur', () => this.validateField(input));
-            input.addEventListener('input', () => this.clearError(input));
+            if (this.validate()) await this.submitForm();
         });
     }
-
     async submitForm() {
+        if (!this.form.action) {
+            this.showAlert('error', 'Form configuration error.');
+            return;
+        }
         const btn = this.form.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = '<span>Sending...</span>';
-
-        const formData = new FormData(this.form);
-        const data = Object.fromEntries(formData.entries());
-
         try {
             const response = await fetch(this.form.action, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(data)
+                body: new FormData(this.form)
             });
-
-            const contentType = response.headers.get('content-type');
-            if (contentType && contentType.includes('application/json')) {
-                const result = await response.json();
-                if (response.ok) {
-                    this.showAlert('success', result.message || 'Message sent successfully!');
-                    this.form.reset();
-                } else {
-                    this.showAlert('error', result.error || 'Failed to send message. Please try again.');
-                }
-            } else {
-                // Handle non-JSON response (e.g., Flask redirect with flash message)
-                this.showAlert('success', 'Message sent successfully!');
+            if (response.ok) {
+                this.showAlert('success', 'Message Transmitted Successfully!');
                 this.form.reset();
+            } else {
+                this.showAlert('error', 'Transmission Failed.');
             }
-
-        } catch (error) {
-            console.error('Submission error:', error);
-            this.showAlert('error', 'Network error. Please check your connection and try again.');
+        } catch {
+            this.showAlert('error', 'Network Error.');
         } finally {
             btn.disabled = false;
             btn.innerHTML = originalText;
         }
     }
-
-    showAlert(type, message) {
-        const container = this.form.closest('.section-content');
-        if (!container) return;
-
-        // Remove existing alerts
-        const existingAlerts = container.querySelectorAll('.alert');
-        existingAlerts.forEach(el => el.remove());
-
-        const alertDiv = document.createElement('div');
-        alertDiv.className = `alert alert-${type}`;
-        alertDiv.setAttribute('role', 'alert');
-        alertDiv.setAttribute('aria-live', 'polite');
-        alertDiv.innerHTML = `
-            <span>${message}</span>
-            <button class="alert-close" type="button" aria-label="Close alert">&times;</button>
-        `;
-
-        container.insertBefore(alertDiv, container.firstChild);
-
-        // Close button handler
-        const closeBtn = alertDiv.querySelector('.alert-close');
-        closeBtn.addEventListener('click', () => {
-            alertDiv.style.opacity = '0';
-            alertDiv.style.transform = 'translateY(-10px)';
-            setTimeout(() => alertDiv.remove(), 300);
-        });
-
-        // Auto dismiss
-        setTimeout(() => {
-            if (alertDiv.parentNode) {
-                alertDiv.style.opacity = '0';
-                alertDiv.style.transform = 'translateY(-10px)';
-                setTimeout(() => alertDiv.remove(), 300);
-            }
-        }, CONFIG.ALERT_DURATION);
-    }
-
     validate() {
-        const inputs = this.form.querySelectorAll('input[required], textarea[required], select[required]');
-        let isValid = true;
+        const inputs = this.form.querySelectorAll('input[required], textarea[required]');
+        let valid = true;
+        inputs.forEach(i => { if (!i.value.trim()) valid = false; });
+        return valid;
+    }
+    showAlert(type, msg) {
+        const div = document.createElement('div');
+        div.className = `alert alert-${type}`;
+        div.innerHTML = `<span>${msg}</span>`;
+        this.form.prepend(div);
+        setTimeout(() => div.remove(), CONFIG.ALERT_DURATION);
+    }
+}
 
-        inputs.forEach(input => {
-            if (!this.validateField(input)) {
-                isValid = false;
+// ==================== 3D TILT EFFECT ====================
+class TiltEffect {
+    constructor() {
+        this.cards = document.querySelectorAll('.card, .project-card, .bio-card, .perk-card');
+        this.glareCache = new WeakMap();
+        this.cardStates = new WeakMap();
+        this.init();
+    }
+    init() {
+        this.cards.forEach(card => {
+            this.cardStates.set(card, {
+                currentRotateX: 0,
+                currentRotateY: 0,
+                currentScale: 1,
+                targetRotateX: 0,
+                targetRotateY: 0,
+                targetScale: 1
+            });
+
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const state = this.cardStates.get(card);
+                state.targetRotateX = ((y - centerY) / centerY) * -8;
+                state.targetRotateY = ((x - centerX) / centerX) * 8;
+                state.targetScale = 1.02;
+
+                let glare = this.glareCache.get(card);
+                if (!glare) {
+                    glare = document.createElement('div');
+                    glare.classList.add('glare');
+                    card.appendChild(glare);
+                    this.glareCache.set(card, glare);
+                }
+                glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.2), transparent 50%)`;
+                glare.style.opacity = '1';
+                glare.style.transition = 'opacity 0.3s ease-out';
+            });
+
+            card.addEventListener('mouseleave', () => {
+                const state = this.cardStates.get(card);
+                state.targetRotateX = 0;
+                state.targetRotateY = 0;
+                state.targetScale = 1;
+
+                const glare = this.glareCache.get(card);
+                if (glare) {
+                    glare.style.opacity = '0';
+                }
+            });
+
+            this.animateCard(card);
+        });
+    }
+
+    animateCard(card) {
+        const state = this.cardStates.get(card);
+
+        // Ultra smooth interpolation
+        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.12;
+        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.12;
+        state.currentScale += (state.targetScale - state.currentScale) * 0.12;
+
+        card.style.transform = `perspective(1000px) rotateX(${state.currentRotateX}deg) rotateY(${state.currentRotateY}deg) scale3d(${state.currentScale}, ${state.currentScale}, ${state.currentScale})`;
+        card.style.transition = 'none';
+        card.style.willChange = 'transform';
+
+        requestAnimationFrame(() => this.animateCard(card));
+    }
+}
+
+// ==================== MAGNETIC BUTTONS ====================
+class MagneticButtons {
+    constructor() {
+        this.buttons = document.querySelectorAll('.btn, .nav-link-btn, .theme-toggle');
+        this.buttonStates = new WeakMap();
+        this.init();
+    }
+    init() {
+        this.buttons.forEach(btn => {
+            this.buttonStates.set(btn, { currentX: 0, currentY: 0, targetX: 0, targetY: 0 });
+
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const state = this.buttonStates.get(btn);
+                state.targetX = x * 0.25;
+                state.targetY = y * 0.25;
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                const state = this.buttonStates.get(btn);
+                state.targetX = 0;
+                state.targetY = 0;
+            });
+
+            this.animateButton(btn);
+        });
+    }
+
+    animateButton(btn) {
+        const state = this.buttonStates.get(btn);
+        // Smooth magnetic effect
+        state.currentX += (state.targetX - state.currentX) * 0.15;
+        state.currentY += (state.targetY - state.currentY) * 0.15;
+        btn.style.transform = `translate3d(${state.currentX}px, ${state.currentY}px, 0)`;
+        btn.style.willChange = 'transform';
+        requestAnimationFrame(() => this.animateButton(btn));
+    }
+}
+
+// ==================== ACCORDION ====================
+class Accordion {
+    constructor() {
+        this.triggers = document.querySelectorAll('.accordion-trigger');
+        this.init();
+    }
+    init() {
+        this.triggers.forEach(t => t.addEventListener('click', () => this.toggle(t)));
+    }
+    toggle(trigger) {
+        const item = trigger.closest('.accordion-item');
+        const content = item.querySelector('.accordion-content');
+        const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        document.querySelectorAll('.accordion-item.active').forEach(openItem => {
+            if (openItem !== item) this.close(openItem);
+        });
+        if (isExpanded) this.close(item);
+        else this.open(item);
+    }
+    open(item) {
+        const trigger = item.querySelector('.accordion-trigger');
+        const content = item.querySelector('.accordion-content');
+        item.classList.add('active');
+        trigger.setAttribute('aria-expanded', 'true');
+        content.removeAttribute('hidden');
+        content.style.transition = 'grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+        setTimeout(() => {
+            content.style.gridTemplateRows = '1fr';
+            content.style.opacity = '1';
+        }, 10);
+    }
+    close(item) {
+        const trigger = item.querySelector('.accordion-trigger');
+        const content = item.querySelector('.accordion-content');
+        item.classList.remove('active');
+        trigger.setAttribute('aria-expanded', 'false');
+        content.style.transition = 'grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+        content.style.gridTemplateRows = '0fr';
+        content.style.opacity = '0';
+
+        let transitionCompleted = false;
+        const onEnd = () => {
+            if (!item.classList.contains('active') && !transitionCompleted) {
+                content.setAttribute('hidden', '');
+                transitionCompleted = true;
             }
+            content.removeEventListener('transitionend', onEnd);
+        };
+        content.addEventListener('transitionend', onEnd);
+
+        setTimeout(() => {
+            if (!item.classList.contains('active') && !transitionCompleted) {
+                content.setAttribute('hidden', '');
+                transitionCompleted = true;
+            }
+        }, 550);
+    }
+}
+
+// ==================== CONSTELLATION EFFECT ====================
+class ConstellationEffect {
+    constructor() {
+        this.canvas = document.getElementById('bg-canvas');
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.particles = [];
+        this.mouse = { x: null, y: null };
+        this.particleCount = 70;
+        this.connectionDistance = 120;
+        this.isVisible = true;
+        this.animationId = null;
+        this.init();
+    }
+    init() {
+        this.resize();
+        this.createParticles();
+        window.addEventListener('resize', () => this.resize());
+        window.addEventListener('mousemove', (e) => {
+            this.mouse.x = e.clientX;
+            this.mouse.y = e.clientY;
+        }, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+            this.isVisible = !document.hidden;
+            if (this.isVisible && !this.animationId) this.animate();
         });
 
-        return isValid;
+        this.animate();
     }
-
-    validateField(input) {
-        this.clearError(input);
-
-        if (!input.value.trim()) {
-            this.showError(input, 'This field is required');
-            return false;
-        }
-
-        if (input.type === 'email' && !this.isValidEmail(input.value)) {
-            this.showError(input, 'Please enter a valid email address');
-            return false;
-        }
-
-        if (input.tagName === 'SELECT' && input.value === '') {
-            this.showError(input, 'Please select an option');
-            return false;
-        }
-
-        if (input.name === 'message' && input.value.trim().length < 10) {
-            this.showError(input, 'Message must be at least 10 characters');
-            return false;
-        }
-
-        return true;
+    resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+        if (this.particles.length === 0) return;
+        this.particles.forEach(p => {
+            if (p.x > this.canvas.width) p.x = Math.random() * this.canvas.width;
+            if (p.y > this.canvas.height) p.y = Math.random() * this.canvas.height;
+        });
     }
-
-    isValidEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    createParticles() {
+        for (let i = 0; i < this.particleCount; i++) {
+            this.particles.push({
+                x: Math.random() * this.canvas.width,
+                y: Math.random() * this.canvas.height,
+                vx: (Math.random() - 0.5) * 0.35,
+                vy: (Math.random() - 0.5) * 0.35,
+                size: Math.random() * 2 + 1
+            });
+        }
     }
+    animate() {
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        // Darkened particles: increased opacity from 0.3 to 0.7 in light mode
+        const particleColor = isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.7)';
+        const lineColorBase = isDark ? '255, 255, 255' : '0, 0, 0';
 
-    showError(input, message) {
-        input.style.borderColor = '#ef4444';
-        input.setAttribute('aria-invalid', 'true');
-
-        const group = input.closest('.form-group');
-        if (group) {
-            let error = group.querySelector('.form-error');
-            if (!error) {
-                error = document.createElement('span');
-                error.className = 'form-error';
-                error.style.display = 'block';
-                error.style.color = '#ef4444';
-                error.style.fontSize = '0.875rem';
-                error.style.marginTop = '0.5rem';
-                error.setAttribute('role', 'alert');
-                group.appendChild(error);
+        this.particles.forEach(p => {
+            if (this.mouse.x) {
+                const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 150) {
+                    const force = ((150-dist)/150) * 0.06;
+                    p.vx -= (dx/dist) * force;
+                    p.vy -= (dy/dist) * force;
+                }
             }
-            error.textContent = message;
-        }
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vx *= 0.992; // Smoother damping
+            p.vy *= 0.992;
+
+            if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
+            if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
+
+            this.ctx.beginPath();
+            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            this.ctx.fillStyle = particleColor;
+            this.ctx.fill();
+        });
+        this.connectParticles(lineColorBase);
+        this.animationId = requestAnimationFrame(() => this.animate());
     }
-
-    clearError(input) {
-        input.style.borderColor = '';
-        input.removeAttribute('aria-invalid');
-
-        const group = input.closest('.form-group');
-        if (group) {
-            const error = group.querySelector('.form-error');
-            if (error) error.remove();
+    connectParticles(base) {
+        if (this.mouse.x) {
+            this.particles.forEach(p => {
+                const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < this.connectionDistance) {
+                    this.ctx.beginPath();
+                    this.ctx.strokeStyle = `rgba(${base}, ${0.5 * (1 - dist/this.connectionDistance)})`;
+                    this.ctx.lineWidth = 1;
+                    this.ctx.moveTo(p.x, p.y);
+                    this.ctx.lineTo(this.mouse.x, this.mouse.y);
+                    this.ctx.stroke();
+                }
+            });
+        }
+        for (let i = 0; i < this.particles.length; i++) {
+            for (let j = i + 1; j < this.particles.length; j++) {
+                const dx = this.particles[i].x - this.particles[j].x;
+                const dy = this.particles[i].y - this.particles[j].y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < this.connectionDistance) {
+                    this.ctx.beginPath();
+                    this.ctx.strokeStyle = `rgba(${base}, ${0.13 * (1 - dist/this.connectionDistance)})`;
+                    this.ctx.lineWidth = 0.5;
+                    this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
+                    this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
+                    this.ctx.stroke();
+                }
+            }
         }
     }
 }
 
-// ==================== FADE IN ANIMATION ====================
-class FadeInAnimation {
+// ==================== REALISTIC RAIN EFFECT ====================
+class RainEffect {
     constructor() {
-        this.elements = document.querySelectorAll('.card, .project-card, .timeline-item, .award-item');
-        if (!this.elements.length) return;
-
+        this.canvas = document.getElementById('rain-canvas');
+        if (!this.canvas) return;
+        this.ctx = this.canvas.getContext('2d');
+        this.drops = [];
+        this.splashes = [];
+        this.isVisible = true;
+        this.animationId = null;
         this.init();
     }
-
     init() {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+
+        for (let i = 0; i < 85; i++) {
+            this.drops.push({
+                x: Math.random() * this.canvas.width,
+                y: Math.random() * this.canvas.height,
+                length: Math.random() * 16 + 10,
+                speed: (Math.random() * 3.5 + 2.5) * CONFIG.RAIN_SPEED_MULTIPLIER,
+                vx: (0.35 + (Math.random() - 0.5) * 0.12) * CONFIG.RAIN_SPEED_MULTIPLIER
+            });
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            this.isVisible = !document.hidden;
+            if (this.isVisible && !this.animationId) this.animate();
+        });
+
+        this.animate();
+    }
+    resize() {
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+    }
+    createSplash(x, y, color) {
+        for (let i = 0; i < 2; i++) {
+            this.splashes.push({
+                x: x,
+                y: y,
+                vx: (Math.random() - 0.5) * 1.6 * CONFIG.RAIN_SPEED_MULTIPLIER,
+                vy: (Math.random() - 1) * 2.2 * CONFIG.RAIN_SPEED_MULTIPLIER,
+                life: 1,
+                color: color
+            });
+        }
+    }
+    animate() {
+        if (!this.isVisible) {
+            this.animationId = null;
+            return;
+        }
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const rainColor = isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(0, 0, 0, 0.09)';
+        const splashColor = isDark ? '255, 255, 255' : '0, 0, 0';
+
+        this.ctx.lineWidth = 0.9;
+        this.ctx.lineCap = 'round';
+        this.ctx.strokeStyle = rainColor;
+
+        this.drops.forEach(drop => {
+            this.ctx.beginPath();
+            this.ctx.moveTo(drop.x, drop.y);
+            this.ctx.lineTo(drop.x + drop.vx * 2, drop.y + drop.length);
+            this.ctx.stroke();
+
+            drop.y += drop.speed;
+            drop.x += drop.vx;
+
+            if (drop.y > this.canvas.height) {
+                if (Math.random() > 0.83) this.createSplash(drop.x, this.canvas.height, splashColor);
+                drop.y = -drop.length;
+                drop.x = Math.random() * this.canvas.width;
+            }
+        });
+
+        for (let i = this.splashes.length - 1; i >= 0; i--) {
+            const s = this.splashes[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.09 * CONFIG.RAIN_SPEED_MULTIPLIER;
+            s.life -= 0.045;
+
+            if (s.life <= 0) this.splashes.splice(i, 1);
+            else {
+                this.ctx.fillStyle = `rgba(${s.color}, ${s.life * 0.28})`;
+                this.ctx.fillRect(s.x, s.y, 1.3, 1.3);
+            }
+        }
+        this.animationId = requestAnimationFrame(() => this.animate());
+    }
+}
+
+// ==================== SCROLL ANIMATIONS ====================
+class ScrollAnimator {
+    constructor() {
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
                 if (entry.isIntersecting) {
+                    const delay = entry.target.dataset.delay || 0;
                     setTimeout(() => {
+                        entry.target.classList.add(entry.target.dataset.animation || 'animate-fade-up');
                         entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                    }, index * 50);
-                    observer.unobserve(entry.target);
+                    }, delay);
+                    this.observer.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-        this.elements.forEach(el => {
-            el.style.opacity = '0';
-            el.style.transform = 'translateY(20px)';
-            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-            observer.observe(el);
+        this.applyAnimations();
+    }
+    applyAnimations() {
+        const config = [
+            { selector: '.section-title', animation: 'animate-fade-up' },
+            { selector: '.section-description', animation: 'animate-fade-up', delay: 100 },
+            { selector: '.card', animation: 'animate-scale-in', stagger: 100 },
+            { selector: '.project-card', animation: 'animate-fade-up', stagger: 150 },
+            { selector: '.award-item', animation: 'animate-slide-right', stagger: 100 },
+            { selector: '.timeline-item', animation: 'animate-fade-up', stagger: 200 },
+            { selector: '.tag', animation: 'animate-scale-in', stagger: 50 },
+            { selector: '.bio-text', animation: 'animate-fade-in' },
+            { selector: '.form-group', animation: 'animate-fade-up', stagger: 100 }
+        ];
+        config.forEach(({ selector, animation, delay, stagger }) => {
+            document.querySelectorAll(selector).forEach((el, index) => {
+                el.classList.add('animate-on-scroll');
+                el.dataset.animation = animation;
+                const totalDelay = (delay || 0) + (stagger ? (index % 10) * stagger : 0);
+                if (totalDelay) el.dataset.delay = totalDelay;
+                this.observer.observe(el);
+            });
         });
     }
 }
@@ -568,75 +762,53 @@ class FadeInAnimation {
 class AlertHandler {
     constructor() {
         this.alerts = document.querySelectorAll('.alert');
-        if (!this.alerts.length) return;
-
         this.init();
     }
-
     init() {
         this.alerts.forEach(alert => {
-            const closeBtn = alert.querySelector('.alert-close');
-            if (closeBtn) {
-                closeBtn.addEventListener('click', () => this.hideAlert(alert));
-            }
-
-            setTimeout(() => this.hideAlert(alert), CONFIG.ALERT_DURATION);
+            alert.querySelector('.alert-close')?.addEventListener('click', () => alert.remove());
+            setTimeout(() => alert.remove(), CONFIG.ALERT_DURATION);
         });
-    }
-
-    hideAlert(alert) {
-        if (!alert.parentNode) return;
-
-        alert.style.opacity = '0';
-        alert.style.transform = 'translateY(-10px)';
-        setTimeout(() => {
-            if (alert.parentNode) alert.remove();
-        }, 300);
     }
 }
 
 // ==================== HASH NAVIGATION ====================
 class HashNavigation {
     constructor() {
-        if (!window.location.hash) return;
-
-        setTimeout(() => {
-            const target = document.querySelector(window.location.hash);
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        }, 100);
+        if (window.location.hash) {
+            setTimeout(() => {
+                const target = document.querySelector(window.location.hash);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
     }
 }
 
 // ==================== INITIALIZE ====================
 document.addEventListener('DOMContentLoaded', () => {
     new CustomCursor();
+    new ScrollToTop();
     new ScrollProgress();
     new ThemeToggle();
     new Navigation();
     new CounterAnimation();
     new FormValidation();
-    new FadeInAnimation();
+    new ScrollAnimator();
     new AlertHandler();
     new HashNavigation();
+    new TiltEffect();
+    new MagneticButtons();
+    new Accordion();
+    new ConstellationEffect();
+    new RainEffect();
 });
 
 // ==================== PAGE LOAD ====================
-window.addEventListener('load', () => {
-    document.body.classList.add('loaded');
-});
+window.addEventListener('load', () => document.body.classList.add('loaded'));
 
 // ==================== PERFORMANCE OPTIMIZATION ====================
-// Preload critical resources
 if ('IntersectionObserver' in window) {
-    // Use native lazy loading
-    document.querySelectorAll('img[loading="lazy"]').forEach(img => {
-        img.setAttribute('loading', 'lazy');
-    });
+    document.querySelectorAll('img[loading="lazy"]').forEach(img => img.setAttribute('loading', 'lazy'));
 }
 
-// Console Signature
 console.log('%c🚀 Abinaav K. Portfolio', 'font-size: 20px; font-weight: bold; background: linear-gradient(90deg, #000, #666); color: #fff; padding: 10px 20px; border-radius: 5px;');
-console.log('%c💼 Systems Architect | IoT Engineer', 'font-size: 14px; color: #666; padding: 5px 0;');
-console.log('%c⚡ Built with vanilla JS • No frameworks • Pure performance', 'font-size: 12px; color: #999;');

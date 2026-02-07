@@ -17,7 +17,8 @@
     "/github": "https://github.com/Abinaav-K876",
     "/instagram": "https://instagram.com/abinaavk",
     "/email": "mailto:gaiake.abinaav@gmail.com",
-    "/profile": "https://arvindhan.com"
+    "/profile": "https://arvindhan.com",
+    "/gaia": "https://gaiasentinel.online"
   },
   "pages": {
     "home": {
@@ -136,65 +137,67 @@
         {
           "school": "IIT Madras",
           "program": "BS Degree Program - Data Science & AI",
-          "year": "2024",
+          "year": "2025",
           "status": "Certified",
           "desc": "Completed certification in Data Science and Artificial Intelligence with focus on statistical modeling and machine learning fundamentals."
         },
         {
           "school": "Sandipani Vidyalaya",
           "program": "CBSE Class XI - Computer Science",
-          "year": "2024 - Present",
+          "year": "2025 - Present",
           "status": "Pursuing",
           "desc": "Specializing in Computer Science with advanced electives in Systems Architecture, IoT Engineering, and Full-Stack Development."
         },
         {
           "school": "L.M. Dadha Sr. Sec. School",
           "program": "CBSE LKG - Class X",
-          "year": "2011 - 2024",
+          "year": "2013 - 2025",
           "status": "Completed",
           "desc": "Completed CBSE Class 10 with 84%, ranked in top 10% of cohort. Active in robotics club and competitive programming."
         },
         {
-          "school": "DAV Public School",
-          "program": "Pre-Kindergarten",
-          "year": "2010 - 2011",
+          "school": "Chhathrapathy Shivaji DAV Secondary School",
+          "program": "Pre-Kg",
+          "year": "2012 - 2013",
           "status": "Completed",
           "desc": "Foundation in early childhood education and cognitive development."
         }
       ],
       "skills": {
         "languages": [
-          {"name": "Python",
+          {
+            "name": "Python",
             "level": "Expert",
-            "years": 7},
-
-          {"name": "JavaScript",
+            "years": 7
+          },
+          {
+            "name": "JavaScript",
             "level": "Advanced",
-            "years": 4},
-
-          {"name": "HTML/CSS",
+            "years": 4
+          },
+          {
+            "name": "HTML/CSS",
             "level": "Advanced",
-            "years": 5},
-
-          {"name": "SQL",
+            "years": 5
+          },
+          {
+            "name": "SQL",
             "level": "Intermediate",
-            "years": 3}
+            "years": 3
+          }
         ],
-
         "frameworks": [
           "Flask",
           "Tkinter",
           "Custom Tkinter",
           "Kivy"
         ],
-
         "databases": [
           "PostgreSQL",
           "MySQL",
           "SQLite",
           "Supabase"
         ],
-
         "iot_embedded": [
           "ESP32/ESP8266",
           "Arduino",
@@ -202,14 +205,12 @@
           "MicroPython",
           "Sensor Integration"
         ],
-
         "devops": [
           "Git/GitHub",
           "Linux/Ubuntu",
           "Nginx",
           "Cloud Platforms (GCP, Railway)"
         ],
-
         "specializations": [
           "IoT Architecture",
           "Real-time Systems",
@@ -219,9 +220,11 @@
           "System Integration"
         ]
       },
-
-      "languages": ["English (Fluent)", "Tamil (Fluent)", "Telugu (Native)"],
-
+      "languages": [
+        "English (Fluent)",
+        "Tamil (Fluent)",
+        "Telugu (Native)"
+      ],
       "interests": [
         "IoT & Smart Home Automation",
         "Competitive Programming",
@@ -234,7 +237,6 @@
       ]
     }
   },
-
   "projects": [
     {
       "id": 1,
@@ -265,7 +267,7 @@
       },
       "links": {
         "github": "#",
-        "demo": "gaiasentinel.online",
+        "demo": "https://gaiasentinel.online",
         "docs": "#"
       }
     },
@@ -296,7 +298,8 @@
       },
       "links": {
         "github": "#",
-        "demo": "#"
+        "demo": "#",
+        "docs": "#"
       }
     },
     {
@@ -325,7 +328,8 @@
       },
       "links": {
         "github": "#",
-        "demo": "#"
+        "demo": "#",
+        "docs": "#"
       }
     },
     {
@@ -358,7 +362,8 @@
       },
       "links": {
         "github": "#",
-        "demo": "#"
+        "demo": "#",
+        "docs": "#"
       }
     },
     {
@@ -387,19 +392,19 @@
       },
       "links": {
         "github": "#",
-        "demo": "#"
+        "demo": "#",
+        "docs": "#"
       }
     }
   ],
-
-"contact": {
+  "contact": {
     "header": "Let's Build Something",
     "text": "Open to collaboration on IoT ecosystems, full-stack development, and high-performance Python architecture. Whether you have a project idea, internship opportunity, or just want to connect—let's talk.",
     "cta": "Send Message",
     "response_time": "Usually responds within 24 hours"
   },
-
-  "collaborators": [{
+  "collaborators": [
+    {
       "id": 1,
       "name": "Arvindhan A.",
       "role": "Founder & Technical Lead",
@@ -407,9 +412,10 @@
       "social": {
         "profile": "https://arvindhan.com",
         "github": "https://github.com/",
-        "email": "gaiake.arvindhan@gmail.com"}}],
-
-
+        "email": "gaiake.arvindhan@gmail.com"
+      }
+    }
+  ],
   "meta": {
     "version": "1.0.0",
     "last_updated": "2026-02-05",
