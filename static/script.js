@@ -8,7 +8,7 @@ const CONFIG = {
     DEBOUNCE_DELAY: 10,
     MAX_PARTICLES: 5000,
     RAIN_SPEED_MULTIPLIER: 0.6, // Slower, more atmospheric rain
-    ANIMATION_SMOOTHNESS: 0.08 // More fluid interpolation
+    ANIMATION_SMOOTHNESS: 0.05 // Ultra fluid interpolation
 };
 
 // ==================== UTILITY FUNCTIONS ====================
@@ -131,7 +131,7 @@ class ScrollProgress {
         this.currentProgress = 0;
         this.targetProgress = 0;
         this.update = throttle(() => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             this.targetProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         }, 16);
@@ -513,126 +513,6 @@ class Accordion {
     }
 }
 
-// ==================== CONSTELLATION EFFECT ====================
-class ConstellationEffect {
-    constructor() {
-        this.canvas = document.getElementById('bg-canvas');
-        if (!this.canvas) return;
-        this.ctx = this.canvas.getContext('2d');
-        this.particles = [];
-        this.mouse = { x: null, y: null };
-        this.particleCount = 150;
-        this.connectionDistance = 120;
-        this.isVisible = true;
-        this.animationId = null;
-        this.init();
-    }
-    init() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        this.resize();
-        this.createParticles();
-        window.addEventListener('resize', debounce(() => this.resize(), 200));
-        window.addEventListener('mousemove', (e) => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
-        }, { passive: true });
-
-        document.addEventListener('visibilitychange', () => {
-            this.isVisible = !document.hidden;
-            if (this.isVisible && !this.animationId) this.animate();
-        });
-
-        this.animate();
-    }
-    resize() {
-        this.canvas.width = window.innerWidth;
-        this.canvas.height = window.innerHeight;
-        if (this.particles.length === 0) return;
-        this.particles.forEach(p => {
-            if (p.x > this.canvas.width) p.x = Math.random() * this.canvas.width;
-            if (p.y > this.canvas.height) p.y = Math.random() * this.canvas.height;
-        });
-    }
-    createParticles() {
-        for (let i = 0; i < this.particleCount; i++) {
-            this.particles.push({
-                x: Math.random() * this.canvas.width,
-                y: Math.random() * this.canvas.height,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: (Math.random() - 0.5) * 0.35,
-                size: Math.random() * 2 + 1
-            });
-        }
-    }
-    animate() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        
-        // Calibrated colors (No CSS opacity interference)
-        // Light Mode: Darker particles (0.9)
-        // Dark Mode: Visible white particles (0.3)
-        const particleColor = isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.9)';
-        const lineColorBase = isDark ? '255, 255, 255' : '0, 0, 0';
-
-        this.particles.forEach(p => {
-            if (this.mouse.x) {
-                const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
-                if (dist < 150) {
-                    const force = ((150-dist)/150) * 0.06;
-                    p.vx -= (dx/dist) * force;
-                    p.vy -= (dy/dist) * force;
-                }
-            }
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.995; // Smoother damping
-            p.vy *= 0.995;
-
-            if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
-
-            this.ctx.beginPath();
-            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            this.ctx.fillStyle = particleColor;
-            this.ctx.fill();
-        });
-        this.connectParticles(lineColorBase);
-        this.animationId = requestAnimationFrame(() => this.animate());
-    }
-    connectParticles(base) {
-        if (this.mouse.x) {
-            this.particles.forEach(p => {
-                const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
-                if (dist < this.connectionDistance) {
-                    this.ctx.beginPath();
-                    // Reduced opacity multiplier to 0.25 (was 0.5) because CSS opacity is gone
-                    this.ctx.strokeStyle = `rgba(${base}, ${0.25 * (1 - dist/this.connectionDistance)})`;
-                    this.ctx.lineWidth = 1;
-                    this.ctx.moveTo(p.x, p.y);
-                    this.ctx.lineTo(this.mouse.x, this.mouse.y);
-                    this.ctx.stroke();
-                }
-            });
-        }
-        for (let i = 0; i < this.particles.length; i++) {
-            for (let j = i + 1; j < this.particles.length; j++) {
-                const dx = this.particles[i].x - this.particles[j].x;
-                const dy = this.particles[i].y - this.particles[j].y;
-                const dist = Math.sqrt(dx*dx + dy*dy);
-                if (dist < this.connectionDistance) {
-                    this.ctx.beginPath();
-                    // Reduced opacity multiplier to 0.08 (was 0.13)
-                    this.ctx.strokeStyle = `rgba(${base}, ${0.08 * (1 - dist/this.connectionDistance)})`;
-                    this.ctx.lineWidth = 0.5;
-                    this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
-                    this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
-                    this.ctx.stroke();
-                }
-            }
-        }
-    }
-}
-
 // ==================== REALISTIC RAIN EFFECT ====================
 class RainEffect {
     constructor() {
@@ -693,11 +573,11 @@ class RainEffect {
         
         // Calibrated Rain Colors
         // Light Mode: Slightly darker rain (0.15)
-        // Dark Mode: Visible white rain (0.12)
-        const rainColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.15)';
-        const splashColor = isDark ? '255, 255, 255' : '0, 0, 0';
+        // Dark Mode: Light Blue rain for better visibility
+        const rainColor = isDark ? 'rgba(100, 200, 255, 0.6)' : 'rgba(0, 0, 0, 0.15)';
+        const splashColor = isDark ? '100, 200, 255' : '0, 0, 0';
 
-        this.ctx.lineWidth = 0.9;
+        this.ctx.lineWidth = 1.1; // Slightly thicker rain for visibility
         this.ctx.lineCap = 'round';
         this.ctx.strokeStyle = rainColor;
 
@@ -819,7 +699,6 @@ document.addEventListener('DOMContentLoaded', () => {
     new TiltEffect();
     new MagneticButtons();
     new Accordion();
-    new ConstellationEffect();
     new RainEffect();
 });
 
