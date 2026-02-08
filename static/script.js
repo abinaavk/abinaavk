@@ -7,8 +7,8 @@ const CONFIG = {
     ALERT_DURATION: 5000,
     DEBOUNCE_DELAY: 10,
     MAX_PARTICLES: 5000,
-    RAIN_SPEED_MULTIPLIER: 0.7, // Balanced speed
-    ANIMATION_SMOOTHNESS: 0.1 // Smooth interpolation
+    RAIN_SPEED_MULTIPLIER: 0.6, // Slower, more atmospheric rain
+    ANIMATION_SMOOTHNESS: 0.08 // More fluid interpolation
 };
 
 // ==================== UTILITY FUNCTIONS ====================
@@ -76,21 +76,9 @@ class CustomCursor {
 
         document.addEventListener('touchstart', () => {
             this.isActive = false;
-            this.dot.style.display = 'none';
-            this.outline.style.display = 'none';
+            if (this.dot) this.dot.style.display = 'none';
+            if (this.outline) this.outline.style.display = 'none';
         }, { passive: true });
-
-        document.addEventListener('mouseleave', () => {
-            this.dot.style.opacity = '0';
-            this.outline.style.opacity = '0';
-        });
-
-        document.addEventListener('mouseenter', () => {
-            if (this.isActive) {
-                this.dot.style.opacity = '1';
-                this.outline.style.opacity = '0.5';
-            }
-        });
 
         document.addEventListener('mousedown', () => {
             this.dot.classList.add('click');
@@ -107,13 +95,16 @@ class CustomCursor {
 
     animate() {
         if (!this.isActive) return;
-        // Buttery smooth cursor
-        this.dotX += (this.mouseX - this.dotX) * 0.85;
-        this.dotY += (this.mouseY - this.dotY) * 0.85;
-        this.outlineX += (this.mouseX - this.outlineX) * 0.15;
-        this.outlineY += (this.mouseY - this.outlineY) * 0.15;
+        
+        // Liquid trail logic - very soft follow
+        this.dotX += (this.mouseX - this.dotX) * 0.1; 
+        this.dotY += (this.mouseY - this.dotY) * 0.1;
+        this.outlineX += (this.mouseX - this.outlineX) * 0.05;
+        this.outlineY += (this.mouseY - this.outlineY) * 0.05;
+        
         this.dot.style.transform = `translate3d(${this.dotX}px, ${this.dotY}px, 0)`;
         this.outline.style.transform = `translate3d(${this.outlineX}px, ${this.outlineY}px, 0)`;
+        
         requestAnimationFrame(() => this.animate());
     }
 
@@ -291,27 +282,36 @@ class FormValidation {
         });
     }
     async submitForm() {
-        if (!this.form.action) {
-            this.showAlert('error', 'Form configuration error.');
-            return;
-        }
         const btn = this.form.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = '<span>Sending...</span>';
+        
         try {
-            const response = await fetch(this.form.action, {
+            // Convert FormData to JSON object for API endpoint
+            const formData = new FormData(this.form);
+            const data = Object.fromEntries(formData.entries());
+
+            const response = await fetch('/api/contact', {
                 method: 'POST',
-                body: new FormData(this.form)
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
             });
-            if (response.ok) {
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
                 this.showAlert('success', 'Message Transmitted Successfully!');
                 this.form.reset();
             } else {
-                this.showAlert('error', 'Transmission Failed.');
+                this.showAlert('error', result.error || 'Transmission Failed.');
             }
-        } catch {
-            this.showAlert('error', 'Network Error.');
+        } catch (e) {
+            console.error(e);
+            this.showAlert('error', 'Network Error. Please try again.');
         } finally {
             btn.disabled = false;
             btn.innerHTML = originalText;
@@ -352,27 +352,29 @@ class TiltEffect {
             });
 
             card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
+                requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
 
-                const state = this.cardStates.get(card);
-                state.targetRotateX = ((y - centerY) / centerY) * -8;
-                state.targetRotateY = ((x - centerX) / centerX) * 8;
-                state.targetScale = 1.02;
+                    const state = this.cardStates.get(card);
+                    state.targetRotateX = ((y - centerY) / centerY) * -5; // Reduced max tilt for subtlety
+                    state.targetRotateY = ((x - centerX) / centerX) * 5;
+                    state.targetScale = 1.015; // Subtle scale
 
-                let glare = this.glareCache.get(card);
-                if (!glare) {
-                    glare = document.createElement('div');
-                    glare.classList.add('glare');
-                    card.appendChild(glare);
-                    this.glareCache.set(card, glare);
-                }
-                glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.2), transparent 50%)`;
-                glare.style.opacity = '1';
-                glare.style.transition = 'opacity 0.3s ease-out';
+                    let glare = this.glareCache.get(card);
+                    if (!glare) {
+                        glare = document.createElement('div');
+                        glare.classList.add('glare');
+                        card.appendChild(glare);
+                        this.glareCache.set(card, glare);
+                    }
+                    glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.15), transparent 50%)`;
+                    glare.style.opacity = '1';
+                    glare.style.transition = 'opacity 0.5s ease-out'; // Smoother glare fade
+                });
             });
 
             card.addEventListener('mouseleave', () => {
@@ -384,6 +386,8 @@ class TiltEffect {
                 const glare = this.glareCache.get(card);
                 if (glare) {
                     glare.style.opacity = '0';
+                    // Ensure glare transition matches the smoother fade defined in mousemove
+                    glare.style.transition = 'opacity 0.6s ease-out';
                 }
             });
 
@@ -394,10 +398,10 @@ class TiltEffect {
     animateCard(card) {
         const state = this.cardStates.get(card);
 
-        // Ultra smooth interpolation
-        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.12;
-        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.12;
-        state.currentScale += (state.targetScale - state.currentScale) * 0.12;
+        // Ultra smooth interpolation - reduced even further for "heavy" feel
+        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.05;
+        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.05;
+        state.currentScale += (state.targetScale - state.currentScale) * 0.05;
 
         card.style.transform = `perspective(1000px) rotateX(${state.currentRotateX}deg) rotateY(${state.currentRotateY}deg) scale3d(${state.currentScale}, ${state.currentScale}, ${state.currentScale})`;
         card.style.transition = 'none';
@@ -440,8 +444,8 @@ class MagneticButtons {
     animateButton(btn) {
         const state = this.buttonStates.get(btn);
         // Smooth magnetic effect
-        state.currentX += (state.targetX - state.currentX) * 0.15;
-        state.currentY += (state.targetY - state.currentY) * 0.15;
+        state.currentX += (state.targetX - state.currentX) * 0.1;
+        state.currentY += (state.targetY - state.currentY) * 0.1;
         btn.style.transform = `translate3d(${state.currentX}px, ${state.currentY}px, 0)`;
         btn.style.willChange = 'transform';
         requestAnimationFrame(() => this.animateButton(btn));
@@ -473,7 +477,8 @@ class Accordion {
         item.classList.add('active');
         trigger.setAttribute('aria-expanded', 'true');
         content.removeAttribute('hidden');
-        content.style.transition = 'grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+        // Smoother expansion with custom bezier
+        content.style.transition = 'grid-template-rows 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s ease-out';
         setTimeout(() => {
             content.style.gridTemplateRows = '1fr';
             content.style.opacity = '1';
@@ -484,7 +489,8 @@ class Accordion {
         const content = item.querySelector('.accordion-content');
         item.classList.remove('active');
         trigger.setAttribute('aria-expanded', 'false');
-        content.style.transition = 'grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+        // Match opening smoothness
+        content.style.transition = 'grid-template-rows 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease-in';
         content.style.gridTemplateRows = '0fr';
         content.style.opacity = '0';
 
@@ -515,16 +521,17 @@ class ConstellationEffect {
         this.ctx = this.canvas.getContext('2d');
         this.particles = [];
         this.mouse = { x: null, y: null };
-        this.particleCount = 70;
+        this.particleCount = 150;
         this.connectionDistance = 120;
         this.isVisible = true;
         this.animationId = null;
         this.init();
     }
     init() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         this.resize();
         this.createParticles();
-        window.addEventListener('resize', () => this.resize());
+        window.addEventListener('resize', debounce(() => this.resize(), 200));
         window.addEventListener('mousemove', (e) => {
             this.mouse.x = e.clientX;
             this.mouse.y = e.clientY;
@@ -560,8 +567,11 @@ class ConstellationEffect {
     animate() {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        // Darkened particles: increased opacity from 0.3 to 0.7 in light mode
-        const particleColor = isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.7)';
+        
+        // Calibrated colors (No CSS opacity interference)
+        // Light Mode: Darker particles (0.9)
+        // Dark Mode: Visible white particles (0.3)
+        const particleColor = isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.9)';
         const lineColorBase = isDark ? '255, 255, 255' : '0, 0, 0';
 
         this.particles.forEach(p => {
@@ -575,8 +585,8 @@ class ConstellationEffect {
             }
             p.x += p.vx;
             p.y += p.vy;
-            p.vx *= 0.992; // Smoother damping
-            p.vy *= 0.992;
+            p.vx *= 0.995; // Smoother damping
+            p.vy *= 0.995;
 
             if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
             if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
@@ -595,7 +605,8 @@ class ConstellationEffect {
                 const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
                 if (dist < this.connectionDistance) {
                     this.ctx.beginPath();
-                    this.ctx.strokeStyle = `rgba(${base}, ${0.5 * (1 - dist/this.connectionDistance)})`;
+                    // Reduced opacity multiplier to 0.25 (was 0.5) because CSS opacity is gone
+                    this.ctx.strokeStyle = `rgba(${base}, ${0.25 * (1 - dist/this.connectionDistance)})`;
                     this.ctx.lineWidth = 1;
                     this.ctx.moveTo(p.x, p.y);
                     this.ctx.lineTo(this.mouse.x, this.mouse.y);
@@ -610,7 +621,8 @@ class ConstellationEffect {
                 const dist = Math.sqrt(dx*dx + dy*dy);
                 if (dist < this.connectionDistance) {
                     this.ctx.beginPath();
-                    this.ctx.strokeStyle = `rgba(${base}, ${0.13 * (1 - dist/this.connectionDistance)})`;
+                    // Reduced opacity multiplier to 0.08 (was 0.13)
+                    this.ctx.strokeStyle = `rgba(${base}, ${0.08 * (1 - dist/this.connectionDistance)})`;
                     this.ctx.lineWidth = 0.5;
                     this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
                     this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
@@ -634,8 +646,9 @@ class RainEffect {
         this.init();
     }
     init() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+        window.addEventListener('resize', debounce(() => this.resize(), 200));
 
         for (let i = 0; i < 85; i++) {
             this.drops.push({
@@ -677,7 +690,11 @@ class RainEffect {
         }
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const rainColor = isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(0, 0, 0, 0.09)';
+        
+        // Calibrated Rain Colors
+        // Light Mode: Slightly darker rain (0.15)
+        // Dark Mode: Visible white rain (0.12)
+        const rainColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.15)';
         const splashColor = isDark ? '255, 255, 255' : '0, 0, 0';
 
         this.ctx.lineWidth = 0.9;
@@ -709,7 +726,10 @@ class RainEffect {
 
             if (s.life <= 0) this.splashes.splice(i, 1);
             else {
-                this.ctx.fillStyle = `rgba(${s.color}, ${s.life * 0.28})`;
+                // Reduced max opacity multiplier to 0.4 (was 0.28 but with global opacity)
+                // Actually, 0.28 * 0.15 ~= 0.04. So 0.4 is much stronger.
+                // Let's go with 0.3 for a balanced splash.
+                this.ctx.fillStyle = `rgba(${s.color}, ${s.life * 0.3})`;
                 this.ctx.fillRect(s.x, s.y, 1.3, 1.3);
             }
         }
@@ -810,5 +830,3 @@ window.addEventListener('load', () => document.body.classList.add('loaded'));
 if ('IntersectionObserver' in window) {
     document.querySelectorAll('img[loading="lazy"]').forEach(img => img.setAttribute('loading', 'lazy'));
 }
-
-console.log('%c🚀 Abinaav K. Portfolio', 'font-size: 20px; font-weight: bold; background: linear-gradient(90deg, #000, #666); color: #fff; padding: 10px 20px; border-radius: 5px;');
