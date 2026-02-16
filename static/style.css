@@ -4,9 +4,9 @@
     --bg-primary: #ffffff;
     --bg-secondary: #fafafa;
     --bg-tertiary: #f5f5f5;
-    --text-primary: #0a0a0a;
-    --text-secondary: #525252;
-    --text-tertiary: #737373;
+    --text-primary: #000000; /* Pure black for max contrast */
+    --text-secondary: #333333; /* Darker grey */
+    --text-tertiary: #525252; /* Darker tertiary */
     --border-color: #e5e5e5;
     --accent: #0a0a0a;
     --accent-rgb: 10, 10, 10;
@@ -28,22 +28,22 @@
 
     /* Typography */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-xs: 0.75rem;
-    --font-sm: 0.875rem;
-    --font-base: 1rem;
-    --font-lg: 1.125rem;
-    --font-xl: 1.25rem;
-    --font-2xl: 1.5rem;
-    --font-3xl: 1.875rem;
-    --font-4xl: 2.25rem;
-    --font-5xl: 3rem;
+    --font-xs: 0.8rem; /* Increased from 0.75 */
+    --font-sm: 0.95rem; /* Increased from 0.875 */
+    --font-base: 1.05rem; /* Increased from 1rem */
+    --font-lg: 1.2rem; /* Increased from 1.125 */
+    --font-xl: 1.35rem; /* Increased from 1.25 */
+    --font-2xl: 1.6rem;
+    --font-3xl: 2rem;
+    --font-4xl: 2.4rem;
+    --font-5xl: 3.2rem;
 
     /* Effects */
     --radius-sm: 0.5rem;
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-full: 9999px;
-    --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
@@ -99,7 +99,23 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
-    transition: background var(--transition), color var(--transition);
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+    opacity: 0; /* For fade-in */
+}
+
+body.loaded {
+    opacity: 1;
+    transition: opacity 1s ease, background var(--transition), color var(--transition);
+}
+
+/* Global transition for theme switching - Optimized to avoid wildcard performance hit */
+body, .card, .btn, .nav-link, .section-content, .header-content {
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+/* Override transitions for performance-critical moving parts */
+.cursor-dot, .cursor-outline, .scroll-progress, #bg-canvas, #rain-canvas, .glare {
+    transition: none !important;
 }
 
 /* ==================== CUSTOM CURSOR ==================== */
@@ -110,74 +126,62 @@ body {
     left: 0;
     pointer-events: none;
     z-index: 9999;
-    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
-                opacity 0.2s ease,
+    transition: opacity 0.3s ease,
                 background 0.3s ease,
                 border-color 0.3s ease;
+    display: none; /* Hidden until JS initializes */
 }
 
 .cursor-dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    transform: translate(-50%, -50%);
+    margin: -3px 0 0 -3px; /* Centers the 6px dot on the cursor position */
 }
 
 .cursor-outline {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    transform: translate(-50%, -50%);
+    margin: -16px 0 0 -16px; /* Centers the 32px outline on the cursor position */
     opacity: 0.5;
 }
 
 /* Light Theme Cursor */
 [data-theme="light"] .cursor-dot {
-    background: #0a0a0a;
-    mix-blend-mode: normal;
-    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.8),
-                0 0 15px rgba(0, 0, 0, 0.3);
+    background: #000000;
 }
 
 [data-theme="light"] .cursor-outline {
-    border: 1.5px solid #0a0a0a;
-    mix-blend-mode: normal;
-    background: rgba(255, 255, 255, 0.3);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+    border: 1.5px solid #000000;
 }
 
 /* Dark Theme Cursor */
 [data-theme="dark"] .cursor-dot {
     background: #ffffff;
-    mix-blend-mode: normal;
-    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.8),
-                0 0 15px rgba(255, 255, 255, 0.5);
 }
 
 [data-theme="dark"] .cursor-outline {
-    border: 2px solid #ffffff;
-    mix-blend-mode: normal;
-    background: rgba(0, 0, 0, 0.3);
-    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+    border: 1.5px solid #ffffff;
 }
 
 /* Cursor Hover States */
 .cursor-dot.hover {
-    transform: translate(-50%, -50%) scale(2);
+    transform: scale(2);
 }
 
 .cursor-outline.hover {
-    transform: translate(-50%, -50%) scale(1.5);
-    opacity: 0.8;
+    transform: scale(1.5);
+    background: rgba(var(--accent-rgb), 0.1);
 }
 
 /* Cursor Click State */
 .cursor-dot.click {
-    transform: translate(-50%, -50%) scale(0.5);
+    transform: scale(0.5);
 }
 
 .cursor-outline.click {
-    transform: translate(-50%, -50%) scale(1.2);
+    transform: scale(1.2);
 }
 
 /* ==================== SCROLL PROGRESS ==================== */
@@ -491,7 +495,7 @@ body {
     font-weight: 600;
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     cursor: pointer;
     border: none;
     font-family: inherit;
@@ -503,15 +507,16 @@ body {
     content: '';
     position: absolute;
     top: 0;
-    left: -100%;
+    left: 0;
     width: 100%;
     height: 100%;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    transition: 0.5s;
+    transform: translateX(-100%);
+    transition: transform 0.5s;
 }
 
 .btn:hover::after {
-    left: 100%;
+    transform: translateX(100%);
 }
 
 .btn-primary {
@@ -623,7 +628,7 @@ body {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     position: relative;
     overflow: hidden;
 }
@@ -680,7 +685,7 @@ body {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -788,7 +793,7 @@ body {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     position: relative;
     flex: 1; /* Stretch items to fill category height */
     display: flex;
@@ -845,7 +850,7 @@ body {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: all 0.4s ease;
+    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -958,22 +963,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* ==================== PROJECT ACCORDION & INDUSTRIAL TECH STYLE ==================== */
-.accordion-grid {
-    /* Inherits grid layout from .projects-grid */
-    gap: var(--space-lg);
-}
-
-.accordion-item {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    position: relative;
-    overflow: hidden;
-}
-
-/* ==================== MODERN PROJECT CARDS (REFERENCE STYLE) ==================== */
+/* ==================== MODERN PROJECT CARDS (ACCORDION STYLE) ==================== */
 .accordion-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -993,7 +983,7 @@ body {
     border-radius: 16px; /* Rounded corners per image */
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02); /* Very soft shadow */
     overflow: hidden;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
     display: flex;
     flex-direction: column;
 }
@@ -1005,24 +995,24 @@ body {
 }
 
 .accordion-item:hover {
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
-    transform: translateY(-2px);
-    border-color: #e5e5e5;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+    border-color: rgba(var(--accent-rgb), 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.accordion-item {
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                box-shadow 0.3s cubic-bezier(0.25, 1, 0.5, 1),
+                border-color 0.3s ease;
 }
 
 .accordion-item.active {
-    grid-column: span 2;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-    border-color: var(--accent); /* Accent border only when active */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    border-color: var(--accent);
 }
 
-@media (max-width: 768px) {
-    .accordion-item.active {
-        grid-column: span 1;
-    }
-}
-
-/* Header / Trigger */
+/* Header / Trigger — padding here means the entire card header row is the click target */
 .accordion-trigger {
     width: 100%;
     display: grid;
@@ -1030,12 +1020,20 @@ body {
     grid-template-columns: auto 1fr auto auto;
     align-items: center;
     gap: 1.5rem;
+    padding: var(--space-xl) var(--space-xl);
     background: transparent;
     border: none;
     cursor: pointer;
     text-align: left;
     color: inherit;
     font-family: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove card-level padding — trigger padding controls the layout at all sizes */
+.project-card.accordion-item,
+.card.accordion-item {
+    padding: 0 !important;
 }
 
 .header-left {
@@ -1124,12 +1122,12 @@ body {
     display: contents; /* Let parent flex handle layout */
 }
 
-/* Content Area */
+/* Content Area — animated entirely via JS to avoid CSS race condition */
 .accordion-content {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     opacity: 0;
+    /* No CSS transition here — JS sets inline transitions to control timing */
 }
 
 .accordion-content[hidden] {
@@ -1137,14 +1135,13 @@ body {
 }
 
 .accordion-item.active .accordion-content {
-    grid-template-rows: 1fr;
-    opacity: 1;
+    /* Only non-animated visual states here; grid-template-rows & opacity controlled by JS */
     border-top: 1px solid var(--border-color);
 }
 
 .details-wrapper {
     overflow: hidden;
-    padding: 1.5rem 2rem; /* Reduced from 2rem */
+    padding: var(--space-md) var(--space-xl) var(--space-xl);
 }
 
 /* Typography & Inner Elements */
@@ -1348,43 +1345,6 @@ body {
     color: var(--text-tertiary);
     margin-bottom: 1rem;
     font-weight: 700;
-}
-
-/* 1. Core Languages Bars */
-.skill-item {
-    margin-bottom: 1.25rem;
-}
-
-.skill-info {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
-}
-
-.skill-name {
-    font-weight: 600;
-    color: var(--text-primary);
-}
-
-.skill-meta {
-    font-size: 0.75rem;
-    color: var(--text-tertiary);
-    font-family: monospace;
-}
-
-.skill-track {
-    height: 4px;
-    background: var(--bg-tertiary);
-    border-radius: 2px;
-    overflow: hidden;
-}
-
-.skill-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 2px;
-    transition: width 1s ease;
 }
 
 /* 2. Specialization Cards */
@@ -1852,7 +1812,8 @@ select:hover {
     font-size: var(--font-sm);
     color: var(--text-secondary);
     flex-wrap: wrap;
-    gap: var(--space-md);
+    gap: var(--space-xl);
+    padding: var(--space-md) 0;
 }
 
 .footer-status {
@@ -1888,43 +1849,6 @@ select:hover {
                 box-shadow 0.3s ease, 
                 color 0.3s ease;
     will-change: transform;
-}
-
-/* ==================== GLITCH EFFECT ==================== */
-.hero-title {
-    position: relative;
-}
-
-.hero-title::before,
-.hero-title::after {
-    content: attr(data-text); /* Requires JS to set data-text, or we assume text content */
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0.8;
-}
-
-.hero-title:hover::before {
-    color: #ff00c1;
-    z-index: -1;
-    animation: glitch-effect 3s infinite;
-}
-
-.hero-title:hover::after {
-    color: #00fff9;
-    z-index: -2;
-    animation: glitch-effect 2s infinite reverse;
-}
-
-@keyframes glitch-effect {
-    0% { clip-path: inset(50% 0 30% 0); transform: translate(-5px, 0); }
-    20% { clip-path: inset(10% 0 60% 0); transform: translate(5px, 0); }
-    40% { clip-path: inset(80% 0 5% 0); transform: translate(-5px, 0); }
-    60% { clip-path: inset(10% 0 85% 0); transform: translate(5px, 0); }
-    80% { clip-path: inset(40% 0 40% 0); transform: translate(-5px, 0); }
-    100% { clip-path: inset(50% 0 30% 0); transform: translate(5px, 0); }
 }
 
 /* ==================== ANIMATIONS ==================== */
@@ -2065,21 +1989,28 @@ select:hover {
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(20px);
-    transition: all var(--transition);
-    z-index: 90;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    /* Separate transitions: show/hide is quick, hover lift is fast */
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease,
+                box-shadow 0.2s ease,
+                background-color 0.3s ease;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    -webkit-tap-highlight-color: transparent;
 }
 
 .scroll-to-top.visible {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
 }
 
 .scroll-to-top:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.scroll-to-top:active {
+    transform: scale(0.9);
+    transition: transform 0.1s ease;
 }
 
 @media (max-width: 768px) {
@@ -2089,6 +2020,157 @@ select:hover {
         width: 44px;
         height: 44px;
     }
+}
+
+/* ==================== PAGE LOAD TRANSITION ==================== */
+.page-loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-bar {
+    width: 120px;
+    height: 2px;
+    background: var(--border-color);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.loader-bar::after {
+    content: '';
+    display: block;
+    height: 100%;
+    width: 40%;
+    background: var(--accent);
+    border-radius: inherit;
+    animation: loaderSlide 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes loaderSlide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+}
+
+/* ==================== HAMBURGER BUTTON ==================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: all var(--transition);
+    flex-shrink: 0;
+}
+
+.hamburger:hover {
+    background: var(--bg-tertiary);
+    border-color: var(--text-tertiary);
+}
+
+.hamburger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--text-primary);
+    border-radius: 2px;
+    transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.25s ease;
+    transform-origin: center;
+}
+
+.hamburger.open .hamburger-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open .hamburger-line:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+
+.hamburger.open .hamburger-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* ==================== MOBILE NAV OVERLAY ==================== */
+.mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-md);
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.3s ease,
+                padding 0.3s ease,
+                margin 0.3s ease;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.mobile-nav.open {
+    max-height: 400px;
+    opacity: 1;
+    padding: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.mobile-nav-link {
+    display: block;
+    padding: var(--space-md) var(--space-lg);
+    font-size: var(--font-base);
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+}
+
+.mobile-nav-btn {
+    margin-top: var(--space-xs);
+    background: var(--accent);
+    color: var(--bg-primary) !important;
+    font-weight: 600;
+    text-align: center;
+}
+
+.mobile-nav-btn:hover {
+    opacity: 0.9;
+    background: var(--accent) !important;
 }
 
 /* ==================== MOBILE RESPONSIVE ==================== */
@@ -2423,6 +2505,48 @@ body.loaded {
     }
 }
 
+/* ==================== ACCORDION TRIGGER HOVER ==================== */
+.accordion-trigger:hover .project-title {
+    color: var(--accent);
+    transition: color 0.2s ease;
+}
+
+/* ==================== SECTION TAG ENTRANCE ==================== */
+.section-tag {
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.section-tag:hover {
+    transform: translateY(-2px);
+}
+
+/* ==================== HERO BADGE ENTRANCE ==================== */
+.hero-badge {
+    animation: fadeInDown 0.6s ease 0.1s backwards;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==================== SMOOTH SECTION TRANSITIONS ==================== */
+.section {
+    transition: opacity 0.3s ease;
+}
+
+/* Mobile nav active link highlight */
+.mobile-nav-link.active {
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+}
+
 /* ==================== PRINT STYLES ==================== */
 @media print {
     .cursor-dot,
@@ -2532,7 +2656,15 @@ body.loaded {
     }
 
     .nav {
-        display: none !important;
+        display: none !important; /* Hidden on mobile — hamburger menu is used instead */
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    .mobile-nav {
+        display: flex;
     }
 
     /* ==================== HERO ==================== */
@@ -2726,6 +2858,15 @@ body.loaded {
 
     .project-card {
         padding: var(--space-lg);
+    }
+
+    .accordion-trigger {
+        padding: var(--space-md) var(--space-lg);
+        gap: 1rem;
+    }
+
+    .details-wrapper {
+        padding: var(--space-sm) var(--space-lg) var(--space-lg);
     }
 
     .project-header {

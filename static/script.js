@@ -7,8 +7,8 @@ const CONFIG = {
     ALERT_DURATION: 5000,
     DEBOUNCE_DELAY: 10,
     MAX_PARTICLES: 5000,
-    RAIN_SPEED_MULTIPLIER: 0.7, // Balanced speed
-    ANIMATION_SMOOTHNESS: 0.1 // Smooth interpolation
+    RAIN_SPEED_MULTIPLIER: 0.6, // Slower, more atmospheric rain
+    ANIMATION_SMOOTHNESS: 0.05 // Ultra fluid interpolation
 };
 
 // ==================== UTILITY FUNCTIONS ====================
@@ -76,21 +76,9 @@ class CustomCursor {
 
         document.addEventListener('touchstart', () => {
             this.isActive = false;
-            this.dot.style.display = 'none';
-            this.outline.style.display = 'none';
+            if (this.dot) this.dot.style.display = 'none';
+            if (this.outline) this.outline.style.display = 'none';
         }, { passive: true });
-
-        document.addEventListener('mouseleave', () => {
-            this.dot.style.opacity = '0';
-            this.outline.style.opacity = '0';
-        });
-
-        document.addEventListener('mouseenter', () => {
-            if (this.isActive) {
-                this.dot.style.opacity = '1';
-                this.outline.style.opacity = '0.5';
-            }
-        });
 
         document.addEventListener('mousedown', () => {
             this.dot.classList.add('click');
@@ -107,13 +95,19 @@ class CustomCursor {
 
     animate() {
         if (!this.isActive) return;
-        // Buttery smooth cursor
-        this.dotX += (this.mouseX - this.dotX) * 0.85;
-        this.dotY += (this.mouseY - this.dotY) * 0.85;
-        this.outlineX += (this.mouseX - this.outlineX) * 0.15;
-        this.outlineY += (this.mouseY - this.outlineY) * 0.15;
-        this.dot.style.transform = `translate3d(${this.dotX}px, ${this.dotY}px, 0)`;
-        this.outline.style.transform = `translate3d(${this.outlineX}px, ${this.outlineY}px, 0)`;
+        
+        // Liquid trail logic - very soft follow
+        this.dotX += (this.mouseX - this.dotX) * 0.1; 
+        this.dotY += (this.mouseY - this.dotY) * 0.1;
+        this.outlineX += (this.mouseX - this.outlineX) * 0.05;
+        this.outlineY += (this.mouseY - this.outlineY) * 0.05;
+        
+        // Use left/top so CSS margin centering (-3px / -16px) handles offset correctly
+        this.dot.style.left = this.dotX + 'px';
+        this.dot.style.top = this.dotY + 'px';
+        this.outline.style.left = this.outlineX + 'px';
+        this.outline.style.top = this.outlineY + 'px';
+        
         requestAnimationFrame(() => this.animate());
     }
 
@@ -140,7 +134,7 @@ class ScrollProgress {
         this.currentProgress = 0;
         this.targetProgress = 0;
         this.update = throttle(() => {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             this.targetProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
         }, 16);
@@ -291,34 +285,43 @@ class FormValidation {
         });
     }
     async submitForm() {
-        if (!this.form.action) {
-            this.showAlert('error', 'Form configuration error.');
-            return;
-        }
         const btn = this.form.querySelector('button[type="submit"]');
         const originalText = btn.innerHTML;
         btn.disabled = true;
         btn.innerHTML = '<span>Sending...</span>';
+        
         try {
-            const response = await fetch(this.form.action, {
+            // Convert FormData to JSON object for API endpoint
+            const formData = new FormData(this.form);
+            const data = Object.fromEntries(formData.entries());
+
+            const response = await fetch('/api/contact', {
                 method: 'POST',
-                body: new FormData(this.form)
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
             });
-            if (response.ok) {
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
                 this.showAlert('success', 'Message Transmitted Successfully!');
                 this.form.reset();
             } else {
-                this.showAlert('error', 'Transmission Failed.');
+                this.showAlert('error', result.error || 'Transmission Failed.');
             }
-        } catch {
-            this.showAlert('error', 'Network Error.');
+        } catch (e) {
+            console.error(e);
+            this.showAlert('error', 'Network Error. Please try again.');
         } finally {
             btn.disabled = false;
             btn.innerHTML = originalText;
         }
     }
     validate() {
-        const inputs = this.form.querySelectorAll('input[required], textarea[required]');
+        const inputs = this.form.querySelectorAll('input[required], textarea[required], select[required]');
         let valid = true;
         inputs.forEach(i => { if (!i.value.trim()) valid = false; });
         return valid;
@@ -335,7 +338,8 @@ class FormValidation {
 // ==================== 3D TILT EFFECT ====================
 class TiltEffect {
     constructor() {
-        this.cards = document.querySelectorAll('.card, .project-card, .bio-card, .perk-card');
+        // Exclude .project-card (they are accordion items — tilt fights with accordion transitions)
+        this.cards = document.querySelectorAll('.perk-card, .bio-card, .info-card');
         this.glareCache = new WeakMap();
         this.cardStates = new WeakMap();
         this.init();
@@ -352,27 +356,29 @@ class TiltEffect {
             });
 
             card.addEventListener('mousemove', (e) => {
-                const rect = card.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-                const centerX = rect.width / 2;
-                const centerY = rect.height / 2;
+                requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
 
-                const state = this.cardStates.get(card);
-                state.targetRotateX = ((y - centerY) / centerY) * -8;
-                state.targetRotateY = ((x - centerX) / centerX) * 8;
-                state.targetScale = 1.02;
+                    const state = this.cardStates.get(card);
+                    state.targetRotateX = ((y - centerY) / centerY) * -5; // Reduced max tilt for subtlety
+                    state.targetRotateY = ((x - centerX) / centerX) * 5;
+                    state.targetScale = 1.015; // Subtle scale
 
-                let glare = this.glareCache.get(card);
-                if (!glare) {
-                    glare = document.createElement('div');
-                    glare.classList.add('glare');
-                    card.appendChild(glare);
-                    this.glareCache.set(card, glare);
-                }
-                glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.2), transparent 50%)`;
-                glare.style.opacity = '1';
-                glare.style.transition = 'opacity 0.3s ease-out';
+                    let glare = this.glareCache.get(card);
+                    if (!glare) {
+                        glare = document.createElement('div');
+                        glare.classList.add('glare');
+                        card.appendChild(glare);
+                        this.glareCache.set(card, glare);
+                    }
+                    glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.15), transparent 50%)`;
+                    glare.style.opacity = '1';
+                    glare.style.transition = 'opacity 0.5s ease-out'; // Smoother glare fade
+                });
             });
 
             card.addEventListener('mouseleave', () => {
@@ -384,6 +390,8 @@ class TiltEffect {
                 const glare = this.glareCache.get(card);
                 if (glare) {
                     glare.style.opacity = '0';
+                    // Ensure glare transition matches the smoother fade defined in mousemove
+                    glare.style.transition = 'opacity 0.6s ease-out';
                 }
             });
 
@@ -394,10 +402,10 @@ class TiltEffect {
     animateCard(card) {
         const state = this.cardStates.get(card);
 
-        // Ultra smooth interpolation
-        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.12;
-        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.12;
-        state.currentScale += (state.targetScale - state.currentScale) * 0.12;
+        // Ultra smooth interpolation - reduced even further for "heavy" feel
+        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.05;
+        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.05;
+        state.currentScale += (state.targetScale - state.currentScale) * 0.05;
 
         card.style.transform = `perspective(1000px) rotateX(${state.currentRotateX}deg) rotateY(${state.currentRotateY}deg) scale3d(${state.currentScale}, ${state.currentScale}, ${state.currentScale})`;
         card.style.transition = 'none';
@@ -440,8 +448,8 @@ class MagneticButtons {
     animateButton(btn) {
         const state = this.buttonStates.get(btn);
         // Smooth magnetic effect
-        state.currentX += (state.targetX - state.currentX) * 0.15;
-        state.currentY += (state.targetY - state.currentY) * 0.15;
+        state.currentX += (state.targetX - state.currentX) * 0.1;
+        state.currentY += (state.targetY - state.currentY) * 0.1;
         btn.style.transform = `translate3d(${state.currentX}px, ${state.currentY}px, 0)`;
         btn.style.willChange = 'transform';
         requestAnimationFrame(() => this.animateButton(btn));
@@ -459,8 +467,8 @@ class Accordion {
     }
     toggle(trigger) {
         const item = trigger.closest('.accordion-item');
-        const content = item.querySelector('.accordion-content');
         const isExpanded = trigger.getAttribute('aria-expanded') === 'true';
+        // Close all others first
         document.querySelectorAll('.accordion-item.active').forEach(openItem => {
             if (openItem !== item) this.close(openItem);
         });
@@ -470,154 +478,49 @@ class Accordion {
     open(item) {
         const trigger = item.querySelector('.accordion-trigger');
         const content = item.querySelector('.accordion-content');
-        item.classList.add('active');
-        trigger.setAttribute('aria-expanded', 'true');
+
+        // Step 1: Remove [hidden] so element exists in the DOM at 0fr
         content.removeAttribute('hidden');
-        content.style.transition = 'grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
-        setTimeout(() => {
-            content.style.gridTemplateRows = '1fr';
-            content.style.opacity = '1';
-        }, 10);
+        content.style.transition = 'none';
+        content.style.gridTemplateRows = '0fr';
+        content.style.opacity = '0';
+
+        // Step 2: Two rAF frames — ensures browser registers the 0fr start state
+        // before we begin the transition. Without this, browser skips the animation.
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                content.style.transition =
+                    'grid-template-rows 0.5s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease';
+                content.style.gridTemplateRows = '1fr';
+                content.style.opacity = '1';
+                item.classList.add('active');
+                trigger.setAttribute('aria-expanded', 'true');
+            });
+        });
     }
     close(item) {
         const trigger = item.querySelector('.accordion-trigger');
         const content = item.querySelector('.accordion-content');
+
         item.classList.remove('active');
         trigger.setAttribute('aria-expanded', 'false');
-        content.style.transition = 'grid-template-rows 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease-out';
+
+        content.style.transition =
+            'grid-template-rows 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.3s ease';
         content.style.gridTemplateRows = '0fr';
         content.style.opacity = '0';
 
-        let transitionCompleted = false;
-        const onEnd = () => {
-            if (!item.classList.contains('active') && !transitionCompleted) {
+        const cleanup = () => {
+            if (!item.classList.contains('active')) {
                 content.setAttribute('hidden', '');
-                transitionCompleted = true;
+                // Reset inline styles so next open() starts clean
+                content.style.transition = '';
+                content.style.gridTemplateRows = '';
+                content.style.opacity = '';
             }
-            content.removeEventListener('transitionend', onEnd);
         };
-        content.addEventListener('transitionend', onEnd);
-
-        setTimeout(() => {
-            if (!item.classList.contains('active') && !transitionCompleted) {
-                content.setAttribute('hidden', '');
-                transitionCompleted = true;
-            }
-        }, 550);
-    }
-}
-
-// ==================== CONSTELLATION EFFECT ====================
-class ConstellationEffect {
-    constructor() {
-        this.canvas = document.getElementById('bg-canvas');
-        if (!this.canvas) return;
-        this.ctx = this.canvas.getContext('2d');
-        this.particles = [];
-        this.mouse = { x: null, y: null };
-        this.particleCount = 70;
-        this.connectionDistance = 120;
-        this.isVisible = true;
-        this.animationId = null;
-        this.init();
-    }
-    init() {
-        this.resize();
-        this.createParticles();
-        window.addEventListener('resize', () => this.resize());
-        window.addEventListener('mousemove', (e) => {
-            this.mouse.x = e.clientX;
-            this.mouse.y = e.clientY;
-        }, { passive: true });
-
-        document.addEventListener('visibilitychange', () => {
-            this.isVisible = !document.hidden;
-            if (this.isVisible && !this.animationId) this.animate();
-        });
-
-        this.animate();
-    }
-    resize() {
-        this.canvas.width = window.innerWidth;
-        this.canvas.height = window.innerHeight;
-        if (this.particles.length === 0) return;
-        this.particles.forEach(p => {
-            if (p.x > this.canvas.width) p.x = Math.random() * this.canvas.width;
-            if (p.y > this.canvas.height) p.y = Math.random() * this.canvas.height;
-        });
-    }
-    createParticles() {
-        for (let i = 0; i < this.particleCount; i++) {
-            this.particles.push({
-                x: Math.random() * this.canvas.width,
-                y: Math.random() * this.canvas.height,
-                vx: (Math.random() - 0.5) * 0.35,
-                vy: (Math.random() - 0.5) * 0.35,
-                size: Math.random() * 2 + 1
-            });
-        }
-    }
-    animate() {
-        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        // Darkened particles: increased opacity from 0.3 to 0.7 in light mode
-        const particleColor = isDark ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.7)';
-        const lineColorBase = isDark ? '255, 255, 255' : '0, 0, 0';
-
-        this.particles.forEach(p => {
-            if (this.mouse.x) {
-                const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
-                if (dist < 150) {
-                    const force = ((150-dist)/150) * 0.06;
-                    p.vx -= (dx/dist) * force;
-                    p.vy -= (dy/dist) * force;
-                }
-            }
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vx *= 0.992; // Smoother damping
-            p.vy *= 0.992;
-
-            if (p.x < 0 || p.x > this.canvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > this.canvas.height) p.vy *= -1;
-
-            this.ctx.beginPath();
-            this.ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-            this.ctx.fillStyle = particleColor;
-            this.ctx.fill();
-        });
-        this.connectParticles(lineColorBase);
-        this.animationId = requestAnimationFrame(() => this.animate());
-    }
-    connectParticles(base) {
-        if (this.mouse.x) {
-            this.particles.forEach(p => {
-                const dx = this.mouse.x - p.x, dy = this.mouse.y - p.y, dist = Math.sqrt(dx*dx + dy*dy);
-                if (dist < this.connectionDistance) {
-                    this.ctx.beginPath();
-                    this.ctx.strokeStyle = `rgba(${base}, ${0.5 * (1 - dist/this.connectionDistance)})`;
-                    this.ctx.lineWidth = 1;
-                    this.ctx.moveTo(p.x, p.y);
-                    this.ctx.lineTo(this.mouse.x, this.mouse.y);
-                    this.ctx.stroke();
-                }
-            });
-        }
-        for (let i = 0; i < this.particles.length; i++) {
-            for (let j = i + 1; j < this.particles.length; j++) {
-                const dx = this.particles[i].x - this.particles[j].x;
-                const dy = this.particles[i].y - this.particles[j].y;
-                const dist = Math.sqrt(dx*dx + dy*dy);
-                if (dist < this.connectionDistance) {
-                    this.ctx.beginPath();
-                    this.ctx.strokeStyle = `rgba(${base}, ${0.13 * (1 - dist/this.connectionDistance)})`;
-                    this.ctx.lineWidth = 0.5;
-                    this.ctx.moveTo(this.particles[i].x, this.particles[i].y);
-                    this.ctx.lineTo(this.particles[j].x, this.particles[j].y);
-                    this.ctx.stroke();
-                }
-            }
-        }
+        content.addEventListener('transitionend', cleanup, { once: true });
+        setTimeout(cleanup, 500); // Fallback if transitionend doesn't fire
     }
 }
 
@@ -634,8 +537,9 @@ class RainEffect {
         this.init();
     }
     init() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         this.resize();
-        window.addEventListener('resize', () => this.resize());
+        window.addEventListener('resize', debounce(() => this.resize(), 200));
 
         for (let i = 0; i < 85; i++) {
             this.drops.push({
@@ -677,10 +581,14 @@ class RainEffect {
         }
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const rainColor = isDark ? 'rgba(255, 255, 255, 0.09)' : 'rgba(0, 0, 0, 0.09)';
-        const splashColor = isDark ? '255, 255, 255' : '0, 0, 0';
+        
+        // Calibrated Rain Colors
+        // Light Mode: Slightly darker rain (0.15)
+        // Dark Mode: Light Blue rain for better visibility
+        const rainColor = isDark ? 'rgba(100, 200, 255, 0.6)' : 'rgba(0, 0, 0, 0.15)';
+        const splashColor = isDark ? '100, 200, 255' : '0, 0, 0';
 
-        this.ctx.lineWidth = 0.9;
+        this.ctx.lineWidth = 1.1; // Slightly thicker rain for visibility
         this.ctx.lineCap = 'round';
         this.ctx.strokeStyle = rainColor;
 
@@ -709,7 +617,10 @@ class RainEffect {
 
             if (s.life <= 0) this.splashes.splice(i, 1);
             else {
-                this.ctx.fillStyle = `rgba(${s.color}, ${s.life * 0.28})`;
+                // Reduced max opacity multiplier to 0.4 (was 0.28 but with global opacity)
+                // Actually, 0.28 * 0.15 ~= 0.04. So 0.4 is much stronger.
+                // Let's go with 0.3 for a balanced splash.
+                this.ctx.fillStyle = `rgba(${s.color}, ${s.life * 0.3})`;
                 this.ctx.fillRect(s.x, s.y, 1.3, 1.3);
             }
         }
@@ -738,13 +649,17 @@ class ScrollAnimator {
         const config = [
             { selector: '.section-title', animation: 'animate-fade-up' },
             { selector: '.section-description', animation: 'animate-fade-up', delay: 100 },
+            { selector: '.perk-card', animation: 'animate-scale-in', stagger: 120 },
             { selector: '.card', animation: 'animate-scale-in', stagger: 100 },
+            { selector: '.accordion-item', animation: 'animate-fade-up', stagger: 100 },
             { selector: '.project-card', animation: 'animate-fade-up', stagger: 150 },
-            { selector: '.award-item', animation: 'animate-slide-right', stagger: 100 },
-            { selector: '.timeline-item', animation: 'animate-fade-up', stagger: 200 },
-            { selector: '.tag', animation: 'animate-scale-in', stagger: 50 },
+            { selector: '.award-item', animation: 'animate-slide-right', stagger: 80 },
+            { selector: '.timeline-item', animation: 'animate-fade-up', stagger: 150 },
+            { selector: '.tag', animation: 'animate-scale-in', stagger: 40 },
+            { selector: '.bio-card', animation: 'animate-fade-up' },
             { selector: '.bio-text', animation: 'animate-fade-in' },
-            { selector: '.form-group', animation: 'animate-fade-up', stagger: 100 }
+            { selector: '.form-group', animation: 'animate-fade-up', stagger: 80 },
+            { selector: '.contact-method', animation: 'animate-slide-right', stagger: 80 }
         ];
         config.forEach(({ selector, animation, delay, stagger }) => {
             document.querySelectorAll(selector).forEach((el, index) => {
@@ -784,6 +699,58 @@ class HashNavigation {
     }
 }
 
+// ==================== HAMBURGER MENU ====================
+class HamburgerMenu {
+    constructor() {
+        this.btn = document.getElementById('hamburger-btn');
+        this.nav = document.getElementById('mobile-nav');
+        if (!this.btn || !this.nav) return;
+        this.isOpen = false;
+        this.init();
+    }
+    init() {
+        this.btn.addEventListener('click', () => this.toggle());
+        // Close on nav link click
+        this.nav.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => this.close());
+        });
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (this.isOpen && !this.btn.contains(e.target) && !this.nav.contains(e.target)) {
+                this.close();
+            }
+        });
+    }
+    toggle() {
+        this.isOpen ? this.close() : this.open();
+    }
+    open() {
+        this.isOpen = true;
+        this.btn.classList.add('open');
+        this.btn.setAttribute('aria-expanded', 'true');
+        this.nav.classList.add('open');
+        this.nav.removeAttribute('aria-hidden');
+    }
+    close() {
+        this.isOpen = false;
+        this.btn.classList.remove('open');
+        this.btn.setAttribute('aria-expanded', 'false');
+        this.nav.classList.remove('open');
+        this.nav.setAttribute('aria-hidden', 'true');
+    }
+}
+
+// ==================== PAGE LOADER ====================
+class PageLoader {
+    constructor() {
+        this.loader = document.getElementById('page-loader');
+    }
+    hide() {
+        if (!this.loader) return;
+        this.loader.classList.add('hidden');
+    }
+}
+
 // ==================== INITIALIZE ====================
 document.addEventListener('DOMContentLoaded', () => {
     new CustomCursor();
@@ -799,16 +766,19 @@ document.addEventListener('DOMContentLoaded', () => {
     new TiltEffect();
     new MagneticButtons();
     new Accordion();
-    new ConstellationEffect();
     new RainEffect();
+    new HamburgerMenu();
 });
 
 // ==================== PAGE LOAD ====================
-window.addEventListener('load', () => document.body.classList.add('loaded'));
+window.addEventListener('load', () => {
+    document.body.classList.add('loaded');
+    const loader = new PageLoader();
+    // Small delay so the page renders before hiding loader
+    setTimeout(() => loader.hide(), 200);
+});
 
 // ==================== PERFORMANCE OPTIMIZATION ====================
 if ('IntersectionObserver' in window) {
     document.querySelectorAll('img[loading="lazy"]').forEach(img => img.setAttribute('loading', 'lazy'));
 }
-
-console.log('%c🚀 Abinaav K. Portfolio', 'font-size: 20px; font-weight: bold; background: linear-gradient(90deg, #000, #666); color: #fff; padding: 10px 20px; border-radius: 5px;');

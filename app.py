@@ -11,13 +11,18 @@ from email.mime.multipart import MIMEMultipart
 import os
 from datetime import datetime
 import re
-import sys
+import threading
+import logging
 
 # Load environment variables from .env file
 load_dotenv()
 
 # Initialize Flask app
 app = Flask(__name__)
+
+# Configure logging
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
 # --- SECURITY CONFIGURATION ---
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_prefix=1)
@@ -55,38 +60,45 @@ SENDER_PASSWORD = os.environ.get("MY_PASSWORD")
 RECEIVER_EMAIL = os.environ.get("RECEIVER_EMAIL", SENDER_EMAIL)
 
 if not SENDER_EMAIL or not SENDER_PASSWORD:
-    pass
+    logger.warning("Email credentials not set. Email functionality will be disabled.")
 
 # --- DATA LOADING WITH CACHING ---
 _data_cache = None
 _data_timestamp = None
+_data_lock = threading.Lock()
 
 
 def load_data():
     global _data_cache, _data_timestamp
 
-    try:
-        data_file = os.path.join(os.path.dirname(__file__), 'data.json')
+    with _data_lock:
+        try:
+            data_file = os.path.join(os.path.dirname(__file__), 'data.json')
 
-        # Check if file has been modified
-        current_mtime = os.path.getmtime(data_file)
+            # Check if file has been modified
+            current_mtime = os.path.getmtime(data_file)
 
-        # Return cached data if file hasn't changed
-        if _data_cache and _data_timestamp == current_mtime:
-            return _data_cache
+            # Return cached data if file hasn't changed
+            if _data_cache and _data_timestamp == current_mtime:
+                return _data_cache
 
-        # Load fresh data
-        with open(data_file, 'r', encoding='utf-8') as f:
-            _data_cache = json.load(f)
-            _data_timestamp = current_mtime
-            return _data_cache
+            # Load fresh data
+            with open(data_file, 'r', encoding='utf-8') as f:
+                _data_cache = json.load(f)
+                _data_timestamp = current_mtime
+                return _data_cache
 
-    except FileNotFoundError:
-        return {}
-    except json.JSONDecodeError as e:
-        return {}
-    except Exception as e:
-        return {}
+        except (FileNotFoundError, json.JSONDecodeError, Exception) as e:
+            logger.error(f"Error loading data.json: {e}")
+            # Return minimal safe structure to prevent template crashes
+            return {
+                "profile": {"name": "Abinaav K.", "social": {}},
+                "pages": {"home": {"stats": {}}, "academic": {"perks": [], "awards": {"tech": [], "cultural": [], "sports": []}}, "about": {"skills": {}, "education": []}},
+                "projects": [],
+                "contact": {},
+                "collaborators": [],
+                "meta": {"version": "0.0.0"}
+            }
 
 
 @app.context_processor
@@ -191,13 +203,16 @@ def home():
 
 def send_contact_email(name, visitor_email, message_body, subject='other'):
     # Default configuration to user-specified values if env vars are missing
-    sender_email = os.environ.get("MY_EMAIL", "gaiasentinel@gmail.com")
+    sender_email = os.environ.get("MY_EMAIL")
     sender_password = os.environ.get("MY_PASSWORD")
-    receiver_email = os.environ.get("RECEIVER_EMAIL", "gaiake.abinaav@gmail.com")
+    receiver_email = os.environ.get("RECEIVER_EMAIL")
 
     if not sender_email or not sender_password:
-        print("Error: Email credentials missing.")
+        logger.error("Error: Email credentials missing.")
         return False
+
+    if not receiver_email:
+        receiver_email = sender_email
 
     subject_map = {
         'collaboration': 'Project Collaboration',
@@ -240,6 +255,11 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
     admin_msg['Subject'] = f"🚀 New Contact: {topic_display} from {name}"
     admin_msg['Reply-To'] = visitor_email
 
+    try:
+        first_name = name.split()[0] if name else "Visitor"
+    except IndexError:
+        first_name = "Visitor"
+
     admin_html = f"""
     <!DOCTYPE html>
     <html>
@@ -271,7 +291,7 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
                 </div>
                 
                 <div style="text-align: center;">
-                    <a href="mailto:{visitor_email}?subject=Re: {topic_display} - Abinaav K." class="btn">Reply to {name.split()[0]}</a>
+                    <a href="mailto:{visitor_email}?subject=Re: {topic_display} - Abinaav K." class="btn">Reply to {first_name}</a>
                 </div>
             </div>
             <div class="footer">
@@ -304,7 +324,7 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
                 <p>Systems Architect | IoT Engineer</p>
             </div>
             <div class="content">
-                <div class="greeting">Hi {name.split()[0]},</div>
+                <div class="greeting">Hi {first_name},</div>
                 <p>Thank you for reaching out! I have successfully received your message regarding <strong>{topic_display}</strong>.</p>
                 <p>I appreciate your interest in my work. I review all inquiries personally and will get back to you as soon as possible, usually within 24 hours.</p>
                 
@@ -348,10 +368,10 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
         return True
 
     except smtplib.SMTPAuthenticationError:
-        print("SMTP Authentication Error: Check your email and password.")
+        logger.error("SMTP Authentication Error: Check your email and password.")
         return False
     except Exception as e:
-        print(f"Email Error: {str(e)}")
+        logger.error(f"Email Error: {str(e)}")
         return False
 
 
@@ -483,6 +503,7 @@ if __name__ == '__main__':
     initial_data = load_data()
 
     port = int(os.environ.get('PORT', 8080))
-    debug = os.environ.get('FLASK_ENV') != 'production'
+    # Use FLASK_DEBUG or default to False in production
+    debug = os.environ.get('FLASK_DEBUG', '0') == '1'
 
     app.run(host='0.0.0.0', port=port, debug=debug)
