@@ -699,6 +699,310 @@ class HashNavigation {
     }
 }
 
+// ==================== TOAST NOTIFICATIONS ====================
+const Toast = {
+    container: null,
+    init() {
+        this.container = document.getElementById('toast-container');
+    },
+    show(message, icon = '✓', duration = 2800) {
+        if (!this.container) return;
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+        this.container.appendChild(toast);
+        setTimeout(() => {
+            toast.classList.add('removing');
+            toast.addEventListener('animationend', () => toast.remove(), { once: true });
+        }, duration);
+    }
+};
+
+// ==================== COPY TO CLIPBOARD ====================
+class CopyEmail {
+    constructor() {
+        this.init();
+    }
+    init() {
+        document.querySelectorAll('[data-copy]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                const text = el.getAttribute('data-copy');
+                if (!text) return;
+                e.preventDefault();
+                navigator.clipboard.writeText(text).then(() => {
+                    Toast.show('Email copied to clipboard!', '📋');
+                }).catch(() => {
+                    // Fallback for browsers without clipboard API
+                    window.location.href = `mailto:${text}`;
+                });
+            });
+        });
+    }
+}
+
+// ==================== TYPEWRITER EFFECT ====================
+class TypewriterEffect {
+    constructor() {
+        this.el = document.getElementById('typewriter-text');
+        if (!this.el) return;
+        this.phrases = [
+            'Systems Architect',
+            'IoT Engineer',
+            'Python Developer',
+            'Problem Solver',
+            'Maker & Tinkerer',
+            'Open Source Fan',
+        ];
+        this.phraseIdx = 0;
+        this.charIdx = 0;
+        this.deleting = false;
+        this.paused = false;
+        // Start after page load settles
+        setTimeout(() => this.tick(), 800);
+    }
+    tick() {
+        const phrase = this.phrases[this.phraseIdx];
+        if (this.paused) {
+            this.paused = false;
+            setTimeout(() => this.tick(), 1800);
+            return;
+        }
+        if (!this.deleting) {
+            this.charIdx++;
+            this.el.textContent = phrase.slice(0, this.charIdx);
+            if (this.charIdx === phrase.length) {
+                this.paused = true;
+                this.deleting = true;
+                this.tick();
+                return;
+            }
+            setTimeout(() => this.tick(), 75);
+        } else {
+            this.charIdx--;
+            this.el.textContent = phrase.slice(0, this.charIdx);
+            if (this.charIdx === 0) {
+                this.deleting = false;
+                this.phraseIdx = (this.phraseIdx + 1) % this.phrases.length;
+            }
+            setTimeout(() => this.tick(), 35);
+        }
+    }
+}
+
+// ==================== CHENNAI CLOCK ====================
+class ChennaiClock {
+    constructor() {
+        this.el = document.getElementById('chennai-clock');
+        if (!this.el) return;
+        this.update();
+        setInterval(() => this.update(), 1000);
+    }
+    update() {
+        const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Kolkata' }));
+        const h = now.getHours();
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = ((h % 12) || 12);
+        this.el.textContent = `🇮🇳 ${h12}:${m} ${ampm} in Chennai`;
+    }
+}
+
+// ==================== COMMAND PALETTE ====================
+class CommandPalette {
+    constructor() {
+        this.overlay = document.getElementById('cmd-overlay');
+        this.input   = document.getElementById('cmd-input');
+        this.results = document.getElementById('cmd-results');
+        this.triggerBtn = document.getElementById('cmd-trigger-btn');
+        if (!this.overlay) return;
+        this.selectedIdx = 0;
+        this.filtered = [];
+        this.commands = this._buildCommands();
+        this.init();
+    }
+    _buildCommands() {
+        const go = (id) => {
+            const el = document.getElementById(id);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        return [
+            { label: 'Go to Home',        icon: '🏠', cat: 'Navigate',    action: () => go('home') },
+            { label: 'Go to Academic',    icon: '🎓', cat: 'Navigate',    action: () => go('academic') },
+            { label: 'Go to Projects',    icon: '💻', cat: 'Navigate',    action: () => go('projects') },
+            { label: 'Go to About',       icon: '👤', cat: 'Navigate',    action: () => go('about') },
+            { label: 'Go to Contact',     icon: '📬', cat: 'Navigate',    action: () => go('contact') },
+            { label: 'Open GitHub',       icon: '⚡', cat: 'Social',      action: () => window.open('https://github.com/Abinaav-K876', '_blank') },
+            { label: 'Open Instagram',    icon: '📸', cat: 'Social',      action: () => window.open('https://instagram.com/abinaavk', '_blank') },
+            { label: 'Copy Email',        icon: '📧', cat: 'Social',      action: () => navigator.clipboard.writeText('gaiake.abinaav@gmail.com').then(() => Toast.show('Email copied!', '📋')) },
+            { label: 'Toggle Dark / Light Mode', icon: '🌙', cat: 'Settings', action: () => document.querySelector('.theme-toggle')?.click() },
+            { label: 'Scroll to Top',     icon: '↑',  cat: 'Settings',   action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
+            { label: 'View GAIA Sentinel',icon: '🌿', cat: 'Projects',    action: () => window.open('https://gaiasentinel.online', '_blank') },
+        ];
+    }
+    init() {
+        // Open: Ctrl+K / Cmd+K
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                this.isOpen() ? this.close() : this.open();
+            }
+            if (e.key === 'Escape' && this.isOpen()) this.close();
+        });
+        // Trigger button
+        this.triggerBtn?.addEventListener('click', () => this.open());
+        // Click outside
+        this.overlay.addEventListener('click', (e) => {
+            if (e.target === this.overlay) this.close();
+        });
+        // Search
+        this.input.addEventListener('input', () => this.filter());
+        // Keyboard navigation
+        this.input.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowDown') { e.preventDefault(); this.move(1); }
+            else if (e.key === 'ArrowUp') { e.preventDefault(); this.move(-1); }
+            else if (e.key === 'Enter') { e.preventDefault(); this.execute(); }
+        });
+    }
+    isOpen() {
+        return this.overlay.classList.contains('open');
+    }
+    open() {
+        this.overlay.setAttribute('aria-hidden', 'false');
+        this.overlay.classList.add('open');
+        this.input.value = '';
+        this.filter();
+        setTimeout(() => this.input.focus(), 50);
+    }
+    close() {
+        this.overlay.setAttribute('aria-hidden', 'true');
+        this.overlay.classList.remove('open');
+    }
+    filter() {
+        const q = this.input.value.toLowerCase().trim();
+        this.filtered = q
+            ? this.commands.filter(c => c.label.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q))
+            : [...this.commands];
+        this.selectedIdx = 0;
+        this.render();
+    }
+    move(dir) {
+        this.selectedIdx = Math.max(0, Math.min(this.selectedIdx + dir, this.filtered.length - 1));
+        this.render();
+    }
+    execute() {
+        const cmd = this.filtered[this.selectedIdx];
+        if (cmd) { this.close(); cmd.action(); }
+    }
+    render() {
+        if (!this.filtered.length) {
+            this.results.innerHTML = '<div class="cmd-empty">No commands found</div>';
+            return;
+        }
+        // Group by category
+        const groups = {};
+        this.filtered.forEach((cmd, i) => {
+            (groups[cmd.cat] = groups[cmd.cat] || []).push({ ...cmd, i });
+        });
+        this.results.innerHTML = Object.entries(groups).map(([cat, cmds]) => `
+            <div class="cmd-group">
+                <div class="cmd-group-label">${cat}</div>
+                ${cmds.map(cmd => `
+                    <div class="cmd-item ${cmd.i === this.selectedIdx ? 'selected' : ''}" data-i="${cmd.i}" role="option">
+                        <span class="cmd-icon">${cmd.icon}</span>
+                        <span class="cmd-label">${cmd.label}</span>
+                    </div>
+                `).join('')}
+            </div>
+        `).join('');
+        // Click handlers
+        this.results.querySelectorAll('.cmd-item').forEach(el => {
+            el.addEventListener('click', () => {
+                const i = parseInt(el.dataset.i);
+                const cmd = this.filtered[i];
+                if (cmd) { this.close(); cmd.action(); }
+            });
+            el.addEventListener('mouseenter', () => {
+                this.selectedIdx = parseInt(el.dataset.i);
+                this.render();
+            });
+        });
+        // Keep selected in view
+        const sel = this.results.querySelector('.selected');
+        if (sel) sel.scrollIntoView({ block: 'nearest' });
+    }
+}
+
+// ==================== KONAMI CODE EASTER EGG ====================
+class KonamiCode {
+    constructor() {
+        this.overlay  = document.getElementById('terminal-overlay');
+        this.body     = document.getElementById('terminal-body');
+        this.closeBtn = document.getElementById('terminal-close');
+        if (!this.overlay) return;
+        this.sequence = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+        this.progress = 0;
+        this.init();
+    }
+    init() {
+        document.addEventListener('keydown', (e) => {
+            if (this.overlay.classList.contains('open')) {
+                this.close(); return;
+            }
+            if (e.key === this.sequence[this.progress]) {
+                this.progress++;
+                if (this.progress === this.sequence.length) {
+                    this.progress = 0;
+                    this.open();
+                }
+            } else {
+                this.progress = e.key === this.sequence[0] ? 1 : 0;
+            }
+        });
+        this.closeBtn?.addEventListener('click', () => this.close());
+        this.overlay.addEventListener('click', (e) => {
+            if (e.target === this.overlay) this.close();
+        });
+    }
+    open() {
+        this.overlay.setAttribute('aria-hidden', 'false');
+        this.overlay.classList.add('open');
+        this.body.innerHTML = '';
+        this.typeLines([
+            { text: '$ whoami',                                   cls: 'prompt', delay: 0 },
+            { text: 'abinaav — student, builder, tinkerer.',       cls: 'output', delay: 300 },
+            { text: '',                                            cls: 'blank',  delay: 500 },
+            { text: '$ cat /etc/skills',                          cls: 'prompt', delay: 600 },
+            { text: 'Python · Flask · ESP32 · PostgreSQL · IoT',   cls: 'accent', delay: 900 },
+            { text: 'JavaScript · Linux · Nginx · WebSockets',     cls: 'accent', delay: 1100 },
+            { text: '',                                            cls: 'blank',  delay: 1200 },
+            { text: '$ echo $CURRENT_STATUS',                     cls: 'prompt', delay: 1300 },
+            { text: 'Building things that matter. Available for collaboration.',  cls: 'output', delay: 1600 },
+            { text: '',                                            cls: 'blank',  delay: 1700 },
+            { text: '$ cat .fun_facts',                           cls: 'prompt', delay: 1800 },
+            { text: '→ Dismantled my first RC car at age 8.',      cls: 'output', delay: 2100 },
+            { text: '→ GAIA Sentinel monitors air 24/7, 99.7% uptime.', cls: 'output', delay: 2300 },
+            { text: '→ Best ideas come at 3 AM. True story.',      cls: 'output', delay: 2500 },
+            { text: '',                                            cls: 'blank',  delay: 2700 },
+            { text: '# You found the Easter Egg. 🎉',             cls: 'warn',   delay: 2900 },
+        ]);
+    }
+    typeLines(lines) {
+        lines.forEach(({ text, cls, delay }) => {
+            setTimeout(() => {
+                const line = document.createElement('span');
+                line.className = `terminal-line ${cls}`;
+                line.textContent = text || ' ';
+                this.body.appendChild(line);
+                this.body.scrollTop = this.body.scrollHeight;
+            }, delay);
+        });
+    }
+    close() {
+        this.overlay.setAttribute('aria-hidden', 'true');
+        this.overlay.classList.remove('open');
+    }
+}
+
 // ==================== HAMBURGER MENU ====================
 class HamburgerMenu {
     constructor() {
@@ -753,6 +1057,7 @@ class PageLoader {
 
 // ==================== INITIALIZE ====================
 document.addEventListener('DOMContentLoaded', () => {
+    Toast.init();
     new CustomCursor();
     new ScrollToTop();
     new ScrollProgress();
@@ -768,6 +1073,11 @@ document.addEventListener('DOMContentLoaded', () => {
     new Accordion();
     new RainEffect();
     new HamburgerMenu();
+    new TypewriterEffect();
+    new ChennaiClock();
+    new CommandPalette();
+    new KonamiCode();
+    new CopyEmail();
 });
 
 // ==================== PAGE LOAD ====================

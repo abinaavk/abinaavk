@@ -231,6 +231,10 @@
                     <a href="#projects" class="nav-link">Projects</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#contact" class="nav-link-btn">Contact</a>
+                    <button class="cmd-trigger-btn" id="cmd-trigger-btn" aria-label="Open command palette (Ctrl+K)" title="Command Palette">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <kbd>⌘K</kbd>
+                    </button>
                 </nav>
 
                 <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false" type="button">
@@ -274,6 +278,9 @@
                     </div>
 
                     <h1 class="hero-title" data-text="{{ page_data.home.hero_title }}">{{ page_data.home.hero_title }}</h1>
+                    <div class="hero-roles" aria-live="polite">
+                        <span class="hero-role-text" id="typewriter-text"></span><span class="typewriter-cursor" aria-hidden="true">|</span>
+                    </div>
                     <p class="hero-subtitle">{{ page_data.home.hero_subtitle }}</p>
 
                     <div class="hero-actions">
@@ -655,7 +662,7 @@
                             <div class="info-card">
                                 <h3 class="info-title">Where to Find Me</h3>
                                 <div class="contact-methods">
-                                    <a href="mailto:{{ profile.email }}" class="contact-method">
+                                    <a href="mailto:{{ profile.email }}" class="contact-method" data-copy="{{ profile.email }}" title="Click to copy email">
                                         <div class="method-icon" aria-hidden="true">
                                             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
                                                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
@@ -787,6 +794,9 @@
         <footer class="footer" role="contentinfo">
             <div class="footer-content">
                 <p>&copy; {{ current_year }} {{ profile.name }} All rights reserved. <span style="opacity: 0.5; font-size: 0.75rem; margin-left: 10px;">v{{ meta.version }} • Updated: {{ meta.last_updated }}</span></p>
+                <div class="footer-center">
+                    <span class="chennai-clock" id="chennai-clock" title="Current time in Chennai, India" aria-label="Current time in Chennai"></span>
+                </div>
                 <div class="footer-status">
                     <span class="status-dot" aria-hidden="true"></span>
                     <span>All Systems Go</span>
@@ -802,6 +812,40 @@
             <path d="M18 15l-6-6-6 6"/>
         </svg>
     </button>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Command Palette -->
+    <div class="cmd-overlay" id="cmd-overlay" aria-hidden="true" role="dialog" aria-label="Command Palette">
+        <div class="cmd-palette">
+            <div class="cmd-header">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cmd-search-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command or search..." autocomplete="off" spellcheck="false" aria-label="Command search">
+                <kbd class="cmd-esc-hint">ESC</kbd>
+            </div>
+            <div class="cmd-results" id="cmd-results"></div>
+            <div class="cmd-footer">
+                <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+                <span><kbd>↵</kbd> Select</span>
+                <span><kbd>ESC</kbd> Close</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Konami / Easter Egg Terminal -->
+    <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
+        <div class="terminal-box">
+            <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">abinaav@portfolio ~ %</span>
+            </div>
+            <div class="terminal-body" id="terminal-body"></div>
+            <button class="terminal-close" id="terminal-close" aria-label="Close terminal">Press any key to exit</button>
+        </div>
+    </div>
 
     <script src="{{ url_for('static', filename='script.js') }}" defer></script>
 </body>
