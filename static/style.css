@@ -44,8 +44,8 @@
     --radius-lg: 1rem;
     --radius-full: 9999px;
     --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Theme / page-level transitions */
-    --hover: 0.15s ease;          /* Fast hover enter */
-    --hover-out: 0.22s ease;      /* Slightly slower hover exit (feels natural) */
+    --hover: 0.28s cubic-bezier(0.22, 1, 0.36, 1);    /* Smooth hover enter */
+    --hover-out: 0.38s cubic-bezier(0.22, 1, 0.36, 1);/* Slightly slower hover exit */
 }
 
 [data-theme="dark"] {
@@ -205,6 +205,8 @@ body, .section-content, .header-content {
     max-width: 1280px;
     margin: 0 auto;
     padding: 0 var(--space-lg);
+    position: relative;
+    z-index: 1; /* Sits above rain canvas (z-index: 0) */
 }
 
 /* ==================== HEADER ==================== */
@@ -264,7 +266,7 @@ body, .section-content, .header-content {
     color: var(--text-secondary);
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: color var(--hover), background var(--hover);
+    transition: color var(--hover), background-color var(--hover);
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
 }
@@ -303,8 +305,8 @@ body, .section-content, .header-content {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-                background var(--hover), border-color var(--hover);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color var(--hover), border-color var(--hover);
     flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
 }
@@ -497,10 +499,10 @@ body, .section-content, .header-content {
     font-weight: 600;
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.18s ease,
-                background-color 0.15s ease,
-                border-color 0.15s ease;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease,
+                background-color var(--hover),
+                border-color var(--hover);
     cursor: pointer;
     border: none;
     font-family: inherit;
@@ -633,10 +635,10 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.2s ease,
-                border-color 0.15s ease,
-                background-color 0.15s ease;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease,
+                border-color var(--hover),
+                background-color var(--hover);
     position: relative;
     overflow: hidden;
 }
@@ -693,7 +695,7 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: box-shadow 0.2s ease, border-color 0.15s ease, background-color 0.15s ease;
+    transition: box-shadow 0.3s ease, border-color var(--hover), background-color var(--hover);
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -801,7 +803,7 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    transition: border-color var(--hover), box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: border-color var(--hover), box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
     position: relative;
     flex: 1; /* Stretch items to fill category height */
     display: flex;
@@ -858,7 +860,7 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    transition: border-color var(--hover), box-shadow 0.3s ease;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1616,7 +1618,7 @@ select:hover {
     border-radius: var(--radius-sm);
     text-decoration: none;
     color: var(--text-primary);
-    transition: border-color var(--hover), box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: border-color var(--hover), box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .contact-method:hover {
@@ -1704,7 +1706,7 @@ select:hover {
     border-radius: var(--radius-sm);
     text-decoration: none; /* Added */
     color: inherit; /* Added */
-    transition: border-color var(--hover), box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: border-color var(--hover), box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .collaborator-item:hover {
