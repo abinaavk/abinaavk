@@ -43,9 +43,9 @@
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-full: 9999px;
-    --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Theme / page-level transitions */
-    --hover: 0.28s cubic-bezier(0.22, 1, 0.36, 1);    /* Smooth hover enter */
-    --hover-out: 0.38s cubic-bezier(0.22, 1, 0.36, 1);/* Slightly slower hover exit */
+    --transition: 0.7s cubic-bezier(0.22, 1, 0.36, 1); /* Theme / page-level transitions */
+    --hover: 0.45s cubic-bezier(0.22, 1, 0.36, 1);    /* Smooth hover enter */
+    --hover-out: 0.55s cubic-bezier(0.22, 1, 0.36, 1);/* Slightly slower hover exit */
 }
 
 [data-theme="dark"] {
@@ -206,7 +206,6 @@ body, .section-content, .header-content {
     margin: 0 auto;
     padding: 0 var(--space-lg);
     position: relative;
-    z-index: 1; /* Sits above rain canvas (z-index: 0) */
 }
 
 /* ==================== HEADER ==================== */
@@ -305,7 +304,7 @@ body, .section-content, .header-content {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
                 background-color var(--hover), border-color var(--hover);
     flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
@@ -430,6 +429,56 @@ body, .section-content, .header-content {
     -webkit-text-fill-color: transparent;
     background-clip: text;
     filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    cursor: default;
+    position: relative;
+}
+
+[data-theme="dark"] .hero-title {
+    filter: drop-shadow(0 0 24px rgba(255,255,255,0.12)) drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+/* Glitch effect on hover (inspired by arvindhan.com) */
+.hero-title::before,
+.hero-title::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    background: inherit;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hero-title:hover::before {
+    opacity: 0.7;
+    animation: glitchTop 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+
+.hero-title:hover::after {
+    opacity: 0.7;
+    animation: glitchBottom 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+@keyframes glitchTop {
+    0%   { transform: translate(0); }
+    20%  { transform: translate(-3px, 1px); }
+    40%  { transform: translate(3px, -1px); }
+    60%  { transform: translate(-2px, 0); }
+    80%  { transform: translate(2px, 1px); }
+    100% { transform: translate(0); }
+}
+
+@keyframes glitchBottom {
+    0%   { transform: translate(0); }
+    20%  { transform: translate(3px, -1px); }
+    40%  { transform: translate(-3px, 1px); }
+    60%  { transform: translate(2px, 0); }
+    80%  { transform: translate(-2px, -1px); }
+    100% { transform: translate(0); }
 }
 
 .hero-subtitle {
@@ -499,8 +548,8 @@ body, .section-content, .header-content {
     font-weight: 600;
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.3s ease,
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.45s ease,
                 background-color var(--hover),
                 border-color var(--hover);
     cursor: pointer;
@@ -570,12 +619,18 @@ body, .section-content, .header-content {
     font-size: var(--font-xs);
     font-weight: 700;
     color: var(--accent);
-    text-transform: uppercase;
-    letter-spacing: 0.15em;
+    font-family: 'Courier New', Courier, monospace;
+    letter-spacing: 0.12em;
     margin-bottom: var(--space-md);
-    padding: 4px 12px;
-    background: rgba(var(--accent-rgb), 0.05);
-    border-radius: 20px;
+    padding: 4px 14px;
+    background: rgba(var(--accent-rgb), 0.06);
+    border: 1px solid rgba(var(--accent-rgb), 0.18);
+    border-radius: 4px;
+    transition: background var(--hover), box-shadow var(--hover);
+}
+
+[data-theme="dark"] .section-tag {
+    box-shadow: 0 0 10px rgba(255,255,255,0.05);
 }
 
 .section-title {
@@ -635,8 +690,8 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-                box-shadow 0.3s ease,
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.45s ease,
                 border-color var(--hover),
                 background-color var(--hover);
     position: relative;
@@ -803,7 +858,7 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    transition: border-color var(--hover), box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: border-color var(--hover), box-shadow 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
     position: relative;
     flex: 1; /* Stretch items to fill category height */
     display: flex;
@@ -860,7 +915,7 @@ body, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: border-color var(--hover), box-shadow 0.3s ease;
+    transition: border-color var(--hover), box-shadow 0.45s ease;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1618,7 +1673,7 @@ select:hover {
     border-radius: var(--radius-sm);
     text-decoration: none;
     color: var(--text-primary);
-    transition: border-color var(--hover), box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: border-color var(--hover), box-shadow 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .contact-method:hover {
@@ -1706,7 +1761,7 @@ select:hover {
     border-radius: var(--radius-sm);
     text-decoration: none; /* Added */
     color: inherit; /* Added */
-    transition: border-color var(--hover), box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: border-color var(--hover), box-shadow 0.45s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .collaborator-item:hover {
@@ -3551,5 +3606,105 @@ body.loaded {
         min-width: 32px;
         min-height: 32px;
     }
+}
+
+/* ==================== ARVINDHAN-INSPIRED DESIGN ELEMENTS ==================== */
+
+/* Section title glow in dark mode */
+[data-theme="dark"] .section-title {
+    filter: drop-shadow(0 0 20px rgba(255,255,255,0.06));
+}
+
+/* Terminal-style hero badge */
+.hero-badge {
+    font-family: 'Courier New', Courier, monospace;
+    font-size: var(--font-xs);
+    letter-spacing: 0.08em;
+}
+
+.hero-badge::before {
+    content: '> ';
+    opacity: 0.5;
+    font-weight: 400;
+}
+
+[data-theme="dark"] .hero-badge {
+    box-shadow: 0 0 20px rgba(255,255,255,0.05), inset 0 0 20px rgba(255,255,255,0.02);
+}
+
+/* Color-coded project status badges (inspired by achievement labels) */
+.project-status[data-status="Production"],
+.project-status[data-status="Live"] {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    border-color: rgba(34, 197, 94, 0.25);
+}
+
+.project-status[data-status="Beta"] {
+    background: rgba(234, 179, 8, 0.1);
+    color: #eab308;
+    border-color: rgba(234, 179, 8, 0.25);
+}
+
+.project-status[data-status="Prototype"] {
+    background: rgba(139, 92, 246, 0.1);
+    color: #8b5cf6;
+    border-color: rgba(139, 92, 246, 0.25);
+}
+
+.project-status[data-status="Completed"] {
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
+    border-color: rgba(59, 130, 246, 0.25);
+}
+
+/* Monospace project number */
+.project-number {
+    font-family: 'Courier New', Courier, monospace !important;
+}
+
+/* Terminal bracket accent on perk card icons */
+.perk-number {
+    font-family: 'Courier New', Courier, monospace;
+}
+
+/* Glow on section content border in dark mode */
+[data-theme="dark"] .section-content {
+    box-shadow: var(--glass-shadow), 0 0 40px rgba(255,255,255,0.02);
+}
+
+/* Terminal-style award achievement badge */
+.award-item .award-title {
+    font-weight: 700;
+}
+
+/* Glowing status dot (more vivid) */
+[data-theme="dark"] .status-dot {
+    box-shadow: 0 0 8px #22c55e, 0 0 16px rgba(34, 197, 94, 0.4);
+}
+
+/* Subtle left border accent on timeline */
+[data-theme="dark"] .timeline-item::before {
+    box-shadow: 0 0 6px rgba(255,255,255,0.2);
+}
+
+/* Bracket-style nav active indicator */
+.nav-link.active::before {
+    content: '[ ';
+    opacity: 0.4;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.7em;
+}
+
+.nav-link.active::after {
+    content: ' ]';
+    opacity: 0.4;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.7em;
+}
+
+/* Smooth page transitions for sections entering viewport */
+.section {
+    transition: opacity 0.6s ease;
 }
 

@@ -44,7 +44,7 @@ const easeInOutCubic = (t) => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
 let _scrollRafId = null;
 
 // Custom RAF-based smooth scroll — bypasses browser scroll-behavior entirely
-function smoothScrollTo(targetY, duration = 750, easing = easeOutQuint) {
+function smoothScrollTo(targetY, duration = 950, easing = easeOutQuint) {
     // Cancel any in-progress scroll animation
     if (_scrollRafId) { cancelAnimationFrame(_scrollRafId); _scrollRafId = null; }
 
@@ -567,7 +567,7 @@ class Accordion {
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 content.style.transition =
-                    'grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease';
+                    'grid-template-rows 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease';
                 content.style.gridTemplateRows = '1fr';
                 content.style.opacity = '1';
                 item.classList.add('active');
@@ -583,7 +583,7 @@ class Accordion {
         trigger.setAttribute('aria-expanded', 'false');
 
         content.style.transition =
-            'grid-template-rows 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease';
+            'grid-template-rows 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease';
         content.style.gridTemplateRows = '0fr';
         content.style.opacity = '0';
 
@@ -597,7 +597,7 @@ class Accordion {
             }
         };
         content.addEventListener('transitionend', cleanup, { once: true });
-        setTimeout(cleanup, 600); // Fallback if transitionend doesn't fire
+        setTimeout(cleanup, 750); // Fallback if transitionend doesn't fire
     }
 }
 
