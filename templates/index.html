@@ -146,7 +146,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- ==================== STYLESHEET ==================== -->
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ meta.version }}">
 
     <!-- ==================== PAGE TITLE ==================== -->
     <title>{{ profile.name }} | {{ profile.title }}</title>
@@ -182,8 +182,7 @@
                 }
             });
 
-            // Add loading complete class
-            document.body.classList.add('loaded');
+            // (loaded class added by script.js on window.load)
         });
 
         // Service Worker Registration (optional - for PWA)
@@ -231,10 +230,6 @@
                     <a href="#projects" class="nav-link">Projects</a>
                     <a href="#about" class="nav-link">About</a>
                     <a href="#contact" class="nav-link-btn">Contact</a>
-                    <button class="cmd-trigger-btn" id="cmd-trigger-btn" aria-label="Open command palette (Ctrl+K)" title="Command Palette">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                        <kbd>⌘K</kbd>
-                    </button>
                 </nav>
 
                 <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false" type="button">
@@ -816,37 +811,6 @@
     <!-- Toast Notifications -->
     <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Command Palette -->
-    <div class="cmd-overlay" id="cmd-overlay" aria-hidden="true" role="dialog" aria-label="Command Palette">
-        <div class="cmd-palette">
-            <div class="cmd-header">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="cmd-search-icon" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" class="cmd-input" id="cmd-input" placeholder="Type a command or search..." autocomplete="off" spellcheck="false" aria-label="Command search">
-                <kbd class="cmd-esc-hint">ESC</kbd>
-            </div>
-            <div class="cmd-results" id="cmd-results"></div>
-            <div class="cmd-footer">
-                <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
-                <span><kbd>↵</kbd> Select</span>
-                <span><kbd>ESC</kbd> Close</span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Konami / Easter Egg Terminal -->
-    <div class="terminal-overlay" id="terminal-overlay" aria-hidden="true">
-        <div class="terminal-box">
-            <div class="terminal-header">
-                <span class="terminal-dot red"></span>
-                <span class="terminal-dot yellow"></span>
-                <span class="terminal-dot green"></span>
-                <span class="terminal-title">abinaav@portfolio ~ %</span>
-            </div>
-            <div class="terminal-body" id="terminal-body"></div>
-            <button class="terminal-close" id="terminal-close" aria-label="Close terminal">Press any key to exit</button>
-        </div>
-    </div>
-
-    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='script.js') }}?v={{ meta.version }}" defer></script>
 </body>
 </html>

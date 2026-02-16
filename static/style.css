@@ -43,7 +43,9 @@
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-full: 9999px;
-    --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    --transition: 0.6s cubic-bezier(0.22, 1, 0.36, 1); /* Theme / page-level transitions */
+    --hover: 0.15s ease;          /* Fast hover enter */
+    --hover-out: 0.22s ease;      /* Slightly slower hover exit (feels natural) */
 }
 
 [data-theme="dark"] {
@@ -87,7 +89,7 @@
 
 html {
     font-size: 16px;
-    scroll-behavior: smooth;
+    scroll-behavior: auto; /* Disabled: we use custom RAF scroll in JS */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-padding-top: 100px;
@@ -100,17 +102,16 @@ body {
     line-height: 1.6;
     overflow-x: hidden;
     transition: background var(--transition), color var(--transition), border-color var(--transition);
-    opacity: 0; /* For fade-in */
+    /* No opacity:0 — the page-loader handles the entry. Body stays visible. */
 }
 
 body.loaded {
-    opacity: 1;
-    transition: opacity 1s ease, background var(--transition), color var(--transition);
+    /* noop — kept for JS compatibility */
 }
 
-/* Global transition for theme switching - Optimized to avoid wildcard performance hit */
-body, .card, .btn, .nav-link, .section-content, .header-content {
-    transition: background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+/* Theme-switch transitions only (slow is fine here — user is toggling deliberately) */
+body, .section-content, .header-content {
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
 }
 
 /* Override transitions for performance-critical moving parts */
@@ -212,7 +213,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     top: var(--space-lg);
     z-index: 100;
     margin: var(--space-lg) 0 var(--space-3xl);
-    animation: slideDown 0.6s ease;
+    animation: slideDown 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes slideDown {
@@ -263,7 +264,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     color: var(--text-secondary);
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: all var(--transition);
+    transition: color var(--hover), background var(--hover);
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
 }
@@ -282,7 +283,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     background: var(--accent);
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: all var(--transition);
+    transition: transform var(--hover), box-shadow var(--hover);
     white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
 }
@@ -302,7 +303,8 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-full);
     cursor: pointer;
-    transition: all var(--transition);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background var(--hover), border-color var(--hover);
     flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
 }
@@ -495,7 +497,10 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     font-weight: 600;
     text-decoration: none;
     border-radius: var(--radius-full);
-    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.18s ease,
+                background-color 0.15s ease,
+                border-color 0.15s ease;
     cursor: pointer;
     border: none;
     font-family: inherit;
@@ -628,7 +633,10 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
-    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.2s ease,
+                border-color 0.15s ease,
+                background-color 0.15s ease;
     position: relative;
     overflow: hidden;
 }
@@ -685,7 +693,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: box-shadow 0.2s ease, border-color 0.15s ease, background-color 0.15s ease;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -793,7 +801,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: border-color var(--hover), box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     position: relative;
     flex: 1; /* Stretch items to fill category height */
     display: flex;
@@ -850,7 +858,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-lg);
-    transition: all 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -1225,7 +1233,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     font-weight: 500;
     color: var(--text-secondary);
     text-decoration: none;
-    transition: all var(--transition);
+    transition: color var(--hover), transform var(--hover);
 }
 
 .project-link:hover {
@@ -1324,7 +1332,7 @@ body, .card, .btn, .nav-link, .section-content, .header-content {
     background: var(--bg-secondary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-full);
-    transition: all var(--transition);
+    transition: background var(--hover), color var(--hover), border-color var(--hover);
 }
 
 .tag:hover {
@@ -1551,7 +1559,7 @@ select {
     background: var(--bg-primary);
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
-    transition: all var(--transition);
+    transition: border-color var(--hover), box-shadow var(--hover);
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -1608,7 +1616,7 @@ select:hover {
     border-radius: var(--radius-sm);
     text-decoration: none;
     color: var(--text-primary);
-    transition: all var(--transition);
+    transition: border-color var(--hover), box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .contact-method:hover {
@@ -1696,7 +1704,7 @@ select:hover {
     border-radius: var(--radius-sm);
     text-decoration: none; /* Added */
     color: inherit; /* Added */
-    transition: all var(--transition);
+    transition: border-color var(--hover), box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .collaborator-item:hover {
@@ -1788,7 +1796,7 @@ select:hover {
     cursor: pointer;
     color: inherit;
     opacity: 0.7;
-    transition: opacity var(--transition);
+    transition: opacity var(--hover);
     padding: 0;
     line-height: 1;
     flex-shrink: 0;
@@ -2056,211 +2064,6 @@ select:hover {
     50% { opacity: 0; }
 }
 
-/* ==================== COMMAND PALETTE TRIGGER BUTTON ==================== */
-.cmd-trigger-btn {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    padding: var(--space-xs) var(--space-md);
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--text-tertiary);
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-family: inherit;
-    white-space: nowrap;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.cmd-trigger-btn:hover {
-    color: var(--text-primary);
-    border-color: var(--text-tertiary);
-    background: var(--bg-secondary);
-}
-
-.cmd-trigger-btn kbd {
-    font-family: inherit;
-    font-size: 0.7rem;
-    padding: 1px 5px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    color: var(--text-tertiary);
-}
-
-@media (max-width: 768px) {
-    .cmd-trigger-btn { display: none; }
-}
-
-/* ==================== COMMAND PALETTE ==================== */
-.cmd-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 99000;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding-top: clamp(60px, 12vh, 140px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.2s ease, visibility 0.2s ease;
-}
-
-.cmd-overlay.open {
-    opacity: 1;
-    visibility: visible;
-}
-
-.cmd-palette {
-    width: 100%;
-    max-width: 560px;
-    background: var(--bg-secondary);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.05);
-    overflow: hidden;
-    transform: scale(0.96) translateY(-10px);
-    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
-    max-height: 60vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.cmd-overlay.open .cmd-palette {
-    transform: scale(1) translateY(0);
-}
-
-.cmd-header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    padding: var(--space-md) var(--space-lg);
-    border-bottom: 1px solid var(--border-color);
-    flex-shrink: 0;
-}
-
-.cmd-search-icon {
-    color: var(--text-tertiary);
-    flex-shrink: 0;
-}
-
-.cmd-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    outline: none;
-    font-size: var(--font-base);
-    color: var(--text-primary);
-    font-family: inherit;
-    min-width: 0;
-}
-
-.cmd-input::placeholder {
-    color: var(--text-tertiary);
-}
-
-.cmd-esc-hint {
-    font-family: inherit;
-    font-size: 0.7rem;
-    padding: 2px 6px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
-    color: var(--text-tertiary);
-    flex-shrink: 0;
-}
-
-.cmd-results {
-    overflow-y: auto;
-    flex: 1;
-    padding: var(--space-sm) 0;
-    scrollbar-width: thin;
-}
-
-.cmd-group {
-    padding: 0 var(--space-sm);
-    margin-bottom: var(--space-xs);
-}
-
-.cmd-group-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-tertiary);
-    padding: var(--space-sm) var(--space-md);
-}
-
-.cmd-item {
-    display: flex;
-    align-items: center;
-    gap: var(--space-md);
-    padding: var(--space-sm) var(--space-md);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: background 0.1s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.cmd-item:hover,
-.cmd-item.selected {
-    background: rgba(var(--accent-rgb), 0.1);
-}
-
-.cmd-item.selected .cmd-label {
-    color: var(--text-primary);
-}
-
-.cmd-icon {
-    font-size: 1rem;
-    width: 24px;
-    text-align: center;
-    flex-shrink: 0;
-}
-
-.cmd-label {
-    font-size: var(--font-sm);
-    color: var(--text-secondary);
-    flex: 1;
-}
-
-.cmd-shortcut {
-    font-size: 0.7rem;
-    color: var(--text-tertiary);
-}
-
-.cmd-empty {
-    padding: var(--space-2xl);
-    text-align: center;
-    color: var(--text-tertiary);
-    font-size: var(--font-sm);
-}
-
-.cmd-footer {
-    display: flex;
-    gap: var(--space-lg);
-    padding: var(--space-sm) var(--space-lg);
-    border-top: 1px solid var(--border-color);
-    font-size: 0.7rem;
-    color: var(--text-tertiary);
-    flex-shrink: 0;
-}
-
-.cmd-footer kbd {
-    font-family: inherit;
-    padding: 1px 5px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: 3px;
-    font-size: 0.65rem;
-}
-
 /* ==================== TOAST NOTIFICATIONS ==================== */
 .toast-container {
     position: fixed;
@@ -2337,117 +2140,6 @@ select:hover {
     }
 }
 
-/* ==================== KONAMI / TERMINAL EASTER EGG ==================== */
-.terminal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(10px);
-    z-index: 99900;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    padding: var(--space-lg);
-}
-
-.terminal-overlay.open {
-    opacity: 1;
-    visibility: visible;
-}
-
-.terminal-box {
-    background: #0d1117;
-    border: 1px solid #30363d;
-    border-radius: 12px;
-    width: 100%;
-    max-width: 600px;
-    overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-    transform: scale(0.9);
-    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.terminal-overlay.open .terminal-box {
-    transform: scale(1);
-}
-
-.terminal-header {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 16px;
-    background: #161b22;
-    border-bottom: 1px solid #30363d;
-}
-
-.terminal-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.terminal-dot.red    { background: #ff5f57; }
-.terminal-dot.yellow { background: #febc2e; }
-.terminal-dot.green  { background: #28c840; }
-
-.terminal-title {
-    font-size: 0.75rem;
-    color: #6e7681;
-    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.terminal-body {
-    padding: 20px;
-    font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
-    font-size: 0.875rem;
-    line-height: 1.7;
-    color: #e6edf3;
-    min-height: 200px;
-    max-height: 400px;
-    overflow-y: auto;
-}
-
-.terminal-line {
-    display: block;
-    opacity: 0;
-    animation: termLine 0.1s ease forwards;
-}
-
-.terminal-line.prompt { color: #7ee787; }
-.terminal-line.output { color: #e6edf3; }
-.terminal-line.accent { color: #79c0ff; }
-.terminal-line.warn   { color: #d29922; }
-.terminal-line.blank  { min-height: 1em; }
-
-@keyframes termLine {
-    to { opacity: 1; }
-}
-
-.terminal-close {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    background: transparent;
-    border: none;
-    border-top: 1px solid #30363d;
-    color: #6e7681;
-    font-size: 0.75rem;
-    font-family: 'SF Mono', 'Fira Code', monospace;
-    cursor: pointer;
-    transition: color 0.2s ease, background 0.2s ease;
-    text-align: center;
-}
-
-.terminal-close:hover {
-    color: #e6edf3;
-    background: #161b22;
-}
-
 /* ==================== PAGE LOAD TRANSITION ==================== */
 .page-loader {
     position: fixed;
@@ -2457,7 +2149,8 @@ select:hover {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+                visibility 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .page-loader.hidden {
@@ -2503,7 +2196,7 @@ select:hover {
     border-radius: var(--radius-full);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: all var(--transition);
+    transition: background var(--hover), border-color var(--hover);
     flex-shrink: 0;
 }
 
@@ -3789,7 +3482,7 @@ body.loaded {
     border-radius: 50%;
     object-fit: cover;
     border: 2px solid var(--border-color);
-    transition: all var(--transition);
+    transition: transform var(--hover), border-color var(--hover);
 }
 
 .logo-image:hover {

@@ -502,8 +502,8 @@ def rate_limit_exceeded(e):
 if __name__ == '__main__':
     initial_data = load_data()
 
-    port = int(os.environ.get('PORT', 8080))
+    port = int(os.environ.get('PORT', 8083))
     # Use FLASK_DEBUG or default to False in production
     debug = os.environ.get('FLASK_DEBUG', '0') == '1'
 
-    app.run(host='0.0.0.0', port=port, debug=debug)
+    app.run(host='0.0.0.0', port=8083, debug=debug)

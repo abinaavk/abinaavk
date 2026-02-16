@@ -35,8 +35,38 @@ const isTouchDevice = () => {
     return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 };
 
-// Smooth easing function
-const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+// Smooth easing functions
+const easeOutCubic  = (t) => 1 - Math.pow(1 - t, 3);
+const easeOutQuint  = (t) => 1 - Math.pow(1 - t, 5); // Instant response, very smooth decel
+const easeInOutCubic = (t) => t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+
+// Active scroll animation ID for cancellation
+let _scrollRafId = null;
+
+// Custom RAF-based smooth scroll — bypasses browser scroll-behavior entirely
+function smoothScrollTo(targetY, duration = 520, easing = easeOutQuint) {
+    // Cancel any in-progress scroll animation
+    if (_scrollRafId) { cancelAnimationFrame(_scrollRafId); _scrollRafId = null; }
+
+    const scroller = document.documentElement;
+    const startY = window.scrollY;
+    const diff = targetY - startY;
+    if (Math.abs(diff) < 1) return;
+
+    const startTime = performance.now();
+    const step = (now) => {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = easing(progress);
+        scroller.scrollTop = startY + diff * eased;
+        if (progress < 1) {
+            _scrollRafId = requestAnimationFrame(step);
+        } else {
+            scroller.scrollTop = targetY;
+            _scrollRafId = null;
+        }
+    };
+    _scrollRafId = requestAnimationFrame(step);
+}
 
 // ==================== CUSTOM CURSOR ====================
 class CustomCursor {
@@ -133,20 +163,33 @@ class ScrollProgress {
         if (!this.bar) return;
         this.currentProgress = 0;
         this.targetProgress = 0;
+        this.isAnimating = false;
         this.update = throttle(() => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
             this.targetProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            this.startAnimate();
         }, 16);
         window.addEventListener('scroll', this.update, { passive: true });
-        this.animate();
     }
     animate() {
-        // Smooth progress animation
-        this.currentProgress += (this.targetProgress - this.currentProgress) * CONFIG.ANIMATION_SMOOTHNESS;
+        const diff = this.targetProgress - this.currentProgress;
+        this.currentProgress += diff * 0.1;
         this.bar.style.transform = `scaleX(${this.currentProgress / 100})`;
         this.bar.setAttribute('aria-valuenow', Math.round(this.currentProgress));
-        requestAnimationFrame(() => this.animate());
+        if (Math.abs(diff) > 0.05) {
+            requestAnimationFrame(() => this.animate());
+        } else {
+            this.currentProgress = this.targetProgress;
+            this.bar.style.transform = `scaleX(${this.currentProgress / 100})`;
+            this.isAnimating = false;
+        }
+    }
+    startAnimate() {
+        if (!this.isAnimating) {
+            this.isAnimating = true;
+            requestAnimationFrame(() => this.animate());
+        }
     }
 }
 
@@ -180,7 +223,14 @@ class ScrollToTop {
         this.init();
     }
     init() {
-        this.button.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        this.button.addEventListener('click', () => smoothScrollTo(0));
+        // Cancel programmatic scroll if user touches the wheel/trackpad
+        window.addEventListener('wheel', () => {
+            if (_scrollRafId) { cancelAnimationFrame(_scrollRafId); _scrollRafId = null; }
+        }, { passive: true });
+        window.addEventListener('touchstart', () => {
+            if (_scrollRafId) { cancelAnimationFrame(_scrollRafId); _scrollRafId = null; }
+        }, { passive: true });
         const toggleVisibility = throttle(() => {
             if (window.scrollY > 300) this.button.classList.add('visible');
             else this.button.classList.remove('visible');
@@ -208,7 +258,7 @@ class Navigation {
                     const target = document.getElementById(href.substring(1));
                     if (target) {
                         const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
-                        window.scrollTo({ top: target.offsetTop - headerHeight - 20, behavior: 'smooth' });
+                        smoothScrollTo(target.offsetTop - headerHeight - 20);
                         history.pushState(null, null, href);
                         this.setActiveLink(href.substring(1));
                     }
@@ -352,37 +402,40 @@ class TiltEffect {
                 currentScale: 1,
                 targetRotateX: 0,
                 targetRotateY: 0,
-                targetScale: 1
+                targetScale: 1,
+                isHovered: false,
+                isAnimating: false
             });
 
             card.addEventListener('mousemove', (e) => {
-                requestAnimationFrame(() => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const state = this.cardStates.get(card);
+                state.isHovered = true;
+                state.targetRotateX = ((y - centerY) / centerY) * -5;
+                state.targetRotateY = ((x - centerX) / centerX) * 5;
+                state.targetScale = 1.015;
 
-                    const state = this.cardStates.get(card);
-                    state.targetRotateX = ((y - centerY) / centerY) * -5; // Reduced max tilt for subtlety
-                    state.targetRotateY = ((x - centerX) / centerX) * 5;
-                    state.targetScale = 1.015; // Subtle scale
+                let glare = this.glareCache.get(card);
+                if (!glare) {
+                    glare = document.createElement('div');
+                    glare.classList.add('glare');
+                    card.appendChild(glare);
+                    this.glareCache.set(card, glare);
+                }
+                glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.15), transparent 50%)`;
+                glare.style.opacity = '1';
+                glare.style.transition = 'opacity 0.5s ease-out';
 
-                    let glare = this.glareCache.get(card);
-                    if (!glare) {
-                        glare = document.createElement('div');
-                        glare.classList.add('glare');
-                        card.appendChild(glare);
-                        this.glareCache.set(card, glare);
-                    }
-                    glare.style.background = `radial-gradient(circle at ${(x/rect.width)*100}% ${(y/rect.height)*100}%, rgba(255,255,255,0.15), transparent 50%)`;
-                    glare.style.opacity = '1';
-                    glare.style.transition = 'opacity 0.5s ease-out'; // Smoother glare fade
-                });
+                if (!state.isAnimating) this.animateCard(card);
             });
 
             card.addEventListener('mouseleave', () => {
                 const state = this.cardStates.get(card);
+                state.isHovered = false;
                 state.targetRotateX = 0;
                 state.targetRotateY = 0;
                 state.targetScale = 1;
@@ -390,28 +443,39 @@ class TiltEffect {
                 const glare = this.glareCache.get(card);
                 if (glare) {
                     glare.style.opacity = '0';
-                    // Ensure glare transition matches the smoother fade defined in mousemove
                     glare.style.transition = 'opacity 0.6s ease-out';
                 }
-            });
 
-            this.animateCard(card);
+                if (!state.isAnimating) this.animateCard(card);
+            });
         });
     }
 
     animateCard(card) {
         const state = this.cardStates.get(card);
+        state.isAnimating = true;
 
-        // Ultra smooth interpolation - reduced even further for "heavy" feel
-        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.05;
-        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.05;
-        state.currentScale += (state.targetScale - state.currentScale) * 0.05;
+        state.currentRotateX += (state.targetRotateX - state.currentRotateX) * 0.08;
+        state.currentRotateY += (state.targetRotateY - state.currentRotateY) * 0.08;
+        state.currentScale += (state.targetScale - state.currentScale) * 0.08;
 
         card.style.transform = `perspective(1000px) rotateX(${state.currentRotateX}deg) rotateY(${state.currentRotateY}deg) scale3d(${state.currentScale}, ${state.currentScale}, ${state.currentScale})`;
-        card.style.transition = 'none';
         card.style.willChange = 'transform';
 
-        requestAnimationFrame(() => this.animateCard(card));
+        const atRest = (
+            Math.abs(state.targetRotateX - state.currentRotateX) < 0.01 &&
+            Math.abs(state.targetRotateY - state.currentRotateY) < 0.01 &&
+            Math.abs(state.targetScale - state.currentScale) < 0.0001
+        );
+
+        if (!atRest || state.isHovered) {
+            requestAnimationFrame(() => this.animateCard(card));
+        } else {
+            // Snap to rest and stop loop
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1,1,1)`;
+            card.style.willChange = 'auto';
+            state.isAnimating = false;
+        }
     }
 }
 
@@ -424,35 +488,48 @@ class MagneticButtons {
     }
     init() {
         this.buttons.forEach(btn => {
-            this.buttonStates.set(btn, { currentX: 0, currentY: 0, targetX: 0, targetY: 0 });
+            this.buttonStates.set(btn, { currentX: 0, currentY: 0, targetX: 0, targetY: 0, isHovered: false, isAnimating: false });
 
             btn.addEventListener('mousemove', (e) => {
                 const rect = btn.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
                 const state = this.buttonStates.get(btn);
+                state.isHovered = true;
                 state.targetX = x * 0.25;
                 state.targetY = y * 0.25;
+                if (!state.isAnimating) this.animateButton(btn);
             });
 
             btn.addEventListener('mouseleave', () => {
                 const state = this.buttonStates.get(btn);
+                state.isHovered = false;
                 state.targetX = 0;
                 state.targetY = 0;
+                if (!state.isAnimating) this.animateButton(btn);
             });
-
-            this.animateButton(btn);
         });
     }
 
     animateButton(btn) {
         const state = this.buttonStates.get(btn);
-        // Smooth magnetic effect
-        state.currentX += (state.targetX - state.currentX) * 0.1;
-        state.currentY += (state.targetY - state.currentY) * 0.1;
+        state.isAnimating = true;
+        state.currentX += (state.targetX - state.currentX) * 0.12;
+        state.currentY += (state.targetY - state.currentY) * 0.12;
         btn.style.transform = `translate3d(${state.currentX}px, ${state.currentY}px, 0)`;
-        btn.style.willChange = 'transform';
-        requestAnimationFrame(() => this.animateButton(btn));
+
+        const atRest = (
+            Math.abs(state.targetX - state.currentX) < 0.05 &&
+            Math.abs(state.targetY - state.currentY) < 0.05
+        );
+
+        if (!atRest || state.isHovered) {
+            requestAnimationFrame(() => this.animateButton(btn));
+        } else {
+            btn.style.transform = 'translate3d(0,0,0)';
+            btn.style.willChange = 'auto';
+            state.isAnimating = false;
+        }
     }
 }
 
@@ -693,7 +770,7 @@ class HashNavigation {
         if (window.location.hash) {
             setTimeout(() => {
                 const target = document.querySelector(window.location.hash);
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if (target) smoothScrollTo(target.offsetTop);
             }, 100);
         }
     }
@@ -807,202 +884,6 @@ class ChennaiClock {
     }
 }
 
-// ==================== COMMAND PALETTE ====================
-class CommandPalette {
-    constructor() {
-        this.overlay = document.getElementById('cmd-overlay');
-        this.input   = document.getElementById('cmd-input');
-        this.results = document.getElementById('cmd-results');
-        this.triggerBtn = document.getElementById('cmd-trigger-btn');
-        if (!this.overlay) return;
-        this.selectedIdx = 0;
-        this.filtered = [];
-        this.commands = this._buildCommands();
-        this.init();
-    }
-    _buildCommands() {
-        const go = (id) => {
-            const el = document.getElementById(id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-        return [
-            { label: 'Go to Home',        icon: '🏠', cat: 'Navigate',    action: () => go('home') },
-            { label: 'Go to Academic',    icon: '🎓', cat: 'Navigate',    action: () => go('academic') },
-            { label: 'Go to Projects',    icon: '💻', cat: 'Navigate',    action: () => go('projects') },
-            { label: 'Go to About',       icon: '👤', cat: 'Navigate',    action: () => go('about') },
-            { label: 'Go to Contact',     icon: '📬', cat: 'Navigate',    action: () => go('contact') },
-            { label: 'Open GitHub',       icon: '⚡', cat: 'Social',      action: () => window.open('https://github.com/Abinaav-K876', '_blank') },
-            { label: 'Open Instagram',    icon: '📸', cat: 'Social',      action: () => window.open('https://instagram.com/abinaavk', '_blank') },
-            { label: 'Copy Email',        icon: '📧', cat: 'Social',      action: () => navigator.clipboard.writeText('gaiake.abinaav@gmail.com').then(() => Toast.show('Email copied!', '📋')) },
-            { label: 'Toggle Dark / Light Mode', icon: '🌙', cat: 'Settings', action: () => document.querySelector('.theme-toggle')?.click() },
-            { label: 'Scroll to Top',     icon: '↑',  cat: 'Settings',   action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
-            { label: 'View GAIA Sentinel',icon: '🌿', cat: 'Projects',    action: () => window.open('https://gaiasentinel.online', '_blank') },
-        ];
-    }
-    init() {
-        // Open: Ctrl+K / Cmd+K
-        document.addEventListener('keydown', (e) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-                e.preventDefault();
-                this.isOpen() ? this.close() : this.open();
-            }
-            if (e.key === 'Escape' && this.isOpen()) this.close();
-        });
-        // Trigger button
-        this.triggerBtn?.addEventListener('click', () => this.open());
-        // Click outside
-        this.overlay.addEventListener('click', (e) => {
-            if (e.target === this.overlay) this.close();
-        });
-        // Search
-        this.input.addEventListener('input', () => this.filter());
-        // Keyboard navigation
-        this.input.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowDown') { e.preventDefault(); this.move(1); }
-            else if (e.key === 'ArrowUp') { e.preventDefault(); this.move(-1); }
-            else if (e.key === 'Enter') { e.preventDefault(); this.execute(); }
-        });
-    }
-    isOpen() {
-        return this.overlay.classList.contains('open');
-    }
-    open() {
-        this.overlay.setAttribute('aria-hidden', 'false');
-        this.overlay.classList.add('open');
-        this.input.value = '';
-        this.filter();
-        setTimeout(() => this.input.focus(), 50);
-    }
-    close() {
-        this.overlay.setAttribute('aria-hidden', 'true');
-        this.overlay.classList.remove('open');
-    }
-    filter() {
-        const q = this.input.value.toLowerCase().trim();
-        this.filtered = q
-            ? this.commands.filter(c => c.label.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q))
-            : [...this.commands];
-        this.selectedIdx = 0;
-        this.render();
-    }
-    move(dir) {
-        this.selectedIdx = Math.max(0, Math.min(this.selectedIdx + dir, this.filtered.length - 1));
-        this.render();
-    }
-    execute() {
-        const cmd = this.filtered[this.selectedIdx];
-        if (cmd) { this.close(); cmd.action(); }
-    }
-    render() {
-        if (!this.filtered.length) {
-            this.results.innerHTML = '<div class="cmd-empty">No commands found</div>';
-            return;
-        }
-        // Group by category
-        const groups = {};
-        this.filtered.forEach((cmd, i) => {
-            (groups[cmd.cat] = groups[cmd.cat] || []).push({ ...cmd, i });
-        });
-        this.results.innerHTML = Object.entries(groups).map(([cat, cmds]) => `
-            <div class="cmd-group">
-                <div class="cmd-group-label">${cat}</div>
-                ${cmds.map(cmd => `
-                    <div class="cmd-item ${cmd.i === this.selectedIdx ? 'selected' : ''}" data-i="${cmd.i}" role="option">
-                        <span class="cmd-icon">${cmd.icon}</span>
-                        <span class="cmd-label">${cmd.label}</span>
-                    </div>
-                `).join('')}
-            </div>
-        `).join('');
-        // Click handlers
-        this.results.querySelectorAll('.cmd-item').forEach(el => {
-            el.addEventListener('click', () => {
-                const i = parseInt(el.dataset.i);
-                const cmd = this.filtered[i];
-                if (cmd) { this.close(); cmd.action(); }
-            });
-            el.addEventListener('mouseenter', () => {
-                this.selectedIdx = parseInt(el.dataset.i);
-                this.render();
-            });
-        });
-        // Keep selected in view
-        const sel = this.results.querySelector('.selected');
-        if (sel) sel.scrollIntoView({ block: 'nearest' });
-    }
-}
-
-// ==================== KONAMI CODE EASTER EGG ====================
-class KonamiCode {
-    constructor() {
-        this.overlay  = document.getElementById('terminal-overlay');
-        this.body     = document.getElementById('terminal-body');
-        this.closeBtn = document.getElementById('terminal-close');
-        if (!this.overlay) return;
-        this.sequence = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
-        this.progress = 0;
-        this.init();
-    }
-    init() {
-        document.addEventListener('keydown', (e) => {
-            if (this.overlay.classList.contains('open')) {
-                this.close(); return;
-            }
-            if (e.key === this.sequence[this.progress]) {
-                this.progress++;
-                if (this.progress === this.sequence.length) {
-                    this.progress = 0;
-                    this.open();
-                }
-            } else {
-                this.progress = e.key === this.sequence[0] ? 1 : 0;
-            }
-        });
-        this.closeBtn?.addEventListener('click', () => this.close());
-        this.overlay.addEventListener('click', (e) => {
-            if (e.target === this.overlay) this.close();
-        });
-    }
-    open() {
-        this.overlay.setAttribute('aria-hidden', 'false');
-        this.overlay.classList.add('open');
-        this.body.innerHTML = '';
-        this.typeLines([
-            { text: '$ whoami',                                   cls: 'prompt', delay: 0 },
-            { text: 'abinaav — student, builder, tinkerer.',       cls: 'output', delay: 300 },
-            { text: '',                                            cls: 'blank',  delay: 500 },
-            { text: '$ cat /etc/skills',                          cls: 'prompt', delay: 600 },
-            { text: 'Python · Flask · ESP32 · PostgreSQL · IoT',   cls: 'accent', delay: 900 },
-            { text: 'JavaScript · Linux · Nginx · WebSockets',     cls: 'accent', delay: 1100 },
-            { text: '',                                            cls: 'blank',  delay: 1200 },
-            { text: '$ echo $CURRENT_STATUS',                     cls: 'prompt', delay: 1300 },
-            { text: 'Building things that matter. Available for collaboration.',  cls: 'output', delay: 1600 },
-            { text: '',                                            cls: 'blank',  delay: 1700 },
-            { text: '$ cat .fun_facts',                           cls: 'prompt', delay: 1800 },
-            { text: '→ Dismantled my first RC car at age 8.',      cls: 'output', delay: 2100 },
-            { text: '→ GAIA Sentinel monitors air 24/7, 99.7% uptime.', cls: 'output', delay: 2300 },
-            { text: '→ Best ideas come at 3 AM. True story.',      cls: 'output', delay: 2500 },
-            { text: '',                                            cls: 'blank',  delay: 2700 },
-            { text: '# You found the Easter Egg. 🎉',             cls: 'warn',   delay: 2900 },
-        ]);
-    }
-    typeLines(lines) {
-        lines.forEach(({ text, cls, delay }) => {
-            setTimeout(() => {
-                const line = document.createElement('span');
-                line.className = `terminal-line ${cls}`;
-                line.textContent = text || ' ';
-                this.body.appendChild(line);
-                this.body.scrollTop = this.body.scrollHeight;
-            }, delay);
-        });
-    }
-    close() {
-        this.overlay.setAttribute('aria-hidden', 'true');
-        this.overlay.classList.remove('open');
-    }
-}
-
 // ==================== HAMBURGER MENU ====================
 class HamburgerMenu {
     constructor() {
@@ -1075,8 +956,6 @@ document.addEventListener('DOMContentLoaded', () => {
     new HamburgerMenu();
     new TypewriterEffect();
     new ChennaiClock();
-    new CommandPalette();
-    new KonamiCode();
     new CopyEmail();
 });
 
@@ -1084,8 +963,8 @@ document.addEventListener('DOMContentLoaded', () => {
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
     const loader = new PageLoader();
-    // Small delay so the page renders before hiding loader
-    setTimeout(() => loader.hide(), 200);
+    // Tiny delay so first paint is flushed, then snap the loader away
+    setTimeout(() => loader.hide(), 80);
 });
 
 // ==================== PERFORMANCE OPTIMIZATION ====================
