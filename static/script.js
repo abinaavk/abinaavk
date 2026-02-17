@@ -938,33 +938,42 @@ class PageLoader {
 
 // ==================== INITIALIZE ====================
 document.addEventListener('DOMContentLoaded', () => {
+    // Critical interactive features — init immediately
     Toast.init();
     new CustomCursor();
     new ScrollToTop();
     new ScrollProgress();
     new ThemeToggle();
     new Navigation();
+    new HamburgerMenu();
+    new Accordion();
+    new AlertHandler();
+    new HashNavigation();
+
+    // Deferred features — init after first paint settles (INP fix)
+    requestIdleCallback ? requestIdleCallback(initDeferred) : setTimeout(initDeferred, 200);
+});
+
+function initDeferred() {
     new CounterAnimation();
     new FormValidation();
     new ScrollAnimator();
-    new AlertHandler();
-    new HashNavigation();
     new TiltEffect();
     new MagneticButtons();
-    new Accordion();
-    new RainEffect();
-    new HamburgerMenu();
     new TypewriterEffect();
     new ChennaiClock();
     new CopyEmail();
-});
+}
 
+// ==================== RAIN EFFECT (deferred until after page load for FCP/LCP) ====================
 // ==================== PAGE LOAD ====================
 window.addEventListener('load', () => {
     document.body.classList.add('loaded');
     const loader = new PageLoader();
     // Tiny delay so first paint is flushed, then snap the loader away
     setTimeout(() => loader.hide(), 80);
+    // Rain starts after full load — avoids blocking FCP/LCP
+    setTimeout(() => new RainEffect(), 300);
 });
 
 // ==================== PERFORMANCE OPTIMIZATION ====================

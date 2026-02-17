@@ -237,20 +237,7 @@ body, .section-content, .header-content {
     box-shadow: var(--glass-shadow);
 }
 
-.logo {
-    font-size: var(--font-xl);
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-}
-
-.logo-text {
-    color: var(--text-primary);
-}
-
-.logo-accent {
-    color: var(--accent);
-}
+/* Logo styles defined below in LOGO WITH IMAGE section */
 
 .nav {
     display: flex;
@@ -3708,3 +3695,206 @@ body.loaded {
     transition: opacity 0.6s ease;
 }
 
+
+/* ==================== FIXES: REPLACED INLINE STYLES ==================== */
+
+/* Award header */
+.award-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.award-title {
+    margin: 0;
+    font-weight: 700;
+}
+
+.award-badge {
+    font-size: 0.7rem;
+    background: var(--accent);
+    color: var(--bg-primary);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 0.5rem;
+}
+
+/* Project card heading */
+.project-heading {
+    margin: 0;
+}
+
+/* Project meta */
+.project-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+}
+
+.project-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Project metrics */
+.project-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    background: var(--bg-tertiary);
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.metric-item {
+    text-align: center;
+}
+
+.metric-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+/* Philosophy section */
+.philosophy-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.philosophy-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--text-primary);
+}
+
+.philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.philosophy-item {
+    background: var(--bg-primary);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.philosophy-point {
+    color: var(--accent);
+    font-weight: 500;
+}
+
+/* Timeline header */
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.25rem;
+}
+
+.timeline-status {
+    font-size: 0.75rem;
+    padding: 2px 8px;
+    background: var(--bg-tertiary);
+    border-radius: 12px;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.timeline-subtitle {
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+/* Skill section spacing */
+.skill-section--communication {
+    margin-bottom: 2rem;
+}
+
+/* Framework years */
+.framework-years {
+    opacity: 0.5;
+    margin-left: 4px;
+}
+
+/* Footer version */
+.footer-version {
+    opacity: 0.5;
+    font-size: 0.75rem;
+    margin-left: 10px;
+}
+
+/* ==================== PERFORMANCE OPTIMIZATIONS ==================== */
+
+/* Font display swap fallback — system font while Inter loads (FCP fix) */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+body.fonts-loaded {
+    font-family: var(--font-sans);
+}
+
+/* CSS containment — tells browser sections are independent (INP/LCP fix) */
+.section {
+    contain: layout style;
+}
+
+.header {
+    contain: layout style;
+}
+
+/* Promote rain canvas to its own GPU layer — prevents it blocking main thread */
+#rain-canvas {
+    will-change: contents;
+    transform: translateZ(0);
+}
+
+/* Promote hero to own layer for faster LCP paint */
+.hero {
+    will-change: auto;
+    transform: translateZ(0);
+}
+
+/* Reduce paint area for scroll progress bar */
+.scroll-progress {
+    will-change: transform;
+    contain: strict;
+}
+
+/* Avoid layout recalcs on cursor — own compositing layer */
+.cursor-dot,
+.cursor-outline {
+    will-change: left, top;
+    transform: translateZ(0);
+}
+
+/* Content-visibility: auto defers off-screen section rendering (FCP/LCP fix) */
+#academic,
+#projects,
+#about,
+#contact {
+    content-visibility: auto;
+    contain-intrinsic-size: 0 500px;
+}
