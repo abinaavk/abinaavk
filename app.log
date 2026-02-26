@@ -54,3 +54,765 @@
 2026-02-06 18:09:33 - werkzeug - INFO - 192.168.1.7 - - [06/Feb/2026 18:09:33] "[36mGET /static/script.js HTTP/1.1[0m" 304 -
 2026-02-06 18:16:12 - werkzeug - INFO -  * Detected change in 'C:\\Users\\123\\PycharmProjects\\PythonProject\\abinaavk\\app.py', reloading
 2026-02-06 18:16:12 - werkzeug - INFO -  * Restarting with stat
+2026-02-26 14:13:35,790 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:13:35,790 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:14:09,185 - __main__ - INFO - Connecting to SMTP server: smtp.gmail.com:587
+2026-02-26 14:14:11,220 - __main__ - INFO - Authenticating as gaiasentinel@gmail.com
+2026-02-26 14:14:11,639 - __main__ - INFO - Sending admin notification to gaiake.abinaav@gmail.com
+2026-02-26 14:14:13,308 - __main__ - INFO - Sending visitor confirmation to vain.blackmail@gmail.com
+2026-02-26 14:14:15,094 - __main__ - INFO - Email delivery cycle complete.
+2026-02-26 14:14:15,094 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:14:15] "POST /api/contact HTTP/1.1" 200 -
+2026-02-26 14:16:16,498 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:16:16,498 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:16:19,665 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:16:19] "GET / HTTP/1.1" 200 -
+2026-02-26 14:16:19,855 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:16:19] "GET /static/images/profile.webp HTTP/1.1" 200 -
+2026-02-26 14:16:19,866 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:16:19] "GET /static/style.css?v=1.3.3 HTTP/1.1" 200 -
+2026-02-26 14:16:19,879 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:16:19] "GET /static/fonts/inter-vf.woff2 HTTP/1.1" 200 -
+2026-02-26 14:16:19,914 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:16:19] "GET /static/script.js?v=1.3.3 HTTP/1.1" 200 -
+2026-02-26 14:18:52,006 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:18:52] "[31m[1mPOST /api/contact HTTP/1.1[0m" 400 -
+2026-02-26 14:18:59,362 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:18:59] "[31m[1mPOST /api/contact HTTP/1.1[0m" 400 -
+2026-02-26 14:19:03,313 - __main__ - INFO - Connecting to SMTP server: smtp.gmail.com:587
+2026-02-26 14:19:05,341 - __main__ - INFO - Authenticating as gaiasentinel@gmail.com
+2026-02-26 14:19:05,776 - __main__ - INFO - Sending admin notification to gaiake.abinaav@gmail.com
+2026-02-26 14:19:07,494 - __main__ - INFO - Sending visitor confirmation to drhrhzrh@gmail.com
+2026-02-26 14:19:09,460 - __main__ - INFO - Email delivery cycle complete.
+2026-02-26 14:19:09,460 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:19:09] "POST /api/contact HTTP/1.1" 200 -
+2026-02-26 14:19:57,867 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:19:57,868 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:19:59,299 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:19:59] "GET / HTTP/1.1" 200 -
+2026-02-26 14:19:59,421 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:19:59] "GET /static/images/profile.webp HTTP/1.1" 200 -
+2026-02-26 14:19:59,426 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:19:59] "GET /static/fonts/inter-vf.woff2 HTTP/1.1" 200 -
+2026-02-26 14:19:59,431 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:19:59] "GET /static/style.css?v=1.3.3 HTTP/1.1" 200 -
+2026-02-26 14:19:59,570 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:19:59] "GET /static/script.js?v=1.3.3 HTTP/1.1" 200 -
+2026-02-26 14:22:26,796 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:22:26,797 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:22:30,104 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:22:30] "GET / HTTP/1.1" 200 -
+2026-02-26 14:22:30,233 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:22:30] "GET /static/images/profile.webp HTTP/1.1" 200 -
+2026-02-26 14:22:30,234 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:22:30] "GET /static/fonts/inter-vf.woff2 HTTP/1.1" 200 -
+2026-02-26 14:22:30,248 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:22:30] "GET /static/style.css?v=1.3.3 HTTP/1.1" 200 -
+2026-02-26 14:22:30,287 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:22:30] "GET /static/script.js?v=1.3.3 HTTP/1.1" 200 -
+2026-02-26 14:23:12,707 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:23:12] "GET / HTTP/1.1" 200 -
+2026-02-26 14:24:01,573 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:24:01] "GET / HTTP/1.1" 200 -
+2026-02-26 14:28:18,467 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:18,468 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:18,551 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:28:18,723 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:18,724 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:28:18,755 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:18] "GET /static/style.css HTTP/1.1" 200 -
+2026-02-26 14:28:19,058 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:19] "GET /favicon.ico HTTP/1.1" 200 -
+2026-02-26 14:28:22,788 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:22,788 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:22,790 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:28:22,791 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:22,792 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:22] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:28:23,790 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:23,792 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:23,794 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:28:23,796 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:23,797 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:23] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:28:24,387 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,387 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,388 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:28:24,389 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,390 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:24] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:28:24,567 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,567 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,569 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:28:24,571 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,571 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:24] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:28:24,735 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,736 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,738 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:28:24,739 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:28:24,740 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:28:24] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:16,294 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:16,295 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:16,296 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:16,298 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:16,299 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:16] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:17,557 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:17,558 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:17,560 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:17,561 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:17,562 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:17] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:18,061 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,061 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,063 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:18,064 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,065 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:18,236 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,236 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,239 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:18,240 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,241 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:18,404 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,405 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,406 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:18,408 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,409 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:18,563 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,564 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,565 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:18,568 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,569 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:18,724 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,724 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,726 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:18,728 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,728 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:31:18,908 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,909 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,910 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 14:31:18,912 - __main__ - ERROR - Error loading data.json: Expecting ',' delimiter: line 236 column 1 (char 9359)
+2026-02-26 14:31:18,912 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:31:18] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:34:48,195 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 277, in top-level template code
+    <h1 class="hero-title" data-text="{{ page_data.home.hero_title }}">{{ page_data.home.hero_title }}</h1>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'home'
+2026-02-26 14:34:48,197 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:34:48] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:34:49,410 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 277, in top-level template code
+    <h1 class="hero-title" data-text="{{ page_data.home.hero_title }}">{{ page_data.home.hero_title }}</h1>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'home'
+2026-02-26 14:34:49,412 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:34:49] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:16,770 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:16,771 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:36:16] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:17,385 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:17,387 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 14:36:17] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:23,912 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:36:23,913 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:36:25,402 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:25,411 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:25] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:25,505 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:25] "GET /static/style.css HTTP/1.1" 200 -
+2026-02-26 14:36:25,743 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:25] "GET /favicon.ico HTTP/1.1" 200 -
+2026-02-26 14:36:27,818 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:27,820 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:27] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:28,578 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:28,581 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:28] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:29,130 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:29,132 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:29] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:36:29,633 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 510, in top-level template code
+    <p class="bio-text">{{ page_data.about.bio | safe }}</p>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
+2026-02-26 14:36:29,636 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:36:29] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 14:39:12,774 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:39:12,774 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:39:13,846 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:39:13] "GET / HTTP/1.1" 200 -
+2026-02-26 14:39:13,941 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:39:13] "GET /static/style.css?v=1.3.5 HTTP/1.1" 200 -
+2026-02-26 14:39:13,957 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:39:13] "GET /static/script.js?v=1.3.5 HTTP/1.1" 200 -
+2026-02-26 14:43:32,399 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 14:43:32,400 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 14:43:33,539 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:43:33] "GET / HTTP/1.1" 200 -
+2026-02-26 14:43:33,632 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:43:33] "GET /static/style.css?v=1.3.7 HTTP/1.1" 200 -
+2026-02-26 14:43:33,653 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:43:33] "GET /static/script.js?v=1.3.7 HTTP/1.1" 200 -

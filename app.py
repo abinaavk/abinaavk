@@ -1,4 +1,5 @@
-from flask import Flask, render_template, request, flash, redirect, url_for, jsonify
+from flask import Flask, render_template, request, flash, redirect, url_for, jsonify, send_from_directory
+from flask_compress import Compress
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from flask_talisman import Talisman
@@ -19,9 +20,21 @@ load_dotenv()
 
 # Initialize Flask app
 app = Flask(__name__)
+# Maximize static file caching (1 year)
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 31536000
+# Enable Gzip/Brotli compression
+Compress(app)
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+log_format = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+logging.basicConfig(
+    level=logging.INFO,
+    format=log_format,
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler('app.log', encoding='utf-8')
+    ]
+)
 logger = logging.getLogger(__name__)
 
 # --- SECURITY CONFIGURATION ---
@@ -355,23 +368,32 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
 
     # --- 3. Send Emails ---
     try:
-        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=15) as server:
+        logger.info(f"Connecting to SMTP server: {SMTP_SERVER}:{SMTP_PORT}")
+        with smtplib.SMTP(SMTP_SERVER, SMTP_PORT, timeout=20) as server:
+            server.ehlo()
             server.starttls()
+            server.ehlo()
+            
+            logger.info(f"Authenticating as {sender_email}")
             server.login(sender_email, sender_password)
             
-            # Send to Admin
+            logger.info(f"Sending admin notification to {receiver_email}")
             server.send_message(admin_msg)
             
-            # Send to User (Confirmation)
+            logger.info(f"Sending visitor confirmation to {visitor_email}")
             server.send_message(user_msg)
             
+        logger.info("Email delivery cycle complete.")
         return True
 
     except smtplib.SMTPAuthenticationError:
         logger.error("SMTP Authentication Error: Check your email and password.")
         return False
+    except smtplib.SMTPConnectError:
+        logger.error("SMTP Connection Error: Could not connect to the server.")
+        return False
     except Exception as e:
-        logger.error(f"Email Error: {str(e)}")
+        logger.error(f"Email Error Type: {type(e).__name__}, Message: {str(e)}")
         return False
 
 
@@ -475,6 +497,22 @@ def health_check():
         'email_configured': bool(SENDER_EMAIL and SENDER_PASSWORD)
     })
 
+
+# --- SEO & STATIC ASSETS ---
+@app.route('/robots.txt')
+def robots():
+    return send_from_directory(app.static_folder, 'robots.txt')
+
+
+@app.route('/sitemap.xml')
+def sitemap():
+    return send_from_directory(app.static_folder, 'sitemap.xml')
+
+
+@app.route('/favicon.ico')
+def favicon():
+    return send_from_directory(os.path.join(app.root_path, 'static', 'images'),
+                                'profile.webp', mimetype='image/webp')
 
 # --- ERROR HANDLERS ---
 @app.errorhandler(404)

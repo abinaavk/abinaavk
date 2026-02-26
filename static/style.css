@@ -1,3 +1,12 @@
+/* ==================== FONTS ==================== */
+@font-face {
+    font-family: 'Inter';
+    src: url('fonts/inter-vf.woff2') format('woff2-variations');
+    font-weight: 100 900;
+    font-display: swap;
+    font-style: normal;
+}
+
 /* ==================== CSS VARIABLES ==================== */
 :root {
     /* Colors - Light Mode */
@@ -3897,4 +3906,18 @@ body.fonts-loaded {
 #contact {
     content-visibility: auto;
     contain-intrinsic-size: 0 500px;
+}
+
+/* Validation Feedback */
+.invalid-shake {
+    animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+@keyframes shake {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
 }

@@ -5,9 +5,9 @@ const CONFIG = {
     SCROLL_THRESHOLD: 200,
     COUNTER_DURATION: 2000,
     ALERT_DURATION: 5000,
-    DEBOUNCE_DELAY: 10,
-    MAX_PARTICLES: 5000,
-    RAIN_SPEED_MULTIPLIER: 0.6, // Slower, more atmospheric rain
+    DEBOUNCE_DELAY: 15,
+    MAX_PARTICLES: 250,
+    RAIN_SPEED_MULTIPLIER: 0.55, // Slower, more atmospheric rain
     ANIMATION_SMOOTHNESS: 0.05 // Ultra fluid interpolation
 };
 
@@ -373,15 +373,27 @@ class FormValidation {
     validate() {
         const inputs = this.form.querySelectorAll('input[required], textarea[required], select[required]');
         let valid = true;
-        inputs.forEach(i => { if (!i.value.trim()) valid = false; });
+        let firstEmpty = null;
+        
+        inputs.forEach(i => { 
+            if (!i.value.trim()) {
+                valid = false;
+                if (!firstEmpty) firstEmpty = i;
+                i.classList.add('invalid-shake');
+                setTimeout(() => i.classList.remove('invalid-shake'), 500);
+            }
+        });
+
+        if (!valid) {
+            Toast.show('Please complete all required fields.', '❕', 3000);
+            if (firstEmpty) firstEmpty.focus();
+        }
         return valid;
     }
     showAlert(type, msg) {
-        const div = document.createElement('div');
-        div.className = `alert alert-${type}`;
-        div.innerHTML = `<span>${msg}</span>`;
-        this.form.prepend(div);
-        setTimeout(() => div.remove(), CONFIG.ALERT_DURATION);
+        // Now using the unified Toast system for all form feedback
+        const icon = type === 'success' ? '✓' : '✕';
+        Toast.show(msg, icon, 4000);
     }
 }
 
@@ -779,18 +791,30 @@ class HashNavigation {
 // ==================== TOAST NOTIFICATIONS ====================
 const Toast = {
     container: null,
+    activeToasts: new Set(),
     init() {
         this.container = document.getElementById('toast-container');
     },
     show(message, icon = '✓', duration = 2800) {
         if (!this.container) return;
+        
+        // Prevent duplicate toasts for the same message within a short period
+        if (this.activeToasts.has(message)) return;
+        this.activeToasts.add(message);
+        
         const toast = document.createElement('div');
         toast.className = 'toast';
         toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
         this.container.appendChild(toast);
+        
+        const cleanup = () => {
+            this.activeToasts.delete(message);
+            toast.remove();
+        };
+
         setTimeout(() => {
             toast.classList.add('removing');
-            toast.addEventListener('animationend', () => toast.remove(), { once: true });
+            toast.addEventListener('animationend', cleanup, { once: true });
         }, duration);
     }
 };
@@ -806,10 +830,17 @@ class CopyEmail {
                 const text = el.getAttribute('data-copy');
                 if (!text) return;
                 e.preventDefault();
+                
+                // 1. Copy to clipboard
                 navigator.clipboard.writeText(text).then(() => {
-                    Toast.show('Email copied to clipboard!', '📋');
+                    Toast.show('Email copied & opening Gmail!', '📋');
+                    
+                    // 2. Open Gmail compose in a new tab after a brief delay
+                    setTimeout(() => {
+                        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${text}`, '_blank');
+                    }, 500);
                 }).catch(() => {
-                    // Fallback for browsers without clipboard API
+                    // Fallback: standard mailto if clipboard fails
                     window.location.href = `mailto:${text}`;
                 });
             });

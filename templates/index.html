@@ -17,9 +17,9 @@
 
     <!-- ==================== CANONICAL & FAVICON ==================== -->
     <link rel="canonical" href="https://abinaavk.com">
-    <link rel="icon" type="image/jpeg" href="{{ url_for('static', filename='images/profile.jpg') }}">
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/profile.jpg') }}">
-    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/webp" href="{{ url_for('static', filename='images/profile.webp') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/profile.webp') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='images/apple-touch-icon.webp') }}">
 
     <!-- ==================== OPEN GRAPH / FACEBOOK ==================== -->
     <meta property="og:type" content="website">
@@ -27,8 +27,8 @@
     <meta property="og:site_name" content="{{ profile.name }}">
     <meta property="og:title" content="{{ profile.name }} | {{ profile.title }}">
     <meta property="og:description" content="{{ profile.tagline }}">
-    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
-    <meta property="og:image:secure_url" content="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
+    <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
+    <meta property="og:image:secure_url" content="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
     <meta property="og:image:alt" content="{{ profile.name }} - {{ profile.title }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -41,11 +41,11 @@
     <meta name="twitter:creator" content="@{{ profile.twitter if profile.twitter is defined else profile.instagram }}">
     <meta name="twitter:title" content="{{ profile.name }} | {{ profile.title }}">
     <meta name="twitter:description" content="{{ profile.tagline }}">
-    <meta name="twitter:image" content="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
+    <meta name="twitter:image" content="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
     <meta name="twitter:image:alt" content="{{ profile.name }} - Portfolio">
 
     <!-- ==================== ADDITIONAL META ==================== -->
-    <link rel="image_src" href="{{ url_for('static', filename='images/og-image.jpg', _external=True) }}">
+    <link rel="image_src" href="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
     <meta name="format-detection" content="telephone=no">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -60,7 +60,7 @@
       "url": "https://abinaavk.com",
       "image": {
         "@type": "ImageObject",
-        "url": "{{ url_for('static', filename='images/profile.jpg', _external=True) }}",
+        "url": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
         "width": 400,
         "height": 400
       },
@@ -83,7 +83,7 @@
       "url": "https://abinaavk.com",
       "logo": {
         "@type": "ImageObject",
-        "url": "{{ url_for('static', filename='images/profile.jpg', _external=True) }}",
+        "url": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
         "width": 400,
         "height": 400
       },
@@ -129,7 +129,7 @@
       "mainEntity": {
         "@type": "Person",
         "name": "{{ profile.name }}",
-        "image": "{{ url_for('static', filename='images/profile.jpg', _external=True) }}",
+        "image": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
         "description": "{{ profile.tagline }}"
       },
       "dateCreated": "2024",
@@ -137,17 +137,9 @@
     }
     </script>
 
-    <!-- ==================== PRECONNECT & DNS-PREFETCH ==================== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
-
     <!-- ==================== PRELOAD CRITICAL ASSETS (LCP Fix) ==================== -->
-    <link rel="preload" as="image" href="{{ url_for('static', filename='images/profile.jpg') }}" fetchpriority="high">
-
-    <!-- ==================== FONTS (non-blocking, font-display:swap) ==================== -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap&font-display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+    <link rel="preload" as="image" href="{{ url_for('static', filename='images/profile.webp') }}" fetchpriority="high">
+    <link rel="preload" href="{{ url_for('static', filename='fonts/inter-vf.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     <!-- ==================== STYLESHEET ==================== -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ meta.version }}">
@@ -226,9 +218,13 @@
         <!-- Header -->
         <header class="header" role="banner">
             <div class="header-content">
-                    <div class="logo"><img src="{{ url_for('static', filename='images/profile.jpg') }}" alt="{{ profile.name }}" class="logo-image" fetchpriority="high" loading="eager" decoding="sync">
-                    <span class="logo-text">{{ profile.name.split()[0].upper() }}</span><span class="logo-accent"> {{ profile.name.split()[1].upper() }}</span>
-                </div>
+                    <div class="logo">
+                        <picture>
+                            <source srcset="{{ url_for('static', filename='images/profile.webp') }}" type="image/webp">
+                            <img src="{{ url_for('static', filename='images/profile.webp') }}" alt="{{ profile.name }}" class="logo-image" fetchpriority="high" loading="eager" decoding="sync">
+                        </picture>
+                        <span class="logo-text">{{ profile.name.split()[0].upper() }}</span><span class="logo-accent"> {{ profile.name.split()[1].upper() }}</span>
+                    </div>
 
                 <nav class="nav" role="navigation" aria-label="Main navigation">
                     <a href="#home" class="nav-link active">Home</a>
