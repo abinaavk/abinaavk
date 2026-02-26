@@ -16,9 +16,7 @@
   "redirects": {
     "/github": "https://github.com/Abinaav-K876",
     "/instagram": "https://instagram.com/abinaavk",
-    "/email": "mailto:gaiake.abinaav@gmail.com",
-    "/profile": "https://arvindhan.com",
-    "/gaia": "https://gaiasentinel.online"
+    "/email": "mailto:gaiake.abinaav@gmail.com"
   },
   "pages": {
     "home": {
@@ -271,69 +269,75 @@
         "docs": "#"
       }
     },
+
     {
-      "id": 2,
-      "title": "T.H.I.N.G.S.",
-      "status": "Beta",
-      "category": "FinTech",
-      "year": "2025",
-      "tagline": "Fractional ownership & expense governance engine",
-      "full_description": "The High-level Inventory & Group System—a financial governance engine implementing fractional ownership database models. Built with SQLAlchemy ORM to track asset depreciation, shared expenses, and automated cost distribution. Features HTMX-powered interface for instant updates without heavy frontend frameworks, optimized for rapid user interactions.",
-      "tech_stack": [
-        "Python",
-        "SQLAlchemy",
-        "PostgreSQL"
-      ],
-      "highlights": [
-        "Fractional asset ownership model",
-        "Real-time expense tracking & settlement",
-        "Zero-refresh UI with HTMX",
-        "Automated depreciation calculations",
-        "Multi-currency support"
-      ],
-      "metrics": {
-        "users": "50+ beta testers",
-        "transactions": "500+",
-        "accuracy": "100% financial reconciliation"
-      },
-      "links": {
-        "github": "#",
-        "demo": "#",
-        "docs": "#"
-      }
-    },
+  "id": 2,
+  "title": "T.H.I.N.G.S",
+  "status": "Beta",
+  "category": "Productivity",
+  "year": "2025",
+  "tagline": "Private resource-sharing for tight-knit groups",
+  "full_description": "A closed-circle lending platform where friend groups and roommates manage shared physical assets — tools, books, chargers, gear — without the chaos of informal tracking. Built on Flask with a relational lending model that enforces accountability through dual-confirmation returns, overdue reminders, and a full loan audit trail. Features real-time room chat, role-based access control, and a mobile-first interface designed for everyday use.",
+  "tech_stack": [
+    "Python",
+    "Flask",
+    "SQLite",
+    "JavaScript"
+  ],
+  "highlights": [
+    "Invite-only rooms with passcode access",
+    "Dual-confirmation return flow (owner + borrower)",
+    "Full loan history & overdue tracking",
+    "Real-time room chat with typing indicators",
+    "Role-based permissions with room admin controls"
+  ],
+  "metrics": {
+    "tables": "13 relational DB tables",
+    "routes": "45+ API routes",
+    "features": "65/65 spec features shipped"
+  },
+  "links": {
+    "github": "#",
+    "demo": "https://things.gaiasentinel.online",
+    "docs": "#"
+  }
+},
+
     {
-      "id": 3,
-      "title": "Cloud Storage System",
-      "status": "In Development",
-      "category": "Systems Architecture",
-      "year": "2025",
-      "tagline": "Your data, distributed and secure.",
-      "full_description": "I'm currently building a distributed cloud storage system that focuses on high availability and data integrity. Instead of relying on a single central server, this system shards data across multiple nodes with automatic replication. It's an exploration into consensus algorithms and distributed file systems.",
-      "tech_stack": [
-        "Go",
-        "gRPC",
-        "Docker",
-        "Redis"
-      ],
-      "highlights": [
-        "Distributed file sharding",
-        "Automatic node failover",
-        "End-to-end encryption",
-        "Optimized for high-speed transfers",
-        "Scalable node architecture"
-      ],
-      "metrics": {
-        "replication": "3x redundant",
-        "uptime_goal": "99.99%",
-        "latency": "<20ms"
-      },
-      "links": {
-        "github": "#",
-        "demo": "#",
-        "docs": "#"
-      }
-    }
+  "id": 3,
+  "title": "Gaia Cloud",
+  "status": "Public Beta",
+  "category": "Cloud Infrastructure",
+  "year": "2025",
+  "tagline": "Deploy. Host. Scale.",
+  "full_description": "Gaia Cloud is a backend hosting platform that lets developers deploy Flask, Django, FastAPI, Express, and Next.js apps in under 60 seconds. It auto-detects the project framework, provisions isolated PostgreSQL databases instantly, and provides a free subdomain on gaiasentinel.online. Built as a direct competitor to Render and Supabase with predictable INR pricing, no cold starts, and real-time monitoring.",
+  "tech_stack": ["Python", "Flask", "PostgreSQL", "Docker", "cgroups", "Nginx"],
+  "highlights": [
+    "Auto-detects 6 frameworks (Flask, Django, FastAPI, Express, Next.js, Static HTML)",
+    "Isolated PostgreSQL provisioned in seconds",
+    "Free subdomain: yourapp.gaiasentinel.online",
+    "Real-time CPU, memory, disk, and bandwidth monitoring",
+    "cgroup-based resource isolation per app",
+    "Auto-restart on crash (Pro plan)",
+    "Deploy in under 60 seconds — no CLI required"
+  ],
+  "metrics": {
+    "deploy_time": "<60 seconds",
+    "frameworks_supported": "6",
+    "free_tier": "2 sites + 1 DB"
+  },
+  "pricing": {
+    "free": "₹0/mo — 2 sites, 1 DB, 512MB RAM",
+    "starter": "₹349/mo — 5 sites, 3 DBs, 1GB RAM",
+    "pro": "₹1499/mo — 15 sites, 10 DBs, 4GB RAM",
+    "business": "₹3599/mo — 50 sites, 25 DBs, 16GB RAM"
+  },
+  "links": {
+    "docs": "#",
+    "github": "#",
+    "demo": "https://cloud.gaiasentinel.online"
+  }
+}
   ],
   "contact": {
     "header": "Let's Build Something",
