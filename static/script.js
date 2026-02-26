@@ -630,11 +630,11 @@ class RainEffect {
         this.resize();
         window.addEventListener('resize', debounce(() => this.resize(), 200));
 
-        for (let i = 0; i < 85; i++) {
+        for (let i = 0; i < 40; i++) {
             this.drops.push({
                 x: Math.random() * this.canvas.width,
                 y: Math.random() * this.canvas.height,
-                length: Math.random() * 16 + 10,
+                length: Math.random() * 8 + 4,
                 speed: (Math.random() * 3.5 + 2.5) * CONFIG.RAIN_SPEED_MULTIPLIER,
                 vx: (0.35 + (Math.random() - 0.5) * 0.12) * CONFIG.RAIN_SPEED_MULTIPLIER
             });
@@ -674,10 +674,10 @@ class RainEffect {
         // Calibrated Rain Colors
         // Light Mode: Slightly darker rain (0.15)
         // Dark Mode: Light Blue rain for better visibility
-        const rainColor = isDark ? 'rgba(100, 200, 255, 0.6)' : 'rgba(0, 0, 0, 0.15)';
+        const rainColor = isDark ? 'rgba(100, 200, 255, 0.3)' : 'rgba(0, 0, 0, 0.08)';
         const splashColor = isDark ? '100, 200, 255' : '0, 0, 0';
 
-        this.ctx.lineWidth = 1.1; // Slightly thicker rain for visibility
+        this.ctx.lineWidth = 0.7; // Very thin rain
         this.ctx.lineCap = 'round';
         this.ctx.strokeStyle = rainColor;
 
@@ -691,7 +691,7 @@ class RainEffect {
             drop.x += drop.vx;
 
             if (drop.y > this.canvas.height) {
-                if (Math.random() > 0.83) this.createSplash(drop.x, this.canvas.height, splashColor);
+                if (Math.random() > 0.98) this.createSplash(drop.x, this.canvas.height, splashColor);
                 drop.y = -drop.length;
                 drop.x = Math.random() * this.canvas.width;
             }
@@ -829,20 +829,40 @@ class CopyEmail {
             el.addEventListener('click', (e) => {
                 const text = el.getAttribute('data-copy');
                 if (!text) return;
-                e.preventDefault();
                 
-                // 1. Copy to clipboard
-                navigator.clipboard.writeText(text).then(() => {
-                    Toast.show('Email copied & opening Gmail!', '📋');
-                    
-                    // 2. Open Gmail compose in a new tab after a brief delay
-                    setTimeout(() => {
-                        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${text}`, '_blank');
-                    }, 500);
-                }).catch(() => {
-                    // Fallback: standard mailto if clipboard fails
-                    window.location.href = `mailto:${text}`;
-                });
+                e.preventDefault(); // Always prevent redirection
+
+                const handleCopySuccess = () => {
+                    Toast.show('Email copied to clipboard!', '📋');
+                };
+
+                const handleCopyError = () => {
+                    Toast.show('Failed to copy. Please select manually.', '✕');
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text)
+                        .then(handleCopySuccess)
+                        .catch(handleCopyError);
+                } else {
+                    // Fallback for non-secure contexts
+                    try {
+                        const textArea = document.createElement("textarea");
+                        textArea.value = text;
+                        textArea.style.position = "fixed";
+                        textArea.style.left = "-9999px";
+                        textArea.style.top = "0";
+                        document.body.appendChild(textArea);
+                        textArea.focus();
+                        textArea.select();
+                        const successful = document.execCommand('copy');
+                        document.body.removeChild(textArea);
+                        if (successful) handleCopySuccess();
+                        else handleCopyError();
+                    } catch (err) {
+                        handleCopyError();
+                    }
+                }
             });
         });
     }
@@ -980,6 +1000,7 @@ document.addEventListener('DOMContentLoaded', () => {
     new Accordion();
     new AlertHandler();
     new HashNavigation();
+    new CopyEmail();
 
     // Deferred features — init after first paint settles (INP fix)
     requestIdleCallback ? requestIdleCallback(initDeferred) : setTimeout(initDeferred, 200);
@@ -993,7 +1014,6 @@ function initDeferred() {
     new MagneticButtons();
     new TypewriterEffect();
     new ChennaiClock();
-    new CopyEmail();
 }
 
 // ==================== RAIN EFFECT (deferred until after page load for FCP/LCP) ====================

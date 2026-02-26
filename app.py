@@ -104,13 +104,36 @@ def load_data():
         except (FileNotFoundError, json.JSONDecodeError, Exception) as e:
             logger.error(f"Error loading data.json: {e}")
             # Return minimal safe structure to prevent template crashes
+            # Fallback values are set to ensure basic functionality even if JSON is corrupted
             return {
-                "profile": {"name": "Abinaav K.", "social": {}},
-                "pages": {"home": {"stats": {}}, "academic": {"perks": [], "awards": {"tech": [], "cultural": [], "sports": []}}, "about": {"skills": {}, "education": []}},
+                "profile": {
+                    "name": "Abinaav K.",
+                    "title": "Systems Architect | IoT Engineer",
+                    "email": "gaiake.abinaav@gmail.com",
+                    "social": {
+                        "github": "https://github.com/Abinaav-K876",
+                        "instagram": "https://instagram.com/abinaavk"
+                    }
+                },
+                "redirects": {
+                    "/github": "https://github.com/Abinaav-K876",
+                    "/instagram": "https://instagram.com/abinaavk",
+                    "/email": "mailto:gaiake.abinaav@gmail.com"
+                },
+                "pages": {
+                    "home": {
+                        "hero_title": "Hi, I'm Abinaav.",
+                        "hero_subtitle": "Systems Architect & IoT Engineer",
+                        "hero_cta": "See My Work",
+                        "stats": {"projects": "15+", "tech_stacks": "8+", "awards": "12+"}
+                    },
+                    "academic": {"title": "Journey", "subtitle": "Academic Path", "perks": [], "awards": {"tech": [], "cultural": [], "sports": []}},
+                    "about": {"bio": "Student & Developer", "skills": {}, "education": []}
+                },
                 "projects": [],
-                "contact": {},
+                "contact": {"header": "Get in Touch", "text": "Let's talk!", "cta": "Send Message"},
                 "collaborators": [],
-                "meta": {"version": "0.0.0"}
+                "meta": {"version": "1.3.7", "last_updated": "2026-02-26"}
             }
 
 
@@ -265,13 +288,24 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
     admin_msg = MIMEMultipart('alternative')
     admin_msg['From'] = f"Portfolio Bot <{sender_email}>"
     admin_msg['To'] = receiver_email
-    admin_msg['Subject'] = f"🚀 New Contact: {topic_display} from {name}"
+    admin_msg['Subject'] = f"New Contact: {topic_display} from {name}"
     admin_msg['Reply-To'] = visitor_email
 
     try:
         first_name = name.split()[0] if name else "Visitor"
     except IndexError:
         first_name = "Visitor"
+
+    admin_text = f"""
+    New Inquiry from {name}
+    Topic: {topic_display}
+    Time: {datetime.now().strftime('%B %d, %Y at %I:%M %p')}
+    
+    Message:
+    {message_body}
+    
+    Reply to: {visitor_email}
+    """
 
     admin_html = f"""
     <!DOCTYPE html>
@@ -314,6 +348,7 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
     </body>
     </html>
     """
+    admin_msg.attach(MIMEText(admin_text, 'plain'))
     admin_msg.attach(MIMEText(admin_html, 'html'))
 
     # --- 2. Prepare User Confirmation Email ---
@@ -322,6 +357,21 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
     user_msg['To'] = visitor_email
     user_msg['Subject'] = f"Thanks for connecting! (Re: {topic_display})"
     
+    user_text = f"""
+    Hi {first_name},
+    
+    Thank you for reaching out! I have successfully received your message regarding {topic_display}.
+    
+    Your Message:
+    "{message_body}"
+    
+    I review all inquiries personally and will get back to you as soon as possible.
+    
+    Best regards,
+    Abinaav K.
+    https://abinaavk.com
+    """
+
     user_html = f"""
     <!DOCTYPE html>
     <html>
@@ -364,6 +414,7 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
     </body>
     </html>
     """
+    user_msg.attach(MIMEText(user_text, 'plain'))
     user_msg.attach(MIMEText(user_html, 'html'))
 
     # --- 3. Send Emails ---
@@ -387,13 +438,21 @@ def send_contact_email(name, visitor_email, message_body, subject='other'):
         return True
 
     except smtplib.SMTPAuthenticationError:
-        logger.error("SMTP Authentication Error: Check your email and password.")
+        logger.error(f"SMTP Authentication Error for {sender_email}. Check App Password.")
         return False
     except smtplib.SMTPConnectError:
-        logger.error("SMTP Connection Error: Could not connect to the server.")
+        logger.error(f"SMTP Connection Error: Could not connect to {SMTP_SERVER}:{SMTP_PORT}")
+        return False
+    except smtplib.SMTPServerDisconnected:
+        logger.error("SMTP Server disconnected unexpectedly.")
+        return False
+    except smtplib.SMTPException as e:
+        logger.error(f"SMTP Error: {str(e)}")
         return False
     except Exception as e:
-        logger.error(f"Email Error Type: {type(e).__name__}, Message: {str(e)}")
+        logger.error(f"Unexpected Email Error: {type(e).__name__} - {str(e)}")
+        import traceback
+        logger.error(traceback.format_exc())
         return False
 
 
@@ -479,7 +538,11 @@ def social_redirect(social):
     redirect_key = f"/{social}"
 
     if redirect_key in redirects:
-        return redirect(redirects[redirect_key], code=302)
+        target = redirects[redirect_key]
+        if target.startswith('mailto:'):
+            # For mailto redirects, direct 302 can be problematic in many browsers
+            return f'<html><head><meta http-equiv="refresh" content="0;url={target}"></head><body><p>Opening mail client... If nothing happens, <a href="{target}">click here</a>.</p></body></html>'
+        return redirect(target, code=302)
 
     return render_template('404.html'), 404
 

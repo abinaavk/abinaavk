@@ -817,3 +817,106 @@ jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'about'
 2026-02-26 14:43:33,632 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:43:33] "GET /static/style.css?v=1.3.7 HTTP/1.1" 200 -
 2026-02-26 14:43:33,653 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:43:33] "GET /static/script.js?v=1.3.7 HTTP/1.1" 200 -
 2026-02-26 14:53:59,079 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 14:53:59] "GET / HTTP/1.1" 200 -
+2026-02-26 15:11:13,524 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 15:11:13] "GET / HTTP/1.1" 200 -
+2026-02-26 15:11:13,548 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 15:11:13] "GET /static/style.css?v=1.3.7 HTTP/1.1" 200 -
+2026-02-26 15:11:13,578 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 15:11:13] "GET /static/script.js?v=1.3.7 HTTP/1.1" 200 -
+2026-02-26 15:11:27,884 - __main__ - ERROR - Error loading data.json: Expecting property name enclosed in double quotes: line 341 column 3 (char 13263)
+2026-02-26 15:11:27,885 - __main__ - ERROR - Error loading data.json: Expecting property name enclosed in double quotes: line 341 column 3 (char 13263)
+2026-02-26 15:11:27,887 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 15:11:27,907 - __main__ - ERROR - Error loading data.json: Expecting property name enclosed in double quotes: line 341 column 3 (char 13263)
+2026-02-26 15:11:27,908 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 15:11:27] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 15:11:28,907 - __main__ - ERROR - Error loading data.json: Expecting property name enclosed in double quotes: line 341 column 3 (char 13263)
+2026-02-26 15:11:28,908 - __main__ - ERROR - Error loading data.json: Expecting property name enclosed in double quotes: line 341 column 3 (char 13263)
+2026-02-26 15:11:28,909 - app - ERROR - Exception on / [GET]
+Traceback (most recent call last):
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask_limiter\_limits.py", line 326, in __inner
+    return cast(R, flask.current_app.ensure_sync(obj)(*a, **k))
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\app.py", line 208, in home
+    return render_template(
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 150, in render_template
+    return _render(app, template, context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\flask\templating.py", line 131, in _render
+    rv = template.render(context)
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\123\PycharmProjects\PythonProject\abinaavk\templates\index.html", line 297, in top-level template code
+    <div class="stat-number" data-target="{{ page_data.home.stats.projects.replace('+', '') }}">0</div>
+  File "C:\Users\123\PycharmProjects\PythonProject\.venv\lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'dict object' has no attribute 'projects'
+2026-02-26 15:11:28,910 - __main__ - ERROR - Error loading data.json: Expecting property name enclosed in double quotes: line 341 column 3 (char 13263)
+2026-02-26 15:11:28,911 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 15:11:28] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2026-02-26 15:12:08,272 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 15:12:08,272 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 15:12:09,358 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:12:09] "GET / HTTP/1.1" 200 -
+2026-02-26 15:18:45,886 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:18:45] "GET / HTTP/1.1" 200 -
+2026-02-26 15:30:41,474 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:30:41] "GET / HTTP/1.1" 200 -
+2026-02-26 15:31:03,762 - __main__ - INFO - Connecting to SMTP server: smtp.gmail.com:587
+2026-02-26 15:31:05,894 - __main__ - INFO - Authenticating as gaiasentinel@gmail.com
+2026-02-26 15:31:06,346 - __main__ - INFO - Sending admin notification to gaiake.abinaav@gmail.com
+2026-02-26 15:31:08,136 - __main__ - INFO - Sending visitor confirmation to test@example.com
+2026-02-26 15:31:10,044 - __main__ - INFO - Email delivery cycle complete.
+2026-02-26 15:31:10,045 - werkzeug - INFO - 127.0.0.1 - - [26/Feb/2026 15:31:10] "POST /api/contact HTTP/1.1" 200 -
+2026-02-26 15:33:34,906 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 15:33:34,906 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 15:33:36,322 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:33:36] "GET / HTTP/1.1" 200 -
+2026-02-26 15:35:59,590 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 15:35:59,592 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 15:42:48,700 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:42:48] "GET / HTTP/1.1" 200 -
+2026-02-26 15:43:22,433 - __main__ - INFO - Connecting to SMTP server: smtp.gmail.com:587
+2026-02-26 15:43:24,711 - __main__ - INFO - Authenticating as gaiasentinel@gmail.com
+2026-02-26 15:43:25,152 - __main__ - INFO - Sending admin notification to gaiake.abinaav@gmail.com
+2026-02-26 15:43:26,854 - __main__ - INFO - Sending visitor confirmation to vain.blackmail@gmail.com
+2026-02-26 15:43:28,787 - __main__ - INFO - Email delivery cycle complete.
+2026-02-26 15:43:28,788 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:43:28] "POST /api/contact HTTP/1.1" 200 -
+2026-02-26 15:45:54,351 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8083
+ * Running on http://192.168.1.8:8083
+2026-02-26 15:45:54,351 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2026-02-26 15:45:56,025 - werkzeug - INFO - 192.168.1.8 - - [26/Feb/2026 15:45:56] "GET / HTTP/1.1" 200 -

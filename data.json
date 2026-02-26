@@ -2,7 +2,7 @@
   "profile": {
     "name": "Abinaav K.",
     "title": "Systems Architect | IoT Engineer",
-    "tagline": "Building intelligent systems at the intersection of hardware and code",
+    "tagline": "I turn tangled wires and complex code into things that just work.",
     "email": "gaiake.abinaav@gmail.com",
     "location": "Chennai, Tamil Nadu, India",
     "github": "Abinaav-K876",
@@ -16,13 +16,15 @@
   "redirects": {
     "/github": "https://github.com/Abinaav-K876",
     "/instagram": "https://instagram.com/abinaavk",
-    "/email": "mailto:gaiake.abinaav@gmail.com"
+    "/email": "mailto:gaiake.abinaav@gmail.com",
+    "/profile": "https://arvindhan.com",
+    "/gaia": "https://gaiasentinel.online"
   },
   "pages": {
     "home": {
-      "hero_title": "Engineering the Future",
-      "hero_subtitle": "Architecting scalable IoT ecosystems and high-performance Python solutions that bridge the physical and digital worlds.",
-      "hero_cta": "Explore Projects",
+      "hero_title": "Hi, I'm Abinaav.",
+      "hero_subtitle": "Student & Systems Architect. I build things that bridge the gap between complex hardware and elegant software.",
+      "hero_cta": "See My Projects",
       "stats": {
         "projects": "15+",
         "tech_stacks": "8+",
@@ -30,23 +32,23 @@
       }
     },
     "academic": {
-      "title": "Academic Excellence",
-      "subtitle": "A proven track record across engineering, leadership, and competitive achievement",
+      "title": "My Journey",
+      "subtitle": "Lessons learned in and out of the classroom.",
       "perks": [
         {
           "icon": "🎯",
-          "header": "The Sanjosh - Electronics Expo Leadership",
-          "description": "Orchestrated the operational backbone for Sanjosh Expo, a multi-school interface engaging 26+ educational institutions. Managed decentralized teams, established protocols for conflict resolution, and ensured seamless execution of large-scale events."
+          "header": "Leading Sanjosh Expo",
+          "description": "Coordinated a 26-school tech expo, managing logistics and student showcases under high-pressure deadlines."
         },
         {
           "icon": "📖",
-          "header": "Curriculum Engineering & Pedagogy",
-          "description": "Developed pedagogical frameworks to deconstruct complex computer science concepts into progressive learning paths. Specialized in teaching Python as a tool for logical structuring, not just syntax—empowering students to think in systems."
+          "header": "Technical Mentorship",
+          "description": "I believe in learning by teaching. I regularly help peers debug logic and calibrate embedded systems."
         },
         {
           "icon": "⚙️",
-          "header": "Dual-Mode Technical Evaluation",
-          "description": "Cultivated expertise in both building and critiquing complex systems. Possess the architectural insight to construct robust applications while objectively evaluating peer projects with quantifiable metrics and structured feedback."
+          "header": "System Critiques",
+          "description": "Evaluating complex projects has refined my own architectural standards for simplicity and efficiency."
         }
       ],
       "awards": {
@@ -55,21 +57,21 @@
             "title": "1st Prize - Robo Genesis 2025",
             "org": "Sri Sankara Vidyalaya",
             "date": "March 2025",
-            "desc": "State-level robotics competition showcasing autonomous navigation and sensor integration.",
+            "desc": "Built and calibrated a fully autonomous maze-navigating robot.",
             "achievement": "Champion"
           },
           {
             "title": "1st Prize - Codessey 2025",
             "org": "P.S. Senior Secondary School",
             "date": "February 2025",
-            "desc": "Won 'Code Fusion' track with full-stack web application featuring real-time data processing.",
+            "desc": "Developed a real-time data engine for web applications.",
             "achievement": "Champion"
           },
           {
             "title": "3rd Prize - Codathon 2025",
-            "org": "SRM Institute of Science & Technology",
+            "org": "SRM Institute",
             "date": "January 2025",
-            "desc": "48-hour competitive programming marathon, solved 12/15 algorithmic challenges.",
+            "desc": "48-hour competitive programming and algorithmic problem solving.",
             "achievement": "Bronze"
           }
         ],
@@ -78,21 +80,21 @@
             "title": "3rd Prize - Kurukshetra 2024",
             "org": "Chinmaya Yuva Kendra",
             "date": "November 2024",
-            "desc": "Short film competition ('Reel Vidatha') - creative storytelling and video production.",
+            "desc": "Creative direction and visual storytelling through short filmmaking.",
             "achievement": "Bronze"
           },
           {
             "title": "3rd Prize - Euphoria 2023",
-            "org": "Sherwood Hall Sr. Sec. School",
+            "org": "Sherwood Hall",
             "date": "October 2023",
-            "desc": "Channel surfing event - demonstrated adaptability across multiple performance genres.",
+            "desc": "Improvisational performance and public speaking competition.",
             "achievement": "Bronze"
           },
           {
-            "title": "Consolation Prize - English Debate 2024",
-            "org": "L.M. Dadha Sr. Sec. School",
+            "title": "Consolation Prize - English Debate",
+            "org": "L.M. Dadha",
             "date": "September 2024",
-            "desc": "Interschool debate competition on technology ethics and digital governance.",
+            "desc": "Ethical analysis and debate on AI integration in society.",
             "achievement": "Honorable Mention"
           }
         ],
@@ -101,64 +103,64 @@
             "title": "2nd Prize - State Shuttle Championship",
             "org": "Junior District",
             "date": "December 2024",
-            "desc": "U15 Boys Doubles - competed at state-level badminton tournament.",
+            "desc": "Competitive badminton at the state/district level.",
             "achievement": "Silver"
           },
           {
             "title": "3rd Prize - District Level Tournament",
             "org": "RS Badminton Academy",
             "date": "August 2024",
-            "desc": "District-level competitive badminton, demonstrating consistency and strategic play.",
+            "desc": "Doubles strategy and high-intensity tournament play.",
             "achievement": "Bronze"
           },
           {
             "title": "Yellow Belt Certification",
             "org": "Karate Association",
             "date": "June 2023",
-            "desc": "Martial arts training emphasizing discipline, focus, and physical conditioning.",
+            "desc": "Fundamental training in discipline and martial arts.",
             "achievement": "Certified"
           }
         ]
       }
     },
     "about": {
-      "bio": "Abinaav K. is a Systems Architect and Class XI student driven by the philosophy of <strong>Emergent Design</strong>—where complex systems evolve from simple, well-structured components. His technical journey began early: IoT and Robotics at Grade 3, Ethical Hacking and Python by Grade 5.<br><br>Unlike traditional developers who view code as isolated scripts, Abinaav perceives software as a living component of larger cyber-physical ecosystems. He operates with an <strong>industrial mindset</strong>, treating every project as a production-grade prototype designed for real-world deployment and scalability.",
+      "bio": "Systems Architect and student developer focusing on IoT and real-time systems. I specialize in bridging the gap between hardware and software, building scalable architectures for the physical world.",
       "philosophy": {
-        "title": "Design Philosophy",
+        "title": "My Philosophy",
         "points": [
-          "Emergent Design: Complex systems from simple components",
-          "Production-First: Every prototype built for real-world deployment",
-          "Cyber-Physical Integration: Bridging hardware and software seamlessly"
+          "Simplicity Wins",
+          "Build for Humans",
+          "Hardware + Software Magic"
         ]
       },
       "education": [
         {
           "school": "IIT Madras",
-          "program": "BS Degree Program - Data Science & AI",
+          "program": "BS - Data Science & AI",
           "year": "2025",
           "status": "Certified",
-          "desc": "Completed certification in Data Science and Artificial Intelligence with focus on statistical modeling and machine learning fundamentals."
+          "desc": "Focusing on data science fundamentals and AI architecture."
         },
         {
           "school": "Sandipani Vidyalaya",
-          "program": "CBSE Class XI - Computer Science",
+          "program": "CBSE Class XI - CS",
           "year": "2025 - Present",
           "status": "Pursuing",
-          "desc": "Specializing in Computer Science with advanced electives in Systems Architecture, IoT Engineering, and Full-Stack Development."
+          "desc": "Deepening fundamentals in computer science and system design."
         },
         {
-          "school": "L.M. Dadha Sr. Sec. School",
+          "school": "L.M. Dadha",
           "program": "CBSE LKG - Class X",
           "year": "2013 - 2025",
           "status": "Completed",
-          "desc": "Completed CBSE Class 10 with 84%, ranked in top 10% of cohort. Active in robotics club and competitive programming."
+          "desc": "Schooling with a focus on robotics and science."
         },
         {
-          "school": "Chhathrapathy Shivaji DAV Secondary School",
+          "school": "CS DAV School",
           "program": "Pre-Kg",
           "year": "2012 - 2013",
           "status": "Completed",
-          "desc": "Foundation in early childhood education and cognitive development."
+          "desc": "Initial academic schooling."
         }
       ],
       "skills": {
@@ -224,14 +226,14 @@
         "Telugu (Native)"
       ],
       "interests": [
-        "IoT & Smart Home Automation",
-        "Competitive Programming",
-        "Open Source Contribution",
-        "Hardware Prototyping",
-        "System Architecture",
-        "Technical Writing",
-        "Physics & Electronics",
-        "Badminton & Fitness"
+        "IoT & Smart Home",
+        "Competitive Coding",
+        "Open Source",
+        "Tinkering",
+        "System Design",
+        "Writing",
+        "Physics",
+        "Badminton"
       ]
     }
   },
@@ -242,8 +244,8 @@
       "status": "Production",
       "category": "IoT Ecosystem",
       "year": "2024 - Present",
-      "tagline": "Enterprise-grade environmental monitoring mesh network",
-      "full_description": "A distributed environmental monitoring system utilizing mesh-networked ESP32 nodes communicating via MQTT protocol. Captures real-time air quality metrics (PM2.5, CO2, temperature, humidity) with sub-second latency. Backend powered by Flask architecture with PostgreSQL database, featuring live web dashboard with historical analytics and predictive alerting.",
+      "tagline": "Giving the air a voice.",
+      "full_description": "I live in a city where air quality varies wildly. I wanted to see it for myself. So, I built GAIA—a network of sensors that talk to each other and paint a real-time picture of what we're breathing. It wasn't just a coding project; it was about making invisible data visible and useful.",
       "tech_stack": [
         "Python",
         "Flask",
@@ -252,16 +254,16 @@
         "WebSockets"
       ],
       "highlights": [
-        "Real-time data streaming with <100ms latency",
-        "Multi-node mesh synchronization",
-        "Predictive air quality alerts using ML models",
-        "Historical trend analysis dashboard",
-        "Mobile-responsive web interface"
+        "Streaming data in <100ms",
+        "Mesh network that heals itself",
+        "Smart alerts when air gets bad",
+        "A dashboard anyone can read",
+        "Built to run 24/7"
       ],
       "metrics": {
-        "nodes": "12+ active sensors",
+        "nodes": "12+ sensors",
         "uptime": "99.7%",
-        "data_points": "1M+ captured"
+        "data": "1M+ points"
       },
       "links": {
         "github": "#",
@@ -269,81 +271,73 @@
         "docs": "#"
       }
     },
-
     {
-  "id": 2,
-  "title": "T.H.I.N.G.S",
-  "status": "Beta",
-  "category": "Productivity",
-  "year": "2025",
-  "tagline": "Private resource-sharing for tight-knit groups",
-  "full_description": "A closed-circle lending platform where friend groups and roommates manage shared physical assets — tools, books, chargers, gear — without the chaos of informal tracking. Built on Flask with a relational lending model that enforces accountability through dual-confirmation returns, overdue reminders, and a full loan audit trail. Features real-time room chat, role-based access control, and a mobile-first interface designed for everyday use.",
-  "tech_stack": [
-    "Python",
-    "Flask",
-    "SQLite",
-    "JavaScript"
-  ],
-  "highlights": [
-    "Invite-only rooms with passcode access",
-    "Dual-confirmation return flow (owner + borrower)",
-    "Full loan history & overdue tracking",
-    "Real-time room chat with typing indicators",
-    "Role-based permissions with room admin controls"
-  ],
-  "metrics": {
-    "tables": "13 relational DB tables",
-    "routes": "45+ API routes",
-    "features": "65/65 spec features shipped"
-  },
-  "links": {
-    "github": "#",
-    "demo": "https://things.gaiasentinel.online",
-    "docs": "#"
-  }
-},
-
+      "id": 2,
+      "title": "T.H.I.N.G.S",
+      "status": "Beta",
+      "category": "Productivity",
+      "year": "2025",
+      "tagline": "Private resource-sharing for tight-knit groups",
+      "full_description": "A closed-circle lending platform where friend groups and roommates manage shared physical assets without the chaos of informal tracking. Built on Flask with a relational lending model that enforces accountability through dual-confirmation returns, overdue reminders, and a full loan audit trail. Features real-time room chat, role-based access control, and a mobile-first interface designed for everyday use.",
+      "tech_stack": [
+        "Python",
+        "Flask",
+        "SQLite",
+        "JavaScript"
+      ],
+      "highlights": [
+        "Invite-only rooms with passcode access",
+        "Dual-confirmation return flow (owner + borrower)",
+        "Full loan history & overdue tracking",
+        "Real-time room chat with typing indicators",
+        "Role-based permissions with room admin controls"
+      ],
+      "metrics": {
+        "tables": "13 relational DB tables",
+        "routes": "45+ API routes",
+        "features": "65/65 spec features shipped"
+      },
+      "links": {
+        "github": "#",
+        "demo": "https://things.gaiasentinel.online",
+        "docs": "#"
+      }
+    },
     {
-  "id": 3,
-  "title": "Gaia Cloud",
-  "status": "Public Beta",
-  "category": "Cloud Infrastructure",
-  "year": "2025",
-  "tagline": "Deploy. Host. Scale.",
-  "full_description": "Gaia Cloud is a backend hosting platform that lets developers deploy Flask, Django, FastAPI, Express, and Next.js apps in under 60 seconds. It auto-detects the project framework, provisions isolated PostgreSQL databases instantly, and provides a free subdomain on gaiasentinel.online. Built as a direct competitor to Render and Supabase with predictable INR pricing, no cold starts, and real-time monitoring.",
-  "tech_stack": ["Python", "Flask", "PostgreSQL", "Docker", "cgroups", "Nginx"],
-  "highlights": [
-    "Auto-detects 6 frameworks (Flask, Django, FastAPI, Express, Next.js, Static HTML)",
-    "Isolated PostgreSQL provisioned in seconds",
-    "Free subdomain: yourapp.gaiasentinel.online",
-    "Real-time CPU, memory, disk, and bandwidth monitoring",
-    "cgroup-based resource isolation per app",
-    "Auto-restart on crash (Pro plan)",
-    "Deploy in under 60 seconds — no CLI required"
-  ],
-  "metrics": {
-    "deploy_time": "<60 seconds",
-    "frameworks_supported": "6",
-    "free_tier": "2 sites + 1 DB"
-  },
-  "pricing": {
-    "free": "₹0/mo — 2 sites, 1 DB, 512MB RAM",
-    "starter": "₹349/mo — 5 sites, 3 DBs, 1GB RAM",
-    "pro": "₹1499/mo — 15 sites, 10 DBs, 4GB RAM",
-    "business": "₹3599/mo — 50 sites, 25 DBs, 16GB RAM"
-  },
-  "links": {
-    "docs": "#",
-    "github": "#",
-    "demo": "https://cloud.gaiasentinel.online"
-  }
-}
+      "id": 3,
+      "title": "Gaia Cloud",
+      "status": "Public Beta",
+      "category": "Cloud Infrastructure",
+      "year": "2025",
+      "tagline": "Deploy. Host. Scale.",
+      "full_description": "Gaia Cloud is a backend hosting platform that lets developers deploy Flask, Django, FastAPI, Express, and Next.js apps in under 60 seconds. It auto-detects the project framework, provisions isolated PostgreSQL databases instantly, and provides a free subdomain on gaiasentinel.online. Built as a direct competitor to Render and Supabase with predictable INR pricing, no cold starts, and real-time monitoring.",
+      "tech_stack": ["Python", "Flask", "PostgreSQL", "Docker", "cgroups", "Nginx"],
+      "highlights": [
+        "Auto-detects 6 frameworks",
+        "Isolated PostgreSQL provisioned in seconds",
+        "Free subdomain: yourapp.gaiasentinel.online",
+        "Real-time CPU, memory, disk, and bandwidth monitoring",
+        "cgroup-based resource isolation per app",
+        "Auto-restart on crash (Pro plan)",
+        "Deploy in under 60 seconds"
+      ],
+      "metrics": {
+        "deploy_time": "<60 seconds",
+        "frameworks_supported": "6",
+        "free_tier": "2 sites + 1 DB"
+      },
+      "links": {
+        "docs": "#",
+        "github": "#",
+        "demo": "https://cloud.gaiasentinel.online"
+      }
+    }
   ],
   "contact": {
-    "header": "Let's Build Something",
-    "text": "Open to collaboration on IoT ecosystems, full-stack development, and high-performance Python architecture. Whether you have a project idea, internship opportunity, or just want to connect—let's talk.",
-    "cta": "Send Message",
-    "response_time": "Usually responds within 24 hours"
+    "header": "Let's Talk",
+    "text": "I'm always learning and looking for the next interesting problem to solve. If you want to chat about IoT, code, or just have a cool idea, I'd love to hear from you.",
+    "cta": "Send a Message",
+    "response_time": "I'll reply within 24 hours"
   },
   "collaborators": [
     {
