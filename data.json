@@ -5,16 +5,16 @@
     "tagline": "I turn tangled wires and complex code into things that just work.",
     "email": "gaiake.abinaav@gmail.com",
     "location": "Chennai, Tamil Nadu, India",
-    "github": "Abinaav-K876",
+    "github": "abinaavk",
     "instagram": "abinaavk",
     "social": {
-      "github": "https://github.com/Abinaav-K876",
+      "github": "https://github.com/abinaavk",
       "instagram": "https://instagram.com/abinaavk",
       "email": "mailto:gaiake.abinaav@gmail.com"
     }
   },
   "redirects": {
-    "/github": "https://github.com/Abinaav-K876",
+    "/github": "https://github.com/abinaavk",
     "/instagram": "https://instagram.com/abinaavk",
     "/email": "mailto:gaiake.abinaav@gmail.com",
     "/profile": "https://arvindhan.com",
@@ -23,8 +23,8 @@
   "pages": {
     "home": {
       "hero_title": "Hi, I'm Abinaav.",
-      "hero_subtitle": "Student & Systems Architect. I build things that bridge the gap between complex hardware and elegant software.",
-      "hero_cta": "See My Projects",
+      "hero_subtitle": "I'm a student who loves the chaos of building things. Whether it's debugging a server at 3 AM or burning my fingers soldering a sensor, I live for that moment when it all finally clicks.",
+      "hero_cta": "See What I've Built",
       "stats": {
         "projects": "15+",
         "tech_stacks": "8+",
@@ -33,22 +33,22 @@
     },
     "academic": {
       "title": "My Journey",
-      "subtitle": "Lessons learned in and out of the classroom.",
+      "subtitle": "The lessons I've learned, both in and out of the classroom.",
       "perks": [
         {
           "icon": "🎯",
-          "header": "Leading Sanjosh Expo",
-          "description": "Coordinated a 26-school tech expo, managing logistics and student showcases under high-pressure deadlines."
+          "header": "Leading the Sanjosh Expo",
+          "description": "Running the Sanjosh Expo was a crash course in leadership. Coordinating 5+ schools wasn't easy—it was messy and stressful—but seeing hundreds of students presenting their ideas made every sleepless night worth it."
         },
         {
           "icon": "📖",
-          "header": "Technical Mentorship",
-          "description": "I believe in learning by teaching. I regularly help peers debug logic and calibrate embedded systems."
+          "header": "Sharing What I Know",
+          "description": "I believe you don't really know something until you can teach it. Helping my friends grasp Python logic or debug their circuits has taught me more about patience and clarity than any textbook ever could."
         },
         {
           "icon": "⚙️",
-          "header": "System Critiques",
-          "description": "Evaluating complex projects has refined my own architectural standards for simplicity and efficiency."
+          "header": "Learning to Critique",
+          "description": "Building my own projects has made me a better judge of others' work. I know how hard it is to make something simple, so when I give feedback, I try to be the kind of constructive voice I wish I had when I started."
         }
       ],
       "awards": {
@@ -57,21 +57,21 @@
             "title": "1st Prize - Robo Genesis 2025",
             "org": "Sri Sankara Vidyalaya",
             "date": "March 2025",
-            "desc": "Built and calibrated a fully autonomous maze-navigating robot.",
+            "desc": "This robot was my baby. I spent weeks calibrating its sensors. Watching it navigate the maze perfectly on the final run felt like watching my own kid graduate.",
             "achievement": "Champion"
           },
           {
             "title": "1st Prize - Codessey 2025",
             "org": "P.S. Senior Secondary School",
             "date": "February 2025",
-            "desc": "Developed a real-time data engine for web applications.",
+            "desc": "They asked for a web app; I gave them a real-time data engine. It was overkill, sure, but I wanted to see if I could make it fly. Turns out, I could.",
             "achievement": "Champion"
           },
           {
             "title": "3rd Prize - Codathon 2025",
-            "org": "SRM Institute",
+            "org": "SRM Institute of Science & Technology",
             "date": "January 2025",
-            "desc": "48-hour competitive programming and algorithmic problem solving.",
+            "desc": "48 hours. No sleep. Just me, my team, and a mountain of algorithms. We didn't win first, but solving those last few problems felt like a victory in itself.",
             "achievement": "Bronze"
           }
         ],
@@ -80,21 +80,21 @@
             "title": "3rd Prize - Kurukshetra 2024",
             "org": "Chinmaya Yuva Kendra",
             "date": "November 2024",
-            "desc": "Creative direction and visual storytelling through short filmmaking.",
+            "desc": "Sometimes I need a break from code. Making a short film let me exercise a different creative muscle. Telling a visual story is surprisingly similar to writing clean code.",
             "achievement": "Bronze"
           },
           {
             "title": "3rd Prize - Euphoria 2023",
-            "org": "Sherwood Hall",
+            "org": "Sherwood Hall Sr. Sec. School",
             "date": "October 2023",
-            "desc": "Improvisational performance and public speaking competition.",
+            "desc": "Improv on stage is terrifying and exhilarating. It taught me to think on my feet—a skill that saves me daily when my code crashes during a demo.",
             "achievement": "Bronze"
           },
           {
-            "title": "Consolation Prize - English Debate",
-            "org": "L.M. Dadha",
+            "title": "Consolation Prize - English Debate 2024",
+            "org": "L.M. Dadha Sr. Sec. School",
             "date": "September 2024",
-            "desc": "Ethical analysis and debate on AI integration in society.",
+            "desc": "We debated the ethics of AI. It forced me to stop just asking 'can we build it?' and start asking 'should we build it?'",
             "achievement": "Honorable Mention"
           }
         ],
@@ -103,64 +103,64 @@
             "title": "2nd Prize - State Shuttle Championship",
             "org": "Junior District",
             "date": "December 2024",
-            "desc": "Competitive badminton at the state/district level.",
+            "desc": "Badminton is my escape. On the court, I don't think about bugs or deadlines. I just focus on the shuttle. It clears my head like nothing else.",
             "achievement": "Silver"
           },
           {
             "title": "3rd Prize - District Level Tournament",
             "org": "RS Badminton Academy",
             "date": "August 2024",
-            "desc": "Doubles strategy and high-intensity tournament play.",
+            "desc": "I love the strategy of doubles. Trusting your partner to cover your blind spots is a lot like working on a dev team.",
             "achievement": "Bronze"
           },
           {
             "title": "Yellow Belt Certification",
             "org": "Karate Association",
             "date": "June 2023",
-            "desc": "Fundamental training in discipline and martial arts.",
+            "desc": "Karate taught me that progress is slow and incremental. You don't become a master overnight; you just show up and train, day after day.",
             "achievement": "Certified"
           }
         ]
       }
     },
     "about": {
-      "bio": "Systems Architect and student developer focusing on IoT and real-time systems. I specialize in bridging the gap between hardware and software, building scalable architectures for the physical world.",
+      "bio": "Hey, I'm <strong>Abinaav</strong>. I'm currently in Class XI, but my education really started back in Grade 3 when I took apart my first remote-controlled car to see how it worked. Spoiler: I broke it, but I was hooked.<br><br>Since then, I've been chasing that feeling of discovery. Whether I'm diving into Python architectures or wiring up a smart home system, I'm driven by a need to understand the 'why' behind the 'how'. I don't want to just be a coder; I want to be an architect of things that matter.",
       "philosophy": {
         "title": "My Philosophy",
         "points": [
-          "Simplicity Wins",
-          "Build for Humans",
-          "Hardware + Software Magic"
+          "Simplicity Wins: If it's too complex to explain, it's too complex to build.",
+          "Build for Humans: Code runs on machines, but it serves people.",
+          "Hardware + Software: The magic is in the connection."
         ]
       },
       "education": [
         {
           "school": "IIT Madras",
-          "program": "BS - Data Science & AI",
+          "program": "BS Degree Program - Data Science & AI",
           "year": "2025",
           "status": "Certified",
-          "desc": "Focusing on data science fundamentals and AI architecture."
+          "desc": "Learning the deeper math that powers modern AI. It's tough, but fascinating."
         },
         {
           "school": "Sandipani Vidyalaya",
-          "program": "CBSE Class XI - CS",
+          "program": "CBSE Class XI - XII (Computer Science)",
           "year": "2025 - Present",
           "status": "Pursuing",
-          "desc": "Deepening fundamentals in computer science and system design."
+          "desc": "Deepening my fundamentals in CS and getting my hands dirty with more complex projects."
         },
         {
-          "school": "L.M. Dadha",
+          "school": "L.M. Dadha Sr. Sec. School",
           "program": "CBSE LKG - Class X",
           "year": "2013 - 2025",
           "status": "Completed",
-          "desc": "Schooling with a focus on robotics and science."
+          "desc": "Where I grew up. I left with great grades and even better memories from the robotics club."
         },
         {
-          "school": "CS DAV School",
+          "school": "Chhathrapathy Shivaji DAV Secondary School",
           "program": "Pre-Kg",
           "year": "2012 - 2013",
           "status": "Completed",
-          "desc": "Initial academic schooling."
+          "desc": "The humble beginnings of my academic life."
         }
       ],
       "skills": {
@@ -238,8 +238,7 @@
     }
   },
   "projects": [
-    {
-      "id": 1,
+    {"id": 1,
       "title": "GAIA Sentinel",
       "status": "Production",
       "category": "IoT Ecosystem",
@@ -329,10 +328,9 @@
       "links": {
         "docs": "#",
         "github": "#",
-        "demo": "https://cloud.gaiasentinel.online"
+        "demo": "https://deploy.gaiasentinel.online"
       }
-    }
-  ],
+    }],
   "contact": {
     "header": "Let's Talk",
     "text": "I'm always learning and looking for the next interesting problem to solve. If you want to chat about IoT, code, or just have a cool idea, I'd love to hear from you.",
@@ -347,14 +345,14 @@
       "project": "GAIA Sentinel",
       "social": {
         "profile": "https://arvindhan.com",
-        "github": "https://github.com/",
+        "github": "https://github.com/arvindhanscooby2-a11y",
         "email": "gaiake.arvindhan@gmail.com"
       }
     }
   ],
   "meta": {
-    "version": "1.3.7",
-    "last_updated": "2026-02-26",
+    "version": "1.4.0",
+    "last_updated": "2026-02-16",
     "build": "production",
     "theme": "deeply-personal"
   }

@@ -2,5 +2,21 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /health
+Disallow: /app.log
+Disallow: /.env
 
+# Sitemaps
 Sitemap: https://abinaavk.com/sitemap.xml
+
+# AI Bot specific instructions
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /

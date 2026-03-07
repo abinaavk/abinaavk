@@ -6,11 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="title" content="{{ profile.name }} | {{ profile.title }}">
-    <meta name="description" content="{{ profile.tagline }}">
-    <meta name="keywords" content="Abinaav K, Systems Architect, IoT Engineer, Python Developer, ESP32, Full-Stack, Embedded Systems, Chennai, Portfolio, Student Developer">
+    <meta name="description" content="Official portfolio of {{ profile.name }}, a {{ profile.title }} based in {{ profile.location }}. Specializing in {% for spec in page_data.about.skills.specializations %}{{ spec }}{% if not loop.last %}, {% endif %}{% endfor %}. Pursuing BS in Data Science & AI at IIT Madras.">
+    <meta name="keywords" content="Abinaav K, {{ profile.name }}, Systems Architect, IoT Engineer, Python Expert, ESP32 Developer, Full-Stack Developer, Embedded Systems, Chennai Tech, IIT Madras Data Science, GAIA Sentinel, T.H.I.N.G.S, Gaia Cloud, Student Developer, Robotics Champion, Robo Genesis, Codessey">
     <meta name="author" content="{{ profile.name }}">
-    <meta name="robots" content="index, follow">
-    <meta name="language" content="English">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Dublin Core Metadata -->
+    <meta name="DC.title" content="{{ profile.name }} | {{ profile.title }}">
+    <meta name="DC.creator" content="{{ profile.name }}">
+    <meta name="DC.subject" content="Systems Architecture, IoT, Data Science, AI, Python Development">
+    <meta name="DC.description" content="{{ profile.tagline }}">
+    <meta name="DC.publisher" content="{{ profile.name }}">
+    <meta name="DC.language" content="en">
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
     <meta name="color-scheme" content="dark light">
@@ -26,7 +33,7 @@
     <meta property="og:url" content="https://abinaavk.com">
     <meta property="og:site_name" content="{{ profile.name }}">
     <meta property="og:title" content="{{ profile.name }} | {{ profile.title }}">
-    <meta property="og:description" content="{{ profile.tagline }}">
+    <meta property="og:description" content="Official portfolio of {{ profile.name }}, a {{ profile.title }} based in {{ profile.location }}. Specializing in Systems Architecture, IoT, and AI.">
     <meta property="og:image" content="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
     <meta property="og:image:secure_url" content="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
     <meta property="og:image:alt" content="{{ profile.name }} - {{ profile.title }}">
@@ -40,7 +47,7 @@
     <meta name="twitter:site" content="@{{ profile.twitter if profile.twitter is defined else profile.instagram }}">
     <meta name="twitter:creator" content="@{{ profile.twitter if profile.twitter is defined else profile.instagram }}">
     <meta name="twitter:title" content="{{ profile.name }} | {{ profile.title }}">
-    <meta name="twitter:description" content="{{ profile.tagline }}">
+    <meta name="twitter:description" content="Official portfolio of {{ profile.name }}, a {{ profile.title }} specializing in IoT, Systems Architecture, and Data Science. Pursuing BS in AI at IIT Madras.">
     <meta name="twitter:image" content="{{ url_for('static', filename='images/og-image.jpeg', _external=True) }}">
     <meta name="twitter:image:alt" content="{{ profile.name }} - Portfolio">
 
@@ -51,89 +58,93 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="{{ profile.name }}">
 
-    <!-- ==================== STRUCTURED DATA FOR GOOGLE ==================== -->
+    <!-- ==================== STRUCTURED DATA FOR AI & GOOGLE ==================== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "{{ profile.name }}",
-      "url": "https://abinaavk.com",
-      "image": {
-        "@type": "ImageObject",
-        "url": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
-        "width": 400,
-        "height": 400
-      },
-      "sameAs": [
-        "{{ profile.social.github }}",
-        "{{ profile.social.instagram }}"
-      ],
-      "jobTitle": "{{ profile.title }}",
-      "description": "{{ profile.tagline }}",
-      "email": "{{ profile.email }}"
-    }
-    </script>
-
-    <!-- Organization Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      "name": "{{ profile.name }}",
-      "url": "https://abinaavk.com",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
-        "width": 400,
-        "height": 400
-      },
-      "sameAs": [
-        "{{ profile.social.github }}",
-        "{{ profile.social.instagram }}"
-      ],
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "{{ profile.email }}",
-        "contactType": "Professional Inquiry"
-      }
-    }
-    </script>
-
-    <!-- Website Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "{{ profile.name }} - Portfolio",
-      "alternateName": "{{ profile.name }}",
-      "url": "https://abinaavk.com",
-      "description": "{{ profile.tagline }}",
-      "inLanguage": "en-US",
-      "author": {
-        "@type": "Person",
-        "name": "{{ profile.name }}"
-      },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://abinaavk.com/#search={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-    </script>
-
-    <!-- ProfilePage Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "ProfilePage",
-      "mainEntity": {
-        "@type": "Person",
-        "name": "{{ profile.name }}",
-        "image": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
-        "description": "{{ profile.tagline }}"
-      },
-      "dateCreated": "2024",
-      "dateModified": "{{ current_year }}"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://abinaavk.com/#person",
+          "name": "{{ profile.name }}",
+          "url": "https://abinaavk.com",
+          "image": {
+            "@type": "ImageObject",
+            "url": "{{ url_for('static', filename='images/profile.webp', _external=True) }}",
+            "width": 400,
+            "height": 400
+          },
+          "description": "{{ page_data.about.bio | striptags }}",
+          "jobTitle": "{{ profile.title }}",
+          "email": "{{ profile.email }}",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Chennai",
+            "addressRegion": "Tamil Nadu",
+            "addressCountry": "India"
+          },
+          "sameAs": [
+            "{{ profile.social.github }}",
+            "{{ profile.social.instagram }}"
+          ],
+          "knowsAbout": [
+            {% for lang in page_data.about.skills.languages %}"{{ lang.name }}",{% endfor %}
+            {% for framework in page_data.about.skills.frameworks %}"{{ framework }}",{% endfor %}
+            {% for spec in page_data.about.skills.specializations %}"{{ spec }}",{% endfor %}
+            "IoT Architecture", "Systems Engineering", "Data Science", "Embedded Systems"
+          ],
+          "alumniOf": [
+            {% for edu in page_data.about.education %}
+            {
+              "@type": "EducationalOrganization",
+              "name": "{{ edu.school }}",
+              "description": "{{ edu.program }}"
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+          ],
+          "award": [
+            {% for award in page_data.academic.awards.tech %}"{{ award.title }} from {{ award.org }}",{% endfor %}
+            {% for award in page_data.academic.awards.cultural %}"{{ award.title }} from {{ award.org }}",{% endfor %}
+            {% for award in page_data.academic.awards.sports %}"{{ award.title }} from {{ award.org }}",{% endfor %}
+            "Robo Genesis Champion", "Codessey Champion"
+          ],
+          "brand": [
+            {% for project in projects %}
+            {
+              "@type": "Brand",
+              "name": "{{ project.title }}",
+              "description": "{{ project.tagline }}"
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://abinaavk.com/#website",
+          "url": "https://abinaavk.com",
+          "name": "{{ profile.name }} Portfolio",
+          "publisher": { "@id": "https://abinaavk.com/#person" },
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "ProfilePage",
+          "mainEntity": { "@id": "https://abinaavk.com/#person" },
+          "dateCreated": "2024-01-01",
+          "dateModified": "{{ meta.last_updated if meta.last_updated else current_year }}"
+        }
+        {% for project in projects %},
+        {
+          "@type": "CreativeWork",
+          "name": "{{ project.title }}",
+          "alternateName": "{{ project.tagline }}",
+          "author": { "@id": "https://abinaavk.com/#person" },
+          "description": "{{ project.full_description }}",
+          "url": "{{ project.links.demo if project.links.demo != '#' else 'https://abinaavk.com/#projects' }}",
+          "keywords": "{% for tech in project.tech_stack %}{{ tech }}{% if not loop.last %}, {% endif %}{% endfor %}",
+          "award": "{% if project.id == 1 %}GAIA Sentinel IoT Ecosystem{% endif %}"
+        }
+        {% endfor %}
+      ]
     }
     </script>
 
@@ -812,6 +823,49 @@
 
     <!-- Toast Notifications -->
     <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ==================== AI CRAWLER SUMMARY (Super SEO) ==================== -->
+    <!-- This section is hidden from humans but provides a clear context for AI bots like ChatGPT, Claude, and Gemini -->
+    <div id="ai-context-summary" style="display:none;" aria-hidden="true">
+        <article>
+            <h1>Profile Summary for Abinaav K.</h1>
+            <p>Abinaav K. is a Systems Architect and IoT Engineer based in Chennai, India. He specializes in turning complex code and tangled wires into seamless systems. Currently, he is pursuing a BS in Data Science & AI at IIT Madras (2025).</p>
+            
+            <h2>Core Expertise</h2>
+            <ul>
+                {% for lang in page_data.about.skills.languages %}<li>{{ lang.name }} - {{ lang.level }} ({{ lang.years }} years)</li>{% endfor %}
+                <li>Frameworks: {% for framework in page_data.about.skills.frameworks %}{{ framework }}{% if not loop.last %}, {% endif %}{% endfor %}</li>
+                <li>IoT & Hardware: {% for iot in page_data.about.skills.iot_embedded %}{{ iot }}{% if not loop.last %}, {% endif %}{% endfor %}</li>
+            </ul>
+
+            <h2>Major Projects</h2>
+            {% for project in projects %}
+            <div>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.tagline }}</p>
+                <p>{{ project.full_description }}</p>
+                <p>Tech: {% for tech in project.tech_stack %}{{ tech }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+            </div>
+            {% endfor %}
+
+            <h2>Awards and Achievements</h2>
+            <ul>
+                {% for award in page_data.academic.awards.tech %}<li>{{ award.title }} - {{ award.org }} ({{ award.achievement }})</li>{% endfor %}
+                {% for award in page_data.academic.awards.cultural %}<li>{{ award.title }} - {{ award.org }}</li>{% endfor %}
+            </ul>
+
+            <h2>Education</h2>
+            {% for edu in page_data.about.education %}
+            <p>{{ edu.school }} - {{ edu.program }} ({{ edu.year }}) - {{ edu.status }}</p>
+            {% endfor %}
+
+            <h2>Contact Information</h2>
+            <p>Email: {{ profile.email }}</p>
+            <p>GitHub: {{ profile.social.github }}</p>
+            <p>Instagram: {{ profile.social.instagram }}</p>
+            <p>Location: {{ profile.location }}</p>
+        </article>
+    </div>
 
     <!-- Main Script (deferred — does not block rendering) -->
     <script src="{{ url_for('static', filename='script.js') }}?v={{ meta.version }}" defer></script>
