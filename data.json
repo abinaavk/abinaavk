@@ -348,11 +348,22 @@
         "github": "https://github.com/arvindhanscooby2-a11y",
         "email": "gaiake.arvindhan@gmail.com"
       }
+    },
+    {
+      "id": 2,
+      "name": "Gokul L.",
+      "role": "",
+      "project": "",
+      "social": {
+        "profile": "https://gokul.gaiasentinel.online",
+        "github": "",
+        "email": ""
+      }
     }
   ],
   "meta": {
     "version": "1.4.0",
-    "last_updated": "2026-02-16",
+    "last_updated": "07-03-2026",
     "build": "production",
     "theme": "deeply-personal"
   }
