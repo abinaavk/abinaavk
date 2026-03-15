@@ -3,20 +3,20 @@
     "name": "Abinaav K.",
     "title": "Systems Architect | IoT Engineer",
     "tagline": "I turn tangled wires and complex code into things that just work.",
-    "email": "gaiake.abinaav@gmail.com",
+    "email": "me@abinaavk.com",
     "location": "Chennai, Tamil Nadu, India",
     "github": "abinaavk",
     "instagram": "abinaavk",
     "social": {
       "github": "https://github.com/abinaavk",
       "instagram": "https://instagram.com/abinaavk",
-      "email": "mailto:gaiake.abinaav@gmail.com"
+      "email": "mailto:me@abinaavk.com"
     }
   },
   "redirects": {
     "/github": "https://github.com/abinaavk",
     "/instagram": "https://instagram.com/abinaavk",
-    "/email": "mailto:gaiake.abinaav@gmail.com",
+    "/email": "mailto:me@abinaavk.com",
     "/profile": "https://arvindhan.com",
     "/gaia": "https://gaiasentinel.online"
   },
