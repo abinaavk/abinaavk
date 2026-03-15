@@ -2,7 +2,7 @@
 **Systems Architect | IoT Engineer**
 *I turn tangled wires and complex code into things that just work.*
 
-[GitHub](https://github.com/abinaavk) • [Instagram](https://instagram.com/abinaavk) • [Email](mailto:gaiake.abinaav@gmail.com) • Chennai, Tamil Nadu, India
+[GitHub](https://github.com/abinaavk) • [Instagram](https://instagram.com/abinaavk) • [Email](mailto:me@abinaavk.com) • Chennai, Tamil Nadu, India
 
 ---
 
@@ -90,7 +90,7 @@ A huge thanks to the people who build alongside me:
 ## Let's Talk
 I'm always learning and looking for the next interesting problem to solve. If you want to chat about IoT, code, or just have a cool idea, I'd love to hear from you. 
 
-**[Send a Message](mailto:gaiake.abinaav@gmail.com)** | *I'll reply within 24 hours.*
+**[Send a Message](mailto:me@abinaavk.com)** | *I'll reply within 24 hours.*
 
 <br>
 
