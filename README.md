@@ -82,7 +82,7 @@ The lessons I've learned, both in and out of the classroom.
 
 ## Collaborators
 A huge thanks to the people who build alongside me:
-* **[Arvindhan A.](https://arvindhan.com)** - Founder & Technical Lead, GAIA Sentinel ([GitHub](https://github.com/arvindhanscooby2-a11y))
+* **[Arvindhan A.](https://arvindhan.com)** - Founder & Technical Lead, GAIA Sentinel ([GitHub](https://github.com/Arvindhan-A))
 * **[Gokul L.](https://gokul.gaiasentinel.online)**
 
 ---
