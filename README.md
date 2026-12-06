@@ -10,14 +10,16 @@
 
 **Hi, I'm Abinaav.** I'm a student who loves the chaos of building things. Whether it's debugging a server at 3 AM or burning my fingers soldering a sensor, I live for that moment when it all finally clicks. 
 
-I'm currently in Class XI, but my education really started back in Grade 3 when I took apart my first remote-controlled car to see how it worked. Spoiler: I broke it, but I was hooked. Since then, I've been chasing that feeling of discovery. Whether I'm diving into Python architectures or wiring up a smart home system, I'm driven by a need to understand the *why* behind the *how*. I don't want to just be a coder; I want to be an architect of things that matter.
+I'm currently in Class XII, but my education really started back in Grade 3 when I took apart my first remote-controlled car to see how it worked. Spoiler: I broke it, but I was hooked. Since then, I've been chasing that feeling of discovery. Whether I'm diving into Python architectures or wiring up a smart home system, I'm driven by a need to understand the *why* behind the *how*. I don't want to just be a coder; I want to be an architect of things that matter.
 
 ### My Philosophy
 * **Simplicity Wins:** If it's too complex to explain, it's too complex to build.
 * **Build for Humans:** Code runs on machines, but it serves people.
 * **Hardware + Software:** The magic is in the connection.
 
-**By the Numbers:** 15+ Projects | 8+ Tech Stacks | 12+ Awards
+**By the Numbers:** 16 Public Repositories | 8+ Tech Stacks | 4 Selected Awards Listed
+
+*TODO: Confirm the original 15+ distinct-project and 12+ award totals with a project/award list. Public repositories include this profile and related prototypes; they do not establish a completed-project count.*
 
 ---
 
@@ -33,6 +35,11 @@ I'm currently in Class XI, but my education really started back in Grade 3 when 
 ---
 
 ## Featured Projects
+
+**[Explore the product hub](https://all.gaiasentinel.online)**
+
+### [Gaia Chat](https://github.com/abinaavk/gaia-chat) | *Local AI*
+> Private, self-hosted chat with local Ollama models. Flask + SQLite, React, streaming, vision, model library, PWA.
 
 ### [GAIA Sentinel](https://gaiasentinel.online) | *IoT Ecosystem*
 > **Giving the air a voice.** (2024 - Present)
@@ -94,4 +101,4 @@ I'm always learning and looking for the next interesting problem to solve. If yo
 
 <br>
 
-*Last Updated: 07-03-2026 | Version 1.4.0*
+*Last Updated: 06-12-2026 | Version 1.5.0*
