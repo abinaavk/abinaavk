@@ -1,8 +1,8 @@
-# Abinaav K.
+# Abinaav K
 **Systems Architect | IoT Engineer**
 *I turn tangled wires and complex code into things that just work.*
 
-[GitHub](https://github.com/abinaavk) • [Instagram](https://instagram.com/abinaavk) • [Email](mailto:me@abinaavk.com) • Chennai, Tamil Nadu, India
+[abinaavk.com](https://abinaavk.com) • [GitHub](https://github.com/abinaavk) • [Instagram](https://instagram.com/abinaavk) • [Email](mailto:me@abinaavk.com) • Chennai, Tamil Nadu, India
 
 ---
 
@@ -19,8 +19,6 @@ I'm currently in Class XII, but my education really started back in Grade 3 when
 
 **By the Numbers:** 16 Public Repositories | 8+ Tech Stacks | 4 Selected Awards Listed
 
-*TODO: Confirm the original 15+ distinct-project and 12+ award totals with a project/award list. Public repositories include this profile and related prototypes; they do not establish a completed-project count.*
-
 ---
 
 ## Technical Arsenal
@@ -36,7 +34,7 @@ I'm currently in Class XII, but my education really started back in Grade 3 when
 
 ## Featured Projects
 
-**[Explore the product hub](https://all.gaiasentinel.online)**
+**[Explore the product hub](https://gaiasentinel.online)** · [All Gaia products](https://all.gaiasentinel.online)
 
 ### [Gaia Chat](https://github.com/abinaavk/gaia-chat) | *Local AI*
 > Private, self-hosted chat with local Ollama models. Flask + SQLite, React, streaming, vision, model library, PWA.
@@ -101,4 +99,6 @@ I'm always learning and looking for the next interesting problem to solve. If yo
 
 <br>
 
-*Last Updated: 06-12-2026 | Version 1.5.0*
+Portfolio & Ecosystem: [abinaavk.com](https://abinaavk.com) · [gaiasentinel.online](https://gaiasentinel.online) — Abinaav K (often searched as Abhinav K or Abinav K)
+
+*Last Updated: 18-12-2026 | Version 1.5.1*
